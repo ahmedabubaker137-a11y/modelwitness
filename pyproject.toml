@@ -13,7 +13,7 @@ dependencies = ["numpy>=1.26,<3", "scipy>=1.13,<2", "pandas>=2.2,<4", "scikit-le
 
 [project.optional-dependencies]
 web = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.20", "httpx>=0.27,<1", "argon2-cffi>=23.1,<26"]
-reports = ["reportlab>=4.2,<5"]
+reports = ["reportlab>=4.2,<6"]
 parquet = ["pyarrow>=18"]
 explain = ["shap>=0.46", "lime>=0.2.0.1"]
 advanced = ["xgboost-cpu>=2.1; platform_system == 'Linux' and platform_machine == 'x86_64'", "xgboost>=2.1; platform_system != 'Linux' or platform_machine != 'x86_64'", "lightgbm>=4.5", "catboost>=1.2", "interpret-core>=0.6"]
