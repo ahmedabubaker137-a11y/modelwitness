@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-11-24T21:47:04.143575+00:00",
+  "failed_attempts": [
+    {
+      "phase": "initial acquisition",
+      "failure": "Credit-default parsing required xlrd; first attempt did not normalize that dataset.",
+      "correction": "Installed xlrd 2.0.2 and acquired/hashed the official archive."
+    },
+    {
+      "phase": "initial raw-schema study",
+      "failure": "Adult categorical missing query was represented as float64; pandas3 rejected string donor assignment.",
+      "correction": "SDK categorical replacement columns now use object dtype; separate Adult rerun succeeded."
+    },
+    {
+      "phase": "expanded five-seed study",
+      "failure": "Credit-default LIME background exceeded adapter256rowcap.",
+      "correction": "Capped LIME background at first256training rows. Entire expanded study rerun after correction."
+    }
+  ],
+  "scope": "Real encountered failures. Consult final extended_results.json for rerun status; this log alone does not establish success."
+}

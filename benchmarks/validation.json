@@ -1,0 +1,45 @@
+{
+  "snapshot": "0.1.0",
+  "full_suite": {
+    "command": "python -m pytest tests -q",
+    "passed": 35,
+    "warnings": 1,
+    "seconds": 11.41
+  },
+  "report_regression": {
+    "passed": 9,
+    "seconds": 2.5
+  },
+  "ruff": "passed",
+  "frontend_build": {
+    "framework": "Next.js",
+    "version": "16.4.6",
+    "typescript": "passed",
+    "static_export": "passed"
+  },
+  "clean_wheel_install": "passed; SDK and CLI executed from separate virtual environment",
+  "local_http": {
+    "health": 200,
+    "dashboard": 200,
+    "recorded_demo": 200
+  },
+  "pdf": {
+    "pages": 2,
+    "rendered_and_visually_reviewed": true
+  },
+  "python_dependency_audit": "no known vulnerabilities; unpublished local package skipped",
+  "frontend_production_dependency_audit": "no known vulnerabilities",
+  "browser_interaction_qa": "unverified: browser service initialization and continuation failure",
+  "docker": "unverified: runtime unavailable",
+  "github_push_ci_release": "not performed: no repository-creation operation or local authentication",
+  "sites_publication": "blocked: refreshed credential already expired according to host clock",
+  "scope": "Development snapshot; complete user specification remains partially implemented. Exact benchmark evidence and limitations are recorded separately.",
+  "cli_smoke": [
+    "train",
+    "explain",
+    "verify",
+    "audit",
+    "benchmark",
+    "report"
+  ]
+}

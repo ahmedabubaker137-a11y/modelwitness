@@ -1,0 +1,2706 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ModelWitness audit</title><style>body{font:16px system-ui;color:#162335;max-width:1000px;margin:2rem auto;padding:0 1rem}h1{border-bottom:3px solid #1c6780;padding-bottom:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f8;padding:1rem;font-size:14px}section{break-inside:avoid}h2{font-size:20px}</style><h1>ModelWitness audit report</h1><section><h2>Title</h2><pre>&quot;ModelWitness recorded synthetic audit&quot;</pre></section><section><h2>Algorithm</h2><pre>&quot;ERE-0.1&quot;</pre></section><section><h2>Experiment Id</h2><pre>&quot;dc5fe6a54f8c4280976fb3374bfacf19&quot;</pre></section><section><h2>Timestamp</h2><pre>&quot;2026-11-25T22:18:34.257908+00:00&quot;</pre></section><section><h2>Dataset Sha256</h2><pre>&quot;45b5d5f265c0394e683ce486a563c06381db0e1f86e9f2b0b0d26f0ca07d6974&quot;</pre></section><section><h2>Evaluation Sha256</h2><pre>&quot;526a2857b8824d45965af700014f1d860ab146a6c84d7b0efd16800fe6837a14&quot;</pre></section><section><h2>Dataset</h2><pre>{
+  &quot;evaluation_rows&quot;: 60,
+  &quot;features&quot;: 5,
+  &quot;training_quality&quot;: {
+    &quot;rows&quot;: 160,
+    &quot;columns&quot;: [
+      {
+        &quot;name&quot;: &quot;income_signal&quot;,
+        &quot;kind&quot;: &quot;numerical&quot;,
+        &quot;missing&quot;: 0,
+        &quot;unique&quot;: 160,
+        &quot;iqr_outliers&quot;: 17
+      },
+      {
+        &quot;name&quot;: &quot;debt_signal&quot;,
+        &quot;kind&quot;: &quot;numerical&quot;,
+        &quot;missing&quot;: 0,
+        &quot;unique&quot;: 160,
+        &quot;iqr_outliers&quot;: 0
+      },
+      {
+        &quot;name&quot;: &quot;history_signal&quot;,
+        &quot;kind&quot;: &quot;numerical&quot;,
+        &quot;missing&quot;: 0,
+        &quot;unique&quot;: 160,
+        &quot;iqr_outliers&quot;: 12
+      },
+      {
+        &quot;name&quot;: &quot;correlated_proxy&quot;,
+        &quot;kind&quot;: &quot;numerical&quot;,
+        &quot;missing&quot;: 0,
+        &quot;unique&quot;: 160,
+        &quot;iqr_outliers&quot;: 0
+      },
+      {
+        &quot;name&quot;: &quot;synthetic_group&quot;,
+        &quot;kind&quot;: &quot;categorical&quot;,
+        &quot;missing&quot;: 0,
+        &quot;unique&quot;: 2
+      }
+    ],
+    &quot;duplicate_rows&quot;: 0,
+    &quot;warnings&quot;: [
+      &quot;income_signal: unique per row; inspect identifier leakage&quot;,
+      &quot;debt_signal: unique per row; inspect identifier leakage&quot;,
+      &quot;history_signal: unique per row; inspect identifier leakage&quot;,
+      &quot;correlated_proxy: unique per row; inspect identifier leakage&quot;
+    ],
+    &quot;version_sha256&quot;: &quot;00f666507e852c7dd38225c1465b7f5723346ccb6a65765551c1926258349209&quot;,
+    &quot;limitations&quot;: [
+      &quot;Heuristic leakage warnings cannot detect every semantic or temporal leakage path&quot;
+    ]
+  }
+}</pre></section><section><h2>Provenance</h2><pre>{
+  &quot;seed&quot;: 42,
+  &quot;algorithm_config&quot;: {
+    &quot;confidence_level&quot;: 0.95,
+    &quot;reliability_threshold&quot;: 0.8,
+    &quot;top_k&quot;: 2,
+    &quot;min_models&quot;: 3,
+    &quot;robustness_threshold&quot;: 0.8,
+    &quot;fidelity_threshold&quot;: 0.01,
+    &quot;temporal_threshold&quot;: 0.8
+  },
+  &quot;performance_tolerance&quot;: 0.05,
+  &quot;packages&quot;: {
+    &quot;modelwitness&quot;: &quot;0.1.0&quot;,
+    &quot;numpy&quot;: &quot;2.5.5&quot;,
+    &quot;scipy&quot;: &quot;1.18.1&quot;,
+    &quot;pandas&quot;: &quot;3.1.1&quot;,
+    &quot;scikit-learn&quot;: &quot;1.9.1&quot;
+  },
+  &quot;python&quot;: &quot;3.12.14&quot;,
+  &quot;platform&quot;: &quot;Windows-10-10.0.19045-SP0&quot;,
+  &quot;model_versions&quot;: [
+    {
+      &quot;name&quot;: &quot;logistic&quot;,
+      &quot;model_version_sha256&quot;: &quot;23ee927fab1122749239f25b8dfa392b9a6b801aa2d5736027571474e2bfde44&quot;,
+      &quot;version_scope&quot;: &quot;Configuration and dataset fingerprint, not a serialized learned-parameter digest&quot;,
+      &quot;parameters&quot;: &quot;{\&quot;memory\&quot;: null, \&quot;model\&quot;: \&quot;LogisticRegression(max_iter=1000, random_state=42)\&quot;, \&quot;model__C\&quot;: 1.0, \&quot;model__class_weight\&quot;: null, \&quot;model__dual\&quot;: false, \&quot;model__fit_intercept\&quot;: true, \&quot;model__intercept_scaling\&quot;: 1, \&quot;model__l1_ratio\&quot;: 0.0, \&quot;model__max_iter\&quot;: 1000, \&quot;model__n_jobs\&quot;: null, \&quot;model__penalty\&quot;: \&quot;deprecated\&quot;, \&quot;model__random_state\&quot;: 42, \&quot;model__solver\&quot;: \&quot;lbfgs\&quot;, \&quot;model__tol\&quot;: 0.0001, \&quot;model__verbose\&quot;: 0, \&quot;model__warm_start\&quot;: false, \&quot;preprocess\&quot;: \&quot;ColumnTransformer(transformers=[(&#x27;numeric&#x27;,\\n                                 Pipeline(steps=[(&#x27;impute&#x27;,\\n                                                  SimpleImputer(strategy=&#x27;median&#x27;)),\\n                                                 (&#x27;scale&#x27;, StandardScaler())]),\\n                                 [&#x27;income_signal&#x27;, &#x27;debt_signal&#x27;,\\n                                  &#x27;history_signal&#x27;, &#x27;correlated_proxy&#x27;]),\\n                                (&#x27;categorical&#x27;,\\n                                 Pipeline(steps=[(&#x27;impute&#x27;,\\n                                                  SimpleImputer(strategy=&#x27;most_frequent&#x27;)),\\n                                                 (&#x27;encode&#x27;,\\n                                                  OneHotEncoder(handle_unknown=&#x27;ignore&#x27;,\\n                                                                sparse_output=False))]),\\n                                 [&#x27;synthetic_group&#x27;])])\&quot;, \&quot;preprocess__categorical\&quot;: \&quot;Pipeline(steps=[(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;most_frequent&#x27;)),\\n                (&#x27;encode&#x27;,\\n                 OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False))])\&quot;, \&quot;preprocess__categorical__encode\&quot;: \&quot;OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False)\&quot;, \&quot;preprocess__categorical__encode__categories\&quot;: \&quot;auto\&quot;, \&quot;preprocess__categorical__encode__drop\&quot;: null, \&quot;preprocess__categorical__encode__dtype\&quot;: \&quot;&lt;class &#x27;numpy.float64&#x27;&gt;\&quot;, \&quot;preprocess__categorical__encode__feature_name_combiner\&quot;: \&quot;concat\&quot;, \&quot;preprocess__categorical__encode__handle_unknown\&quot;: \&quot;ignore\&quot;, \&quot;preprocess__categorical__encode__max_categories\&quot;: null, \&quot;preprocess__categorical__encode__min_frequency\&quot;: null, \&quot;preprocess__categorical__encode__sparse_output\&quot;: false, \&quot;preprocess__categorical__impute\&quot;: \&quot;SimpleImputer(strategy=&#x27;most_frequent&#x27;)\&quot;, \&quot;preprocess__categorical__impute__add_indicator\&quot;: false, \&quot;preprocess__categorical__impute__copy\&quot;: true, \&quot;preprocess__categorical__impute__fill_value\&quot;: null, \&quot;preprocess__categorical__impute__keep_empty_features\&quot;: false, \&quot;preprocess__categorical__impute__missing_values\&quot;: NaN, \&quot;preprocess__categorical__impute__strategy\&quot;: \&quot;most_frequent\&quot;, \&quot;preprocess__categorical__memory\&quot;: null, \&quot;preprocess__categorical__steps\&quot;: [[\&quot;impute\&quot;, \&quot;SimpleImputer(strategy=&#x27;most_frequent&#x27;)\&quot;], [\&quot;encode\&quot;, \&quot;OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False)\&quot;]], \&quot;preprocess__categorical__transform_input\&quot;: null, \&quot;preprocess__categorical__verbose\&quot;: false, \&quot;preprocess__n_jobs\&quot;: null, \&quot;preprocess__numeric\&quot;: \&quot;Pipeline(steps=[(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;median&#x27;)),\\n                (&#x27;scale&#x27;, StandardScaler())])\&quot;, \&quot;preprocess__numeric__impute\&quot;: \&quot;SimpleImputer(strategy=&#x27;median&#x27;)\&quot;, \&quot;preprocess__numeric__impute__add_indicator\&quot;: false, \&quot;preprocess__numeric__impute__copy\&quot;: true, \&quot;preprocess__numeric__impute__fill_value\&quot;: null, \&quot;preprocess__numeric__impute__keep_empty_features\&quot;: false, \&quot;preprocess__numeric__impute__missing_values\&quot;: NaN, \&quot;preprocess__numeric__impute__strategy\&quot;: \&quot;median\&quot;, \&quot;preprocess__numeric__memory\&quot;: null, \&quot;preprocess__numeric__scale\&quot;: \&quot;StandardScaler()\&quot;, \&quot;preprocess__numeric__scale__copy\&quot;: true, \&quot;preprocess__numeric__scale__with_mean\&quot;: true, \&quot;preprocess__numeric__scale__with_std\&quot;: true, \&quot;preprocess__numeric__steps\&quot;: [[\&quot;impute\&quot;, \&quot;SimpleImputer(strategy=&#x27;median&#x27;)\&quot;], [\&quot;scale\&quot;, \&quot;StandardScaler()\&quot;]], \&quot;preprocess__numeric__transform_input\&quot;: null, \&quot;preprocess__numeric__verbose\&quot;: false, \&quot;preprocess__remainder\&quot;: \&quot;drop\&quot;, \&quot;preprocess__sparse_threshold\&quot;: 0.3, \&quot;preprocess__transformer_weights\&quot;: null, \&quot;preprocess__transformers\&quot;: [[\&quot;numeric\&quot;, \&quot;Pipeline(steps=[(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;median&#x27;)),\\n                (&#x27;scale&#x27;, StandardScaler())])\&quot;, [\&quot;income_signal\&quot;, \&quot;debt_signal\&quot;, \&quot;history_signal\&quot;, \&quot;correlated_proxy\&quot;]], [\&quot;categorical\&quot;, \&quot;Pipeline(steps=[(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;most_frequent&#x27;)),\\n                (&#x27;encode&#x27;,\\n                 OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False))])\&quot;, [\&quot;synthetic_group\&quot;]]], \&quot;preprocess__verbose\&quot;: false, \&quot;preprocess__verbose_feature_names_out\&quot;: true, \&quot;steps\&quot;: [[\&quot;preprocess\&quot;, \&quot;ColumnTransformer(transformers=[(&#x27;numeric&#x27;,\\n                                 Pipeline(steps=[(&#x27;impute&#x27;,\\n                                                  SimpleImputer(strategy=&#x27;median&#x27;)),\\n                                                 (&#x27;scale&#x27;, StandardScaler())]),\\n                                 [&#x27;income_signal&#x27;, &#x27;debt_signal&#x27;,\\n                                  &#x27;history_signal&#x27;, &#x27;correlated_proxy&#x27;]),\\n                                (&#x27;categorical&#x27;,\\n                                 Pipeline(steps=[(&#x27;impute&#x27;,\\n                                                  SimpleImputer(strategy=&#x27;most_frequent&#x27;)),\\n                                                 (&#x27;encode&#x27;,\\n                                                  OneHotEncoder(handle_unknown=&#x27;ignore&#x27;,\\n                                                                sparse_output=False))]),\\n                                 [&#x27;synthetic_group&#x27;])])\&quot;], [\&quot;model\&quot;, \&quot;LogisticRegression(max_iter=1000, random_state=42)\&quot;]], \&quot;transform_input\&quot;: null, \&quot;verbose\&quot;: false}&quot;,
+      &quot;probability_calibrated&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;random_forest&quot;,
+      &quot;model_version_sha256&quot;: &quot;856e8b01cf134354620f7868a26fde9211394a89d0255ee548212a322a7f0c0a&quot;,
+      &quot;version_scope&quot;: &quot;Configuration and dataset fingerprint, not a serialized learned-parameter digest&quot;,
+      &quot;parameters&quot;: &quot;{\&quot;memory\&quot;: null, \&quot;model\&quot;: \&quot;RandomForestClassifier(min_samples_leaf=3, n_estimators=60, n_jobs=1,\\n                       random_state=42)\&quot;, \&quot;model__bootstrap\&quot;: true, \&quot;model__ccp_alpha\&quot;: 0.0, \&quot;model__class_weight\&quot;: null, \&quot;model__criterion\&quot;: \&quot;gini\&quot;, \&quot;model__max_depth\&quot;: null, \&quot;model__max_features\&quot;: \&quot;sqrt\&quot;, \&quot;model__max_leaf_nodes\&quot;: null, \&quot;model__max_samples\&quot;: null, \&quot;model__min_impurity_decrease\&quot;: 0.0, \&quot;model__min_samples_leaf\&quot;: 3, \&quot;model__min_samples_split\&quot;: 2, \&quot;model__min_weight_fraction_leaf\&quot;: 0.0, \&quot;model__monotonic_cst\&quot;: null, \&quot;model__n_estimators\&quot;: 60, \&quot;model__n_jobs\&quot;: 1, \&quot;model__oob_score\&quot;: false, \&quot;model__random_state\&quot;: 42, \&quot;model__verbose\&quot;: 0, \&quot;model__warm_start\&quot;: false, \&quot;preprocess\&quot;: \&quot;ColumnTransformer(transformers=[(&#x27;numeric&#x27;,\\n                                 Pipeline(steps=[(&#x27;impute&#x27;,\\n                                                  SimpleImputer(strategy=&#x27;median&#x27;)),\\n                                                 (&#x27;scale&#x27;, StandardScaler())]),\\n                                 [&#x27;income_signal&#x27;, &#x27;debt_signal&#x27;,\\n                                  &#x27;history_signal&#x27;, &#x27;correlated_proxy&#x27;]),\\n                                (&#x27;categorical&#x27;,\\n                                 Pipeline(steps=[(&#x27;impute&#x27;,\\n                                                  SimpleImputer(strategy=&#x27;most_frequent&#x27;)),\\n                                                 (&#x27;encode&#x27;,\\n                                                  OneHotEncoder(handle_unknown=&#x27;ignore&#x27;,\\n                                                                sparse_output=False))]),\\n                                 [&#x27;synthetic_group&#x27;])])\&quot;, \&quot;preprocess__categorical\&quot;: \&quot;Pipeline(steps=[(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;most_frequent&#x27;)),\\n                (&#x27;encode&#x27;,\\n                 OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False))])\&quot;, \&quot;preprocess__categorical__encode\&quot;: \&quot;OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False)\&quot;, \&quot;preprocess__categorical__encode__categories\&quot;: \&quot;auto\&quot;, \&quot;preprocess__categorical__encode__drop\&quot;: null, \&quot;preprocess__categorical__encode__dtype\&quot;: \&quot;&lt;class &#x27;numpy.float64&#x27;&gt;\&quot;, \&quot;preprocess__categorical__encode__feature_name_combiner\&quot;: \&quot;concat\&quot;, \&quot;preprocess__categorical__encode__handle_unknown\&quot;: \&quot;ignore\&quot;, \&quot;preprocess__categorical__encode__max_categories\&quot;: null, \&quot;preprocess__categorical__encode__min_frequency\&quot;: null, \&quot;preprocess__categorical__encode__sparse_output\&quot;: false, \&quot;preprocess__categorical__impute\&quot;: \&quot;SimpleImputer(strategy=&#x27;most_frequent&#x27;)\&quot;, \&quot;preprocess__categorical__impute__add_indicator\&quot;: false, \&quot;preprocess__categorical__impute__copy\&quot;: true, \&quot;preprocess__categorical__impute__fill_value\&quot;: null, \&quot;preprocess__categorical__impute__keep_empty_features\&quot;: false, \&quot;preprocess__categorical__impute__missing_values\&quot;: NaN, \&quot;preprocess__categorical__impute__strategy\&quot;: \&quot;most_frequent\&quot;, \&quot;preprocess__categorical__memory\&quot;: null, \&quot;preprocess__categorical__steps\&quot;: [[\&quot;impute\&quot;, \&quot;SimpleImputer(strategy=&#x27;most_frequent&#x27;)\&quot;], [\&quot;encode\&quot;, \&quot;OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False)\&quot;]], \&quot;preprocess__categorical__transform_input\&quot;: null, \&quot;preprocess__categorical__verbose\&quot;: false, \&quot;preprocess__n_jobs\&quot;: null, \&quot;preprocess__numeric\&quot;: \&quot;Pipeline(steps=[(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;median&#x27;)),\\n                (&#x27;scale&#x27;, StandardScaler())])\&quot;, \&quot;preprocess__numeric__impute\&quot;: \&quot;SimpleImputer(strategy=&#x27;median&#x27;)\&quot;, \&quot;preprocess__numeric__impute__add_indicator\&quot;: false, \&quot;preprocess__numeric__impute__copy\&quot;: true, \&quot;preprocess__numeric__impute__fill_value\&quot;: null, \&quot;preprocess__numeric__impute__keep_empty_features\&quot;: false, \&quot;preprocess__numeric__impute__missing_values\&quot;: NaN, \&quot;preprocess__numeric__impute__strategy\&quot;: \&quot;median\&quot;, \&quot;preprocess__numeric__memory\&quot;: null, \&quot;preprocess__numeric__scale\&quot;: \&quot;StandardScaler()\&quot;, \&quot;preprocess__numeric__scale__copy\&quot;: true, \&quot;preprocess__numeric__scale__with_mean\&quot;: true, \&quot;preprocess__numeric__scale__with_std\&quot;: true, \&quot;preprocess__numeric__steps\&quot;: [[\&quot;impute\&quot;, \&quot;SimpleImputer(strategy=&#x27;median&#x27;)\&quot;], [\&quot;scale\&quot;, \&quot;StandardScaler()\&quot;]], \&quot;preprocess__numeric__transform_input\&quot;: null, \&quot;preprocess__numeric__verbose\&quot;: false, \&quot;preprocess__remainder\&quot;: \&quot;drop\&quot;, \&quot;preprocess__sparse_threshold\&quot;: 0.3, \&quot;preprocess__transformer_weights\&quot;: null, \&quot;preprocess__transformers\&quot;: [[\&quot;numeric\&quot;, \&quot;Pipeline(steps=[(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;median&#x27;)),\\n                (&#x27;scale&#x27;, StandardScaler())])\&quot;, [\&quot;income_signal\&quot;, \&quot;debt_signal\&quot;, \&quot;history_signal\&quot;, \&quot;correlated_proxy\&quot;]], [\&quot;categorical\&quot;, \&quot;Pipeline(steps=[(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;most_frequent&#x27;)),\\n                (&#x27;encode&#x27;,\\n                 OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False))])\&quot;, [\&quot;synthetic_group\&quot;]]], \&quot;preprocess__verbose\&quot;: false, \&quot;preprocess__verbose_feature_names_out\&quot;: true, \&quot;steps\&quot;: [[\&quot;preprocess\&quot;, \&quot;ColumnTransformer(transformers=[(&#x27;numeric&#x27;,\\n                                 Pipeline(steps=[(&#x27;impute&#x27;,\\n                                                  SimpleImputer(strategy=&#x27;median&#x27;)),\\n                                                 (&#x27;scale&#x27;, StandardScaler())]),\\n                                 [&#x27;income_signal&#x27;, &#x27;debt_signal&#x27;,\\n                                  &#x27;history_signal&#x27;, &#x27;correlated_proxy&#x27;]),\\n                                (&#x27;categorical&#x27;,\\n                                 Pipeline(steps=[(&#x27;impute&#x27;,\\n                                                  SimpleImputer(strategy=&#x27;most_frequent&#x27;)),\\n                                                 (&#x27;encode&#x27;,\\n                                                  OneHotEncoder(handle_unknown=&#x27;ignore&#x27;,\\n                                                                sparse_output=False))]),\\n                                 [&#x27;synthetic_group&#x27;])])\&quot;], [\&quot;model\&quot;, \&quot;RandomForestClassifier(min_samples_leaf=3, n_estimators=60, n_jobs=1,\\n                       random_state=42)\&quot;]], \&quot;transform_input\&quot;: null, \&quot;verbose\&quot;: false}&quot;,
+      &quot;probability_calibrated&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;extra_trees&quot;,
+      &quot;model_version_sha256&quot;: &quot;5e3a8558d96f052a1361f971d770cf3c518285393ce27606ca827d9387ac59c8&quot;,
+      &quot;version_scope&quot;: &quot;Configuration and dataset fingerprint, not a serialized learned-parameter digest&quot;,
+      &quot;parameters&quot;: &quot;{\&quot;memory\&quot;: null, \&quot;model\&quot;: \&quot;ExtraTreesClassifier(min_samples_leaf=3, n_estimators=60, n_jobs=1,\\n                     random_state=42)\&quot;, \&quot;model__bootstrap\&quot;: false, \&quot;model__ccp_alpha\&quot;: 0.0, \&quot;model__class_weight\&quot;: null, \&quot;model__criterion\&quot;: \&quot;gini\&quot;, \&quot;model__max_depth\&quot;: null, \&quot;model__max_features\&quot;: \&quot;sqrt\&quot;, \&quot;model__max_leaf_nodes\&quot;: null, \&quot;model__max_samples\&quot;: null, \&quot;model__min_impurity_decrease\&quot;: 0.0, \&quot;model__min_samples_leaf\&quot;: 3, \&quot;model__min_samples_split\&quot;: 2, \&quot;model__min_weight_fraction_leaf\&quot;: 0.0, \&quot;model__monotonic_cst\&quot;: null, \&quot;model__n_estimators\&quot;: 60, \&quot;model__n_jobs\&quot;: 1, \&quot;model__oob_score\&quot;: false, \&quot;model__random_state\&quot;: 42, \&quot;model__verbose\&quot;: 0, \&quot;model__warm_start\&quot;: false, \&quot;preprocess\&quot;: \&quot;ColumnTransformer(transformers=[(&#x27;numeric&#x27;,\\n                                 Pipeline(steps=[(&#x27;impute&#x27;,\\n                                                  SimpleImputer(strategy=&#x27;median&#x27;)),\\n                                                 (&#x27;scale&#x27;, StandardScaler())]),\\n                                 [&#x27;income_signal&#x27;, &#x27;debt_signal&#x27;,\\n                                  &#x27;history_signal&#x27;, &#x27;correlated_proxy&#x27;]),\\n                                (&#x27;categorical&#x27;,\\n                                 Pipeline(steps=[(&#x27;impute&#x27;,\\n                                                  SimpleImputer(strategy=&#x27;most_frequent&#x27;)),\\n                                                 (&#x27;encode&#x27;,\\n                                                  OneHotEncoder(handle_unknown=&#x27;ignore&#x27;,\\n                                                                sparse_output=False))]),\\n                                 [&#x27;synthetic_group&#x27;])])\&quot;, \&quot;preprocess__categorical\&quot;: \&quot;Pipeline(steps=[(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;most_frequent&#x27;)),\\n                (&#x27;encode&#x27;,\\n                 OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False))])\&quot;, \&quot;preprocess__categorical__encode\&quot;: \&quot;OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False)\&quot;, \&quot;preprocess__categorical__encode__categories\&quot;: \&quot;auto\&quot;, \&quot;preprocess__categorical__encode__drop\&quot;: null, \&quot;preprocess__categorical__encode__dtype\&quot;: \&quot;&lt;class &#x27;numpy.float64&#x27;&gt;\&quot;, \&quot;preprocess__categorical__encode__feature_name_combiner\&quot;: \&quot;concat\&quot;, \&quot;preprocess__categorical__encode__handle_unknown\&quot;: \&quot;ignore\&quot;, \&quot;preprocess__categorical__encode__max_categories\&quot;: null, \&quot;preprocess__categorical__encode__min_frequency\&quot;: null, \&quot;preprocess__categorical__encode__sparse_output\&quot;: false, \&quot;preprocess__categorical__impute\&quot;: \&quot;SimpleImputer(strategy=&#x27;most_frequent&#x27;)\&quot;, \&quot;preprocess__categorical__impute__add_indicator\&quot;: false, \&quot;preprocess__categorical__impute__copy\&quot;: true, \&quot;preprocess__categorical__impute__fill_value\&quot;: null, \&quot;preprocess__categorical__impute__keep_empty_features\&quot;: false, \&quot;preprocess__categorical__impute__missing_values\&quot;: NaN, \&quot;preprocess__categorical__impute__strategy\&quot;: \&quot;most_frequent\&quot;, \&quot;preprocess__categorical__memory\&quot;: null, \&quot;preprocess__categorical__steps\&quot;: [[\&quot;impute\&quot;, \&quot;SimpleImputer(strategy=&#x27;most_frequent&#x27;)\&quot;], [\&quot;encode\&quot;, \&quot;OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False)\&quot;]], \&quot;preprocess__categorical__transform_input\&quot;: null, \&quot;preprocess__categorical__verbose\&quot;: false, \&quot;preprocess__n_jobs\&quot;: null, \&quot;preprocess__numeric\&quot;: \&quot;Pipeline(steps=[(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;median&#x27;)),\\n                (&#x27;scale&#x27;, StandardScaler())])\&quot;, \&quot;preprocess__numeric__impute\&quot;: \&quot;SimpleImputer(strategy=&#x27;median&#x27;)\&quot;, \&quot;preprocess__numeric__impute__add_indicator\&quot;: false, \&quot;preprocess__numeric__impute__copy\&quot;: true, \&quot;preprocess__numeric__impute__fill_value\&quot;: null, \&quot;preprocess__numeric__impute__keep_empty_features\&quot;: false, \&quot;preprocess__numeric__impute__missing_values\&quot;: NaN, \&quot;preprocess__numeric__impute__strategy\&quot;: \&quot;median\&quot;, \&quot;preprocess__numeric__memory\&quot;: null, \&quot;preprocess__numeric__scale\&quot;: \&quot;StandardScaler()\&quot;, \&quot;preprocess__numeric__scale__copy\&quot;: true, \&quot;preprocess__numeric__scale__with_mean\&quot;: true, \&quot;preprocess__numeric__scale__with_std\&quot;: true, \&quot;preprocess__numeric__steps\&quot;: [[\&quot;impute\&quot;, \&quot;SimpleImputer(strategy=&#x27;median&#x27;)\&quot;], [\&quot;scale\&quot;, \&quot;StandardScaler()\&quot;]], \&quot;preprocess__numeric__transform_input\&quot;: null, \&quot;preprocess__numeric__verbose\&quot;: false, \&quot;preprocess__remainder\&quot;: \&quot;drop\&quot;, \&quot;preprocess__sparse_threshold\&quot;: 0.3, \&quot;preprocess__transformer_weights\&quot;: null, \&quot;preprocess__transformers\&quot;: [[\&quot;numeric\&quot;, \&quot;Pipeline(steps=[(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;median&#x27;)),\\n                (&#x27;scale&#x27;, StandardScaler())])\&quot;, [\&quot;income_signal\&quot;, \&quot;debt_signal\&quot;, \&quot;history_signal\&quot;, \&quot;correlated_proxy\&quot;]], [\&quot;categorical\&quot;, \&quot;Pipeline(steps=[(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;most_frequent&#x27;)),\\n                (&#x27;encode&#x27;,\\n                 OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False))])\&quot;, [\&quot;synthetic_group\&quot;]]], \&quot;preprocess__verbose\&quot;: false, \&quot;preprocess__verbose_feature_names_out\&quot;: true, \&quot;steps\&quot;: [[\&quot;preprocess\&quot;, \&quot;ColumnTransformer(transformers=[(&#x27;numeric&#x27;,\\n                                 Pipeline(steps=[(&#x27;impute&#x27;,\\n                                                  SimpleImputer(strategy=&#x27;median&#x27;)),\\n                                                 (&#x27;scale&#x27;, StandardScaler())]),\\n                                 [&#x27;income_signal&#x27;, &#x27;debt_signal&#x27;,\\n                                  &#x27;history_signal&#x27;, &#x27;correlated_proxy&#x27;]),\\n                                (&#x27;categorical&#x27;,\\n                                 Pipeline(steps=[(&#x27;impute&#x27;,\\n                                                  SimpleImputer(strategy=&#x27;most_frequent&#x27;)),\\n                                                 (&#x27;encode&#x27;,\\n                                                  OneHotEncoder(handle_unknown=&#x27;ignore&#x27;,\\n                                                                sparse_output=False))]),\\n                                 [&#x27;synthetic_group&#x27;])])\&quot;], [\&quot;model\&quot;, \&quot;ExtraTreesClassifier(min_samples_leaf=3, n_estimators=60, n_jobs=1,\\n                     random_state=42)\&quot;]], \&quot;transform_input\&quot;: null, \&quot;verbose\&quot;: false}&quot;,
+      &quot;probability_calibrated&quot;: true
+    }
+  ]
+}</pre></section><section><h2>Performance</h2><pre>{
+  &quot;logistic&quot;: {
+    &quot;accuracy&quot;: 0.9,
+    &quot;auroc&quot;: 0.9277777777777778,
+    &quot;precision&quot;: 0.9285714285714286,
+    &quot;recall&quot;: 0.8666666666666667,
+    &quot;f1&quot;: 0.896551724137931,
+    &quot;brier&quot;: 0.09036473751349794,
+    &quot;log_loss&quot;: 0.33463063080103433
+  },
+  &quot;random_forest&quot;: {
+    &quot;accuracy&quot;: 0.8833333333333333,
+    &quot;auroc&quot;: 0.9438888888888889,
+    &quot;precision&quot;: 0.9259259259259259,
+    &quot;recall&quot;: 0.8333333333333334,
+    &quot;f1&quot;: 0.8771929824561403,
+    &quot;brier&quot;: 0.08349117941431201,
+    &quot;log_loss&quot;: 0.30825024991201855
+  },
+  &quot;extra_trees&quot;: {
+    &quot;accuracy&quot;: 0.8833333333333333,
+    &quot;auroc&quot;: 0.9366666666666666,
+    &quot;precision&quot;: 0.896551724137931,
+    &quot;recall&quot;: 0.8666666666666667,
+    &quot;f1&quot;: 0.8813559322033898,
+    &quot;brier&quot;: 0.08624103259521466,
+    &quot;log_loss&quot;: 0.3206392150381326
+  }
+}</pre></section><section><h2>Models</h2><pre>[
+  {
+    &quot;name&quot;: &quot;logistic&quot;,
+    &quot;validation&quot;: {
+      &quot;accuracy&quot;: 0.8987341772151899,
+      &quot;auroc&quot;: 0.9647435897435898,
+      &quot;precision&quot;: 0.8636363636363636,
+      &quot;recall&quot;: 0.95,
+      &quot;f1&quot;: 0.9047619047619048,
+      &quot;brier&quot;: 0.0753084324895165,
+      &quot;log_loss&quot;: 0.24840462314100067
+    },
+    &quot;cross_validation&quot;: null,
+    &quot;eligible&quot;: true,
+    &quot;deployed&quot;: true
+  },
+  {
+    &quot;name&quot;: &quot;random_forest&quot;,
+    &quot;validation&quot;: {
+      &quot;accuracy&quot;: 0.8734177215189873,
+      &quot;auroc&quot;: 0.967948717948718,
+      &quot;precision&quot;: 0.875,
+      &quot;recall&quot;: 0.875,
+      &quot;f1&quot;: 0.875,
+      &quot;brier&quot;: 0.0746223170055758,
+      &quot;log_loss&quot;: 0.23031599376636297
+    },
+    &quot;cross_validation&quot;: null,
+    &quot;eligible&quot;: true,
+    &quot;deployed&quot;: false
+  },
+  {
+    &quot;name&quot;: &quot;extra_trees&quot;,
+    &quot;validation&quot;: {
+      &quot;accuracy&quot;: 0.8734177215189873,
+      &quot;auroc&quot;: 0.9730769230769231,
+      &quot;precision&quot;: 0.8409090909090909,
+      &quot;recall&quot;: 0.925,
+      &quot;f1&quot;: 0.8809523809523809,
+      &quot;brier&quot;: 0.07187260992309516,
+      &quot;log_loss&quot;: 0.2384652357406077
+    },
+    &quot;cross_validation&quot;: null,
+    &quot;eligible&quot;: true,
+    &quot;deployed&quot;: false
+  }
+]</pre></section><section><h2>Explanations</h2><pre>{
+  &quot;method&quot;: &quot;marginal_feature_replacement&quot;,
+  &quot;scale&quot;: &quot;P(class=1)&quot;,
+  &quot;class_1&quot;: 1,
+  &quot;model&quot;: &quot;logistic&quot;,
+  &quot;features&quot;: [
+    &quot;income_signal&quot;,
+    &quot;debt_signal&quot;,
+    &quot;history_signal&quot;,
+    &quot;correlated_proxy&quot;,
+    &quot;synthetic_group&quot;
+  ],
+  &quot;attributions&quot;: [
+    [
+      -0.000607843779833972,
+      -0.053880338602986216,
+      -0.015227632833938992,
+      -0.4236127339670829,
+      -0.012995839852930194
+    ],
+    [
+      -0.014680780552925876,
+      -0.02113982916621604,
+      0.02338607181570851,
+      0.41950555528547606,
+      0.0
+    ],
+    [
+      0.00840155303754736,
+      0.006484758697675397,
+      -0.04906682119332914,
+      -0.4290938971034277,
+      -0.014761695436264224
+    ],
+    [
+      0.011139396165951831,
+      0.13904439804276925,
+      -0.028237633098508574,
+      0.26269688141140946,
+      0.0
+    ]
+  ],
+  &quot;global_importance&quot;: [
+    {
+      &quot;feature&quot;: &quot;correlated_proxy&quot;,
+      &quot;importance&quot;: 0.38372726694184905
+    },
+    {
+      &quot;feature&quot;: &quot;debt_signal&quot;,
+      &quot;importance&quot;: 0.055137331127411725
+    },
+    {
+      &quot;feature&quot;: &quot;history_signal&quot;,
+      &quot;importance&quot;: 0.028979539735371304
+    },
+    {
+      &quot;feature&quot;: &quot;income_signal&quot;,
+      &quot;importance&quot;: 0.00870739338406476
+    },
+    {
+      &quot;feature&quot;: &quot;synthetic_group&quot;,
+      &quot;importance&quot;: 0.0069393838222986046
+    }
+  ],
+  &quot;scope&quot;: &quot;global importance averages only the supplied rows&quot;,
+  &quot;limitations&quot;: [
+    &quot;Marginal replacement may be off-manifold and is not causal or additive SHAP&quot;
+  ]
+}</pre></section><section><h2>Verification</h2><pre>{
+  &quot;algorithm&quot;: &quot;ERE-0.1&quot;,
+  &quot;status&quot;: &quot;empirical_evidence_only&quot;,
+  &quot;inference&quot;: &quot;empirical&quot;,
+  &quot;eligible_agreeing_models&quot;: 3,
+  &quot;models_total&quot;: 3,
+  &quot;perturbation_draws&quot;: 8,
+  &quot;features&quot;: [
+    {
+      &quot;feature&quot;: &quot;income_signal&quot;,
+      &quot;attribution&quot;: -0.000607843779833972,
+      &quot;direction&quot;: -1,
+      &quot;model_support&quot;: 0.0,
+      &quot;model_successes&quot;: 0,
+      &quot;model_lower_bound&quot;: null,
+      &quot;perturbation_support&quot;: 0.0,
+      &quot;perturbation_lower_bound&quot;: null,
+      &quot;deletion_effect&quot;: 0.009312402046349866,
+      &quot;fidelity_pass&quot;: false,
+      &quot;temporal_support&quot;: null,
+      &quot;status&quot;: &quot;unverified&quot;,
+      &quot;reasons&quot;: [
+        &quot;not a nonzero deployed top-k reason&quot;,
+        &quot;signed deletion fidelity requirement failed or unavailable&quot;,
+        &quot;empirical model support below threshold&quot;,
+        &quot;empirical perturbation support below threshold&quot;
+      ]
+    },
+    {
+      &quot;feature&quot;: &quot;debt_signal&quot;,
+      &quot;attribution&quot;: -0.053880338602986216,
+      &quot;direction&quot;: -1,
+      &quot;model_support&quot;: 1.0,
+      &quot;model_successes&quot;: 3,
+      &quot;model_lower_bound&quot;: null,
+      &quot;perturbation_support&quot;: 1.0,
+      &quot;perturbation_lower_bound&quot;: null,
+      &quot;deletion_effect&quot;: 0.01252341406706975,
+      &quot;fidelity_pass&quot;: false,
+      &quot;temporal_support&quot;: null,
+      &quot;status&quot;: &quot;unverified&quot;,
+      &quot;reasons&quot;: [
+        &quot;signed deletion fidelity requirement failed or unavailable&quot;
+      ]
+    },
+    {
+      &quot;feature&quot;: &quot;history_signal&quot;,
+      &quot;attribution&quot;: -0.015227632833938992,
+      &quot;direction&quot;: -1,
+      &quot;model_support&quot;: 0.0,
+      &quot;model_successes&quot;: 0,
+      &quot;model_lower_bound&quot;: null,
+      &quot;perturbation_support&quot;: 0.0,
+      &quot;perturbation_lower_bound&quot;: null,
+      &quot;deletion_effect&quot;: -0.024428223352788964,
+      &quot;fidelity_pass&quot;: true,
+      &quot;temporal_support&quot;: null,
+      &quot;status&quot;: &quot;unverified&quot;,
+      &quot;reasons&quot;: [
+        &quot;not a nonzero deployed top-k reason&quot;,
+        &quot;empirical model support below threshold&quot;,
+        &quot;empirical perturbation support below threshold&quot;
+      ]
+    },
+    {
+      &quot;feature&quot;: &quot;correlated_proxy&quot;,
+      &quot;attribution&quot;: -0.4236127339670829,
+      &quot;direction&quot;: -1,
+      &quot;model_support&quot;: 1.0,
+      &quot;model_successes&quot;: 3,
+      &quot;model_lower_bound&quot;: null,
+      &quot;perturbation_support&quot;: 1.0,
+      &quot;perturbation_lower_bound&quot;: null,
+      &quot;deletion_effect&quot;: -0.3433892770592534,
+      &quot;fidelity_pass&quot;: true,
+      &quot;temporal_support&quot;: null,
+      &quot;status&quot;: &quot;empirically_supported&quot;,
+      &quot;reasons&quot;: []
+    },
+    {
+      &quot;feature&quot;: &quot;synthetic_group&quot;,
+      &quot;attribution&quot;: -0.012995839852930194,
+      &quot;direction&quot;: -1,
+      &quot;model_support&quot;: 0.0,
+      &quot;model_successes&quot;: 0,
+      &quot;model_lower_bound&quot;: null,
+      &quot;perturbation_support&quot;: 0.0,
+      &quot;perturbation_lower_bound&quot;: null,
+      &quot;deletion_effect&quot;: -0.00649791992646509,
+      &quot;fidelity_pass&quot;: false,
+      &quot;temporal_support&quot;: null,
+      &quot;status&quot;: &quot;unverified&quot;,
+      &quot;reasons&quot;: [
+        &quot;not a nonzero deployed top-k reason&quot;,
+        &quot;signed deletion fidelity requirement failed or unavailable&quot;,
+        &quot;empirical model support below threshold&quot;,
+        &quot;empirical perturbation support below threshold&quot;
+      ]
+    }
+  ],
+  &quot;verified_reasons&quot;: [],
+  &quot;empirically_supported_reasons&quot;: [
+    &quot;correlated_proxy&quot;
+  ],
+  &quot;unverified_reasons&quot;: [
+    &quot;income_signal&quot;,
+    &quot;debt_signal&quot;,
+    &quot;history_signal&quot;,
+    &quot;synthetic_group&quot;
+  ],
+  &quot;summary_score&quot;: 50.0,
+  &quot;score_is_probability&quot;: false,
+  &quot;rank_correlation&quot;: 0.7999999999999998,
+  &quot;direction_agreement&quot;: [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.6666666666666666
+  ],
+  &quot;shifted&quot;: false,
+  &quot;temporal_evidence_available&quot;: false,
+  &quot;human_review_recommended&quot;: true,
+  &quot;config&quot;: {
+    &quot;confidence_level&quot;: 0.95,
+    &quot;reliability_threshold&quot;: 0.8,
+    &quot;top_k&quot;: 2,
+    &quot;min_models&quot;: 3,
+    &quot;robustness_threshold&quot;: 0.8,
+    &quot;fidelity_threshold&quot;: 0.01,
+    &quot;temporal_threshold&quot;: 0.8
+  },
+  &quot;sampling_contract&quot;: null,
+  &quot;assumptions&quot;: [
+    &quot;Compatible feature definitions, probability scale and reference distribution&quot;,
+    &quot;iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data&quot;,
+    &quot;iid perturbations from declared fixed constrained distribution for perturbation bounds&quot;,
+    &quot;Familywise bounds apply to one input; repeated adaptive queries need a new error budget&quot;
+  ],
+  &quot;limitations&quot;: [
+    &quot;No guarantee over the full theoretical Rashomon set&quot;,
+    &quot;Deletion sensitivity is an operational fidelity diagnostic, not causal truth&quot;,
+    &quot;No temporal generalization guarantee; unobserved drift may remain&quot;,
+    &quot;Empirical fixed collections do not support iid model confidence intervals&quot;
+  ],
+  &quot;prediction&quot;: 0,
+  &quot;probability&quot;: 0.08507326353317068,
+  &quot;positive_class&quot;: 1,
+  &quot;deployed_model&quot;: &quot;logistic&quot;,
+  &quot;all_attributions&quot;: [
+    [
+      -0.000607843779833972,
+      -0.053880338602986216,
+      -0.015227632833938992,
+      -0.4236127339670829,
+      -0.012995839852930194
+    ],
+    [
+      -0.02807875029542286,
+      -0.07054322606256423,
+      -0.023206306021289792,
+      -0.3742577678661762,
+      -0.016404400904672226
+    ],
+    [
+      -0.03067789728437144,
+      -0.07812175382244278,
+      -0.020831598262467263,
+      -0.39106772676120727,
+      3.185365186064715e-05
+    ]
+  ],
+  &quot;model_names&quot;: [
+    &quot;logistic&quot;,
+    &quot;random_forest&quot;,
+    &quot;extra_trees&quot;
+  ],
+  &quot;experiment_id&quot;: &quot;dc5fe6a54f8c4280976fb3374bfacf19&quot;,
+  &quot;dataset_sha256&quot;: &quot;45b5d5f265c0394e683ce486a563c06381db0e1f86e9f2b0b0d26f0ca07d6974&quot;,
+  &quot;timestamp&quot;: &quot;2026-11-25T22:18:33.327666+00:00&quot;,
+  &quot;fidelity_reference&quot;: &quot;disjoint training reference rows; operational signed deletion diagnostic&quot;,
+  &quot;perturbation_scope&quot;: &quot;donor interpolation with observed ranges; dependencies require a caller validator&quot;
+}</pre></section><section><h2>Verification Coverage</h2><pre>{
+  &quot;audited_rows&quot;: 4,
+  &quot;evaluation_rows&quot;: 60,
+  &quot;selection&quot;: &quot;First max_verifications rows; descriptive subset&quot;,
+  &quot;formal&quot;: 0.0,
+  &quot;empirical&quot;: 1.0,
+  &quot;abstention&quot;: 1.0
+}</pre></section><section><h2>Fairness</h2><pre>{
+  &quot;groups&quot;: [
+    {
+      &quot;group&quot;: &quot;B&quot;,
+      &quot;n&quot;: 28,
+      &quot;small_sample&quot;: false,
+      &quot;selection_rate&quot;: {
+        &quot;value&quot;: 0.5357142857142857,
+        &quot;successes&quot;: 15,
+        &quot;n&quot;: 28,
+        &quot;interval&quot;: [
+          0.27479286136564696,
+          0.7831883713940285
+        ]
+      },
+      &quot;true_positive_rate&quot;: {
+        &quot;value&quot;: 0.9285714285714286,
+        &quot;successes&quot;: 13,
+        &quot;n&quot;: 14,
+        &quot;interval&quot;: [
+          0.5536627382218159,
+          0.9997764612021691
+        ]
+      },
+      &quot;false_positive_rate&quot;: {
+        &quot;value&quot;: 0.14285714285714285,
+        &quot;successes&quot;: 2,
+        &quot;n&quot;: 14,
+        &quot;interval&quot;: [
+          0.006002379364786223,
+          0.5337759901030066
+        ]
+      },
+      &quot;error_rate&quot;: {
+        &quot;value&quot;: 0.10714285714285714,
+        &quot;successes&quot;: 3,
+        &quot;n&quot;: 28,
+        &quot;interval&quot;: [
+          0.010510557167316642,
+          0.3552565162818039
+        ]
+      }
+    },
+    {
+      &quot;group&quot;: &quot;A&quot;,
+      &quot;n&quot;: 32,
+      &quot;small_sample&quot;: false,
+      &quot;selection_rate&quot;: {
+        &quot;value&quot;: 0.40625,
+        &quot;successes&quot;: 13,
+        &quot;n&quot;: 32,
+        &quot;interval&quot;: [
+          0.18580605692255237,
+          0.657825856585129
+        ]
+      },
+      &quot;true_positive_rate&quot;: {
+        &quot;value&quot;: 0.8125,
+        &quot;successes&quot;: 13,
+        &quot;n&quot;: 16,
+        &quot;interval&quot;: [
+          0.445860441183938,
+          0.9811400448396883
+        ]
+      },
+      &quot;false_positive_rate&quot;: {
+        &quot;value&quot;: 0.0,
+        &quot;successes&quot;: 0,
+        &quot;n&quot;: 16,
+        &quot;interval&quot;: [
+          0.0,
+          0.3026864147078179
+        ]
+      },
+      &quot;error_rate&quot;: {
+        &quot;value&quot;: 0.09375,
+        &quot;successes&quot;: 3,
+        &quot;n&quot;: 32,
+        &quot;interval&quot;: [
+          0.009159508923697475,
+          0.3168662914285361
+        ]
+      }
+    }
+  ],
+  &quot;demographic_parity&quot;: {
+    &quot;difference&quot;: 0.1294642857142857,
+    &quot;interval&quot;: [
+      0.0,
+      0.5973823144714762
+    ]
+  },
+  &quot;equal_opportunity&quot;: {
+    &quot;difference&quot;: 0.1160714285714286,
+    &quot;interval&quot;: [
+      0.0,
+      0.5539160200182311
+    ]
+  },
+  &quot;false_positive_disparity&quot;: {
+    &quot;difference&quot;: 0.14285714285714285,
+    &quot;interval&quot;: [
+      0.0,
+      0.5337759901030066
+    ]
+  },
+  &quot;equalized_odds_difference&quot;: 0.14285714285714285,
+  &quot;disparate_impact&quot;: 0.7583333333333333,
+  &quot;confidence_level&quot;: 0.95,
+  &quot;interval_scope&quot;: &quot;Simultaneous exact binomial rate intervals; independent rows required&quot;,
+  &quot;limitations&quot;: &quot;Observed disparities do not establish ethical fairness or legal compliance; protected groups must be specified by the auditor.&quot;
+}</pre></section><section><h2>Group Explanation Reliability</h2><pre>[
+  {
+    &quot;group&quot;: &quot;B&quot;,
+    &quot;n_audited&quot;: 2,
+    &quot;formal_verification_coverage&quot;: 0.0,
+    &quot;empirical_support_coverage&quot;: 1.0,
+    &quot;feature_mean_model_support&quot;: {
+      &quot;income_signal&quot;: 0.0,
+      &quot;debt_signal&quot;: 0.6666666666666666,
+      &quot;history_signal&quot;: 0.16666666666666666,
+      &quot;correlated_proxy&quot;: 1.0,
+      &quot;synthetic_group&quot;: 0.0
+    },
+    &quot;scope&quot;: &quot;Descriptive first-row audit subset; not a population fairness guarantee&quot;
+  },
+  {
+    &quot;group&quot;: &quot;A&quot;,
+    &quot;n_audited&quot;: 2,
+    &quot;formal_verification_coverage&quot;: 0.0,
+    &quot;empirical_support_coverage&quot;: 1.0,
+    &quot;feature_mean_model_support&quot;: {
+      &quot;income_signal&quot;: 0.0,
+      &quot;debt_signal&quot;: 0.3333333333333333,
+      &quot;history_signal&quot;: 0.5,
+      &quot;correlated_proxy&quot;: 1.0,
+      &quot;synthetic_group&quot;: 0.0
+    },
+    &quot;scope&quot;: &quot;Descriptive first-row audit subset; not a population fairness guarantee&quot;
+  }
+]</pre></section><section><h2>Stress</h2><pre>{
+  &quot;severity&quot;: 0.1,
+  &quot;baseline&quot;: {
+    &quot;mean_probability&quot;: 0.48798815681077284,
+    &quot;mean_confidence&quot;: 0.9125583940888404,
+    &quot;feature_importance&quot;: {
+      &quot;income_signal&quot;: 0.02417098522473019,
+      &quot;debt_signal&quot;: 0.05916773744215766,
+      &quot;history_signal&quot;: 0.0477177207779904,
+      &quot;correlated_proxy&quot;: 0.3649528493560237,
+      &quot;synthetic_group&quot;: 0.005216195174535759
+    },
+    &quot;empirical_support_coverage&quot;: 1.0,
+    &quot;performance&quot;: {
+      &quot;accuracy&quot;: 0.9,
+      &quot;auroc&quot;: 0.9277777777777778,
+      &quot;precision&quot;: 0.9285714285714286,
+      &quot;recall&quot;: 0.8666666666666667,
+      &quot;f1&quot;: 0.896551724137931,
+      &quot;brier&quot;: 0.09036473751349794,
+      &quot;log_loss&quot;: 0.33463063080103433
+    }
+  },
+  &quot;scenarios&quot;: {
+    &quot;numerical_noise&quot;: {
+      &quot;mean_probability&quot;: 0.48536008814790893,
+      &quot;mean_confidence&quot;: 0.9078239456327941,
+      &quot;decision_change_rate&quot;: 0.0,
+      &quot;mean_magnitude_rank_correlation&quot;: 0.9849999999999998,
+      &quot;signed_top_k_retention&quot;: 0.975,
+      &quot;feature_importance&quot;: {
+        &quot;income_signal&quot;: 0.025907960698875306,
+        &quot;debt_signal&quot;: 0.06046531147648491,
+        &quot;history_signal&quot;: 0.04874052724298238,
+        &quot;correlated_proxy&quot;: 0.35836770354759223,
+        &quot;synthetic_group&quot;: 0.005190949434573274
+      },
+      &quot;empirical_support_coverage&quot;: 1.0,
+      &quot;performance&quot;: {
+        &quot;accuracy&quot;: 0.9,
+        &quot;auroc&quot;: 0.918888888888889,
+        &quot;precision&quot;: 0.9285714285714286,
+        &quot;recall&quot;: 0.8666666666666667,
+        &quot;f1&quot;: 0.896551724137931,
+        &quot;brier&quot;: 0.09358163960194353,
+        &quot;log_loss&quot;: 0.3485573195904745
+      }
+    },
+    &quot;missing_features&quot;: {
+      &quot;mean_probability&quot;: 0.4848540289984623,
+      &quot;mean_confidence&quot;: 0.8888257286111065,
+      &quot;decision_change_rate&quot;: 0.06666666666666667,
+      &quot;mean_magnitude_rank_correlation&quot;: 0.8899999999999999,
+      &quot;signed_top_k_retention&quot;: 0.875,
+      &quot;feature_importance&quot;: {
+        &quot;income_signal&quot;: 0.02774500485196364,
+        &quot;debt_signal&quot;: 0.08437992315571671,
+        &quot;history_signal&quot;: 0.056636398382959544,
+        &quot;correlated_proxy&quot;: 0.3128675012669526,
+        &quot;synthetic_group&quot;: 0.007987254684959672
+      },
+      &quot;empirical_support_coverage&quot;: 0.0,
+      &quot;performance&quot;: {
+        &quot;accuracy&quot;: 0.8333333333333334,
+        &quot;auroc&quot;: 0.9055555555555556,
+        &quot;precision&quot;: 0.8571428571428571,
+        &quot;recall&quot;: 0.8,
+        &quot;f1&quot;: 0.8275862068965517,
+        &quot;brier&quot;: 0.11367418991550425,
+        &quot;log_loss&quot;: 0.39667971470196883
+      }
+    },
+    &quot;population_shift&quot;: {
+      &quot;mean_probability&quot;: 0.6048914937060145,
+      &quot;mean_confidence&quot;: 0.8664388316587677,
+      &quot;decision_change_rate&quot;: 0.06666666666666667,
+      &quot;mean_magnitude_rank_correlation&quot;: 0.7649999999999999,
+      &quot;signed_top_k_retention&quot;: 0.8,
+      &quot;feature_importance&quot;: {
+        &quot;income_signal&quot;: 0.03335596772879844,
+        &quot;debt_signal&quot;: 0.05202715294169517,
+        &quot;history_signal&quot;: 0.054791949568518385,
+        &quot;correlated_proxy&quot;: 0.3344008838326718,
+        &quot;synthetic_group&quot;: 0.005663151208376042
+      },
+      &quot;empirical_support_coverage&quot;: 1.0,
+      &quot;performance&quot;: {
+        &quot;accuracy&quot;: 0.9,
+        &quot;auroc&quot;: 0.9277777777777778,
+        &quot;precision&quot;: 0.875,
+        &quot;recall&quot;: 0.9333333333333333,
+        &quot;f1&quot;: 0.9032258064516129,
+        &quot;brier&quot;: 0.10466844622517361,
+        &quot;log_loss&quot;: 0.3975225230121262
+      }
+    },
+    &quot;broken_correlations&quot;: {
+      &quot;mean_probability&quot;: 0.4900598562132709,
+      &quot;mean_confidence&quot;: 0.9159342819375951,
+      &quot;decision_change_rate&quot;: 0.06666666666666667,
+      &quot;mean_magnitude_rank_correlation&quot;: 0.9999999999999998,
+      &quot;signed_top_k_retention&quot;: 1.0,
+      &quot;feature_importance&quot;: {
+        &quot;income_signal&quot;: 0.02334917568588361,
+        &quot;debt_signal&quot;: 0.055723134651466985,
+        &quot;history_signal&quot;: 0.04723621216975899,
+        &quot;correlated_proxy&quot;: 0.3678370644132152,
+        &quot;synthetic_group&quot;: 0.004967499727244901
+      },
+      &quot;empirical_support_coverage&quot;: 1.0,
+      &quot;performance&quot;: {
+        &quot;accuracy&quot;: 0.8666666666666667,
+        &quot;auroc&quot;: 0.8911111111111111,
+        &quot;precision&quot;: 0.8928571428571429,
+        &quot;recall&quot;: 0.8333333333333334,
+        &quot;f1&quot;: 0.8620689655172413,
+        &quot;brier&quot;: 0.11498676883755725,
+        &quot;log_loss&quot;: 0.42990598634239435
+      }
+    }
+  },
+  &quot;explanation_cases&quot;: 20,
+  &quot;verification_cases&quot;: 1,
+  &quot;scope&quot;: &quot;Deliberate bounded stress diagnostics; empirical support coverage only, no formal shift validity or causal realism guarantee&quot;
+}</pre></section><section><h2>Drift</h2><pre>{
+  &quot;shifted&quot;: false,
+  &quot;features&quot;: [
+    {
+      &quot;feature&quot;: &quot;income_signal&quot;,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;current_missing&quot;: 0.0,
+      &quot;missing_pvalue&quot;: 1.0,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;pvalue&quot;: 0.08819235557785642,
+      &quot;ks&quot;: 0.18541666666666667,
+      &quot;wasserstein&quot;: 0.16730350849453066,
+      &quot;psi&quot;: 0.22187005186510408,
+      &quot;jensen_shannon_divergence&quot;: 0.03915280753974419,
+      &quot;adjusted_pvalue&quot;: 0.9701159113564206,
+      &quot;missing_adjusted_pvalue&quot;: 1.0,
+      &quot;shifted&quot;: false
+    },
+    {
+      &quot;feature&quot;: &quot;debt_signal&quot;,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;current_missing&quot;: 0.0,
+      &quot;missing_pvalue&quot;: 1.0,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;pvalue&quot;: 0.9618130888063152,
+      &quot;ks&quot;: 0.07291666666666663,
+      &quot;wasserstein&quot;: 0.1408468758673648,
+      &quot;psi&quot;: 0.0981994598084642,
+      &quot;jensen_shannon_divergence&quot;: 0.017562355899032118,
+      &quot;adjusted_pvalue&quot;: 1.0,
+      &quot;missing_adjusted_pvalue&quot;: 1.0,
+      &quot;shifted&quot;: false
+    },
+    {
+      &quot;feature&quot;: &quot;history_signal&quot;,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;current_missing&quot;: 0.0,
+      &quot;missing_pvalue&quot;: 1.0,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;pvalue&quot;: 0.3511159389272987,
+      &quot;ks&quot;: 0.1375,
+      &quot;wasserstein&quot;: 0.2555649930059626,
+      &quot;psi&quot;: 0.23665038776271277,
+      &quot;jensen_shannon_divergence&quot;: 0.04058617512940022,
+      &quot;adjusted_pvalue&quot;: 1.0,
+      &quot;missing_adjusted_pvalue&quot;: 1.0,
+      &quot;shifted&quot;: false
+    },
+    {
+      &quot;feature&quot;: &quot;correlated_proxy&quot;,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;current_missing&quot;: 0.0,
+      &quot;missing_pvalue&quot;: 1.0,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;pvalue&quot;: 0.44702048757132723,
+      &quot;ks&quot;: 0.12708333333333333,
+      &quot;wasserstein&quot;: 0.26023919597336315,
+      &quot;psi&quot;: 0.25911858803489685,
+      &quot;jensen_shannon_divergence&quot;: 0.045682443482420426,
+      &quot;adjusted_pvalue&quot;: 1.0,
+      &quot;missing_adjusted_pvalue&quot;: 1.0,
+      &quot;shifted&quot;: false
+    },
+    {
+      &quot;feature&quot;: &quot;synthetic_group&quot;,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;current_missing&quot;: 0.0,
+      &quot;missing_pvalue&quot;: 1.0,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;pvalue&quot;: 0.6009885890487174,
+      &quot;unseen_categories&quot;: [],
+      &quot;sparse_cells&quot;: false,
+      &quot;jensen_shannon_divergence&quot;: 0.00109811552463072,
+      &quot;adjusted_pvalue&quot;: 1.0,
+      &quot;missing_adjusted_pvalue&quot;: 1.0,
+      &quot;shifted&quot;: false
+    }
+  ],
+  &quot;joint_correlation&quot;: {
+    &quot;features&quot;: [
+      &quot;income_signal&quot;,
+      &quot;debt_signal&quot;,
+      &quot;history_signal&quot;,
+      &quot;correlated_proxy&quot;
+    ],
+    &quot;reference_complete_cases&quot;: 160,
+    &quot;current_complete_cases&quot;: 60,
+    &quot;permutations&quot;: 199,
+    &quot;method&quot;: &quot;Permutation squared Frobenius correlation difference (upper triangle)&quot;,
+    &quot;scope&quot;: &quot;Complete-case joint numeric distribution; at most first30 numeric features; independent exchangeable rows required&quot;,
+    &quot;statistic&quot;: 0.006983348628612306,
+    &quot;pvalue&quot;: 0.985,
+    &quot;sampled_reference_n&quot;: 160,
+    &quot;sampled_current_n&quot;: 60,
+    &quot;seed&quot;: 42,
+    &quot;adjusted_pvalue&quot;: 1.0,
+    &quot;shifted&quot;: false
+  },
+  &quot;alpha&quot;: 0.05,
+  &quot;correction&quot;: &quot;Holm over marginal, missingness and joint correlation tests&quot;,
+  &quot;limitations&quot;: &quot;Independent observations required; sparse categorical chi-square tests are approximate. Marginal shift is not concept drift. This batch test does not certify an individual input as in distribution.&quot;
+}</pre></section><section><h2>Counterfactuals</h2><pre>[
+  {
+    &quot;row&quot;: 0,
+    &quot;result&quot;: {
+      &quot;original_class&quot;: 0,
+      &quot;desired_class&quot;: 1,
+      &quot;candidates&quot;: [
+        {
+          &quot;features&quot;: {
+            &quot;income_signal&quot;: 0.0382108880248523,
+            &quot;debt_signal&quot;: -0.713120620813682,
+            &quot;history_signal&quot;: 0.9254807206916718,
+            &quot;correlated_proxy&quot;: 0.05316197489191565,
+            &quot;synthetic_group&quot;: &quot;B&quot;
+          },
+          &quot;probability&quot;: 0.5765609109819078,
+          &quot;distance&quot;: 1.0044579418290325,
+          &quot;comparison_models&quot;: 3
+        },
+        {
+          &quot;features&quot;: {
+            &quot;income_signal&quot;: -0.04382527085173203,
+            &quot;debt_signal&quot;: -0.8087716532888274,
+            &quot;history_signal&quot;: 0.833954482235775,
+            &quot;correlated_proxy&quot;: 0.08925748346709406,
+            &quot;synthetic_group&quot;: &quot;B&quot;
+          },
+          &quot;probability&quot;: 0.5484647525467593,
+          &quot;distance&quot;: 1.0275043440739298,
+          &quot;comparison_models&quot;: 3
+        },
+        {
+          &quot;features&quot;: {
+            &quot;income_signal&quot;: -0.10512839588696228,
+            &quot;debt_signal&quot;: -0.900971103457235,
+            &quot;history_signal&quot;: 0.8926094107686686,
+            &quot;correlated_proxy&quot;: 0.39394243531615736,
+            &quot;synthetic_group&quot;: &quot;B&quot;
+          },
+          &quot;probability&quot;: 0.6514192566305235,
+          &quot;distance&quot;: 1.264933159852914,
+          &quot;comparison_models&quot;: 3
+        }
+      ],
+      &quot;feasible_candidates&quot;: 800,
+      &quot;min_diversity&quot;: 0.25,
+      &quot;interpolation_steps&quot;: 5,
+      &quot;scope&quot;: &quot;Finite donor/interpolation search with greedy distance-separated selection; no continuous global optimality. Model changes are not causal or guaranteed real-world outcomes.&quot;
+    }
+  },
+  {
+    &quot;row&quot;: 1,
+    &quot;result&quot;: {
+      &quot;original_class&quot;: 1,
+      &quot;desired_class&quot;: 0,
+      &quot;candidates&quot;: [
+        {
+          &quot;features&quot;: {
+            &quot;income_signal&quot;: -0.3335576605972269,
+            &quot;debt_signal&quot;: -1.3146449547899004,
+            &quot;history_signal&quot;: 0.578984634059409,
+            &quot;correlated_proxy&quot;: -0.10957322631307775,
+            &quot;synthetic_group&quot;: &quot;A&quot;
+          },
+          &quot;probability&quot;: 0.3341851281762357,
+          &quot;distance&quot;: 1.237542808367035,
+          &quot;comparison_models&quot;: 3
+        },
+        {
+          &quot;features&quot;: {
+            &quot;income_signal&quot;: -0.19561867943756772,
+            &quot;debt_signal&quot;: -1.5112851292466376,
+            &quot;history_signal&quot;: 1.1942837399107116,
+            &quot;correlated_proxy&quot;: -0.016985440659647022,
+            &quot;synthetic_group&quot;: &quot;A&quot;
+          },
+          &quot;probability&quot;: 0.43360727749813266,
+          &quot;distance&quot;: 1.2864672634884728,
+          &quot;comparison_models&quot;: 3
+        },
+        {
+          &quot;features&quot;: {
+            &quot;income_signal&quot;: -0.23053162989669876,
+            &quot;debt_signal&quot;: -1.703929966020597,
+            &quot;history_signal&quot;: 1.3224994957334497,
+            &quot;correlated_proxy&quot;: -0.014050417798384895,
+            &quot;synthetic_group&quot;: &quot;A&quot;
+          },
+          &quot;probability&quot;: 0.4102265730597741,
+          &quot;distance&quot;: 1.4367706383357257,
+          &quot;comparison_models&quot;: 3
+        }
+      ],
+      &quot;feasible_candidates&quot;: 800,
+      &quot;min_diversity&quot;: 0.25,
+      &quot;interpolation_steps&quot;: 5,
+      &quot;scope&quot;: &quot;Finite donor/interpolation search with greedy distance-separated selection; no continuous global optimality. Model changes are not causal or guaranteed real-world outcomes.&quot;
+    }
+  },
+  {
+    &quot;row&quot;: 2,
+    &quot;result&quot;: {
+      &quot;original_class&quot;: 0,
+      &quot;desired_class&quot;: 1,
+      &quot;candidates&quot;: [
+        {
+          &quot;features&quot;: {
+            &quot;income_signal&quot;: 0.19159483021595078,
+            &quot;debt_signal&quot;: 0.3494543702714752,
+            &quot;history_signal&quot;: 0.22466660435535157,
+            &quot;correlated_proxy&quot;: 0.32697668280635384,
+            &quot;synthetic_group&quot;: &quot;B&quot;
+          },
+          &quot;probability&quot;: 0.785897377500411,
+          &quot;distance&quot;: 1.2381929841463006,
+          &quot;comparison_models&quot;: 3
+        },
+        {
+          &quot;features&quot;: {
+            &quot;income_signal&quot;: 0.052582629968425554,
+            &quot;debt_signal&quot;: -0.14464904233434775,
+            &quot;history_signal&quot;: 0.3323862270713047,
+            &quot;correlated_proxy&quot;: 0.08630180581411229,
+            &quot;synthetic_group&quot;: &quot;B&quot;
+          },
+          &quot;probability&quot;: 0.6200520224117618,
+          &quot;distance&quot;: 1.2666971043049697,
+          &quot;comparison_models&quot;: 3
+        },
+        {
+          &quot;features&quot;: {
+            &quot;income_signal&quot;: 0.118781179264943,
+            &quot;debt_signal&quot;: -0.06091188363548512,
+            &quot;history_signal&quot;: 0.48405889590727696,
+            &quot;correlated_proxy&quot;: 0.2855911080127549,
+            &quot;synthetic_group&quot;: &quot;B&quot;
+          },
+          &quot;probability&quot;: 0.7330571960861509,
+          &quot;distance&quot;: 1.3376467511395365,
+          &quot;comparison_models&quot;: 3
+        }
+      ],
+      &quot;feasible_candidates&quot;: 800,
+      &quot;min_diversity&quot;: 0.25,
+      &quot;interpolation_steps&quot;: 5,
+      &quot;scope&quot;: &quot;Finite donor/interpolation search with greedy distance-separated selection; no continuous global optimality. Model changes are not causal or guaranteed real-world outcomes.&quot;
+    }
+  }
+]</pre></section><section><h2>Failure Discovery</h2><pre>{
+  &quot;findings&quot;: [
+    {
+      &quot;kind&quot;: &quot;uncertain_predictions&quot;,
+      &quot;severity&quot;: &quot;review&quot;,
+      &quot;rows&quot;: [
+        33
+      ],
+      &quot;evidence&quot;: {
+        &quot;count&quot;: 1,
+        &quot;total&quot;: 60
+      },
+      &quot;remediation&quot;: &quot;Inspect these decisions and compare held-out subgroup error rates.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;model_decision_conflict&quot;,
+      &quot;severity&quot;: &quot;review&quot;,
+      &quot;rows&quot;: [
+        8,
+        33
+      ],
+      &quot;evidence&quot;: {
+        &quot;count&quot;: 2,
+        &quot;total&quot;: 60
+      },
+      &quot;remediation&quot;: &quot;Inspect these decisions and compare held-out subgroup error rates.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;feature_dependency_probe&quot;,
+      &quot;severity&quot;: &quot;review&quot;,
+      &quot;affected_features&quot;: [
+        &quot;debt_signal&quot;
+      ],
+      &quot;evidence&quot;: {
+        &quot;feature&quot;: &quot;debt_signal&quot;,
+        &quot;n&quot;: 60,
+        &quot;mean_effect&quot;: 0.05134458134174469,
+        &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+        &quot;paired_bootstrap_interval&quot;: [
+          0.011133496672270662,
+          0.0946556871497907
+        ],
+        &quot;simultaneous_hoeffding_interval&quot;: [
+          -0.36890603303607455,
+          0.47159519571956393
+        ],
+        &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+        &quot;repeats&quot;: 199,
+        &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+        &quot;decision_change_rate&quot;: 0.06666666666666667
+      },
+      &quot;remediation&quot;: &quot;Assess whether this model dependency is justified. Marginal replacement may be off-manifold; this is not proof of shortcut learning.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;feature_dependency_probe&quot;,
+      &quot;severity&quot;: &quot;review&quot;,
+      &quot;affected_features&quot;: [
+        &quot;correlated_proxy&quot;
+      ],
+      &quot;evidence&quot;: {
+        &quot;feature&quot;: &quot;correlated_proxy&quot;,
+        &quot;n&quot;: 60,
+        &quot;mean_effect&quot;: 0.1831063541151213,
+        &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+        &quot;paired_bootstrap_interval&quot;: [
+          0.06521229096325358,
+          0.3210874950337315
+        ],
+        &quot;simultaneous_hoeffding_interval&quot;: [
+          -0.23714426026269794,
+          0.6033569684929405
+        ],
+        &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+        &quot;repeats&quot;: 199,
+        &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+        &quot;decision_change_rate&quot;: 0.43333333333333335
+      },
+      &quot;remediation&quot;: &quot;Assess whether this model dependency is justified. Marginal replacement may be off-manifold; this is not proof of shortcut learning.&quot;
+    }
+  ],
+  &quot;feature_probes&quot;: [
+    {
+      &quot;feature&quot;: &quot;income_signal&quot;,
+      &quot;n&quot;: 60,
+      &quot;mean_effect&quot;: 0.017753059845216676,
+      &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+      &quot;paired_bootstrap_interval&quot;: [
+        0.0038521157094818606,
+        0.0386093923892996
+      ],
+      &quot;simultaneous_hoeffding_interval&quot;: [
+        -0.40249755453260255,
+        0.43800367422303593
+      ],
+      &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+      &quot;repeats&quot;: 199,
+      &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+      &quot;decision_change_rate&quot;: 0.03333333333333333
+    },
+    {
+      &quot;feature&quot;: &quot;debt_signal&quot;,
+      &quot;n&quot;: 60,
+      &quot;mean_effect&quot;: 0.05134458134174469,
+      &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+      &quot;paired_bootstrap_interval&quot;: [
+        0.011133496672270662,
+        0.0946556871497907
+      ],
+      &quot;simultaneous_hoeffding_interval&quot;: [
+        -0.36890603303607455,
+        0.47159519571956393
+      ],
+      &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+      &quot;repeats&quot;: 199,
+      &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+      &quot;decision_change_rate&quot;: 0.06666666666666667
+    },
+    {
+      &quot;feature&quot;: &quot;history_signal&quot;,
+      &quot;n&quot;: 60,
+      &quot;mean_effect&quot;: 0.010811598456415413,
+      &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+      &quot;paired_bootstrap_interval&quot;: [
+        -0.012668598455070098,
+        0.03258893727988545
+      ],
+      &quot;simultaneous_hoeffding_interval&quot;: [
+        -0.4094390159214038,
+        0.4310622128342347
+      ],
+      &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+      &quot;repeats&quot;: 199,
+      &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+      &quot;decision_change_rate&quot;: 0.03333333333333333
+    },
+    {
+      &quot;feature&quot;: &quot;correlated_proxy&quot;,
+      &quot;n&quot;: 60,
+      &quot;mean_effect&quot;: 0.1831063541151213,
+      &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+      &quot;paired_bootstrap_interval&quot;: [
+        0.06521229096325358,
+        0.3210874950337315
+      ],
+      &quot;simultaneous_hoeffding_interval&quot;: [
+        -0.23714426026269794,
+        0.6033569684929405
+      ],
+      &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+      &quot;repeats&quot;: 199,
+      &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+      &quot;decision_change_rate&quot;: 0.43333333333333335
+    },
+    {
+      &quot;feature&quot;: &quot;synthetic_group&quot;,
+      &quot;n&quot;: 60,
+      &quot;mean_effect&quot;: 0.0009898953201203796,
+      &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+      &quot;paired_bootstrap_interval&quot;: [
+        -0.00108830284472812,
+        0.0038486586407753503
+      ],
+      &quot;simultaneous_hoeffding_interval&quot;: [
+        -0.41926071905769885,
+        0.42124050969793964
+      ],
+      &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+      &quot;repeats&quot;: 199,
+      &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+      &quot;decision_change_rate&quot;: 0.0
+    }
+  ],
+  &quot;fairness&quot;: {
+    &quot;groups&quot;: [
+      {
+        &quot;group&quot;: &quot;B&quot;,
+        &quot;n&quot;: 28,
+        &quot;small_sample&quot;: false,
+        &quot;selection_rate&quot;: {
+          &quot;value&quot;: 0.5357142857142857,
+          &quot;successes&quot;: 15,
+          &quot;n&quot;: 28,
+          &quot;interval&quot;: [
+            0.27479286136564696,
+            0.7831883713940285
+          ]
+        },
+        &quot;true_positive_rate&quot;: {
+          &quot;value&quot;: 0.9285714285714286,
+          &quot;successes&quot;: 13,
+          &quot;n&quot;: 14,
+          &quot;interval&quot;: [
+            0.5536627382218159,
+            0.9997764612021691
+          ]
+        },
+        &quot;false_positive_rate&quot;: {
+          &quot;value&quot;: 0.14285714285714285,
+          &quot;successes&quot;: 2,
+          &quot;n&quot;: 14,
+          &quot;interval&quot;: [
+            0.006002379364786223,
+            0.5337759901030066
+          ]
+        },
+        &quot;error_rate&quot;: {
+          &quot;value&quot;: 0.10714285714285714,
+          &quot;successes&quot;: 3,
+          &quot;n&quot;: 28,
+          &quot;interval&quot;: [
+            0.010510557167316642,
+            0.3552565162818039
+          ]
+        }
+      },
+      {
+        &quot;group&quot;: &quot;A&quot;,
+        &quot;n&quot;: 32,
+        &quot;small_sample&quot;: false,
+        &quot;selection_rate&quot;: {
+          &quot;value&quot;: 0.40625,
+          &quot;successes&quot;: 13,
+          &quot;n&quot;: 32,
+          &quot;interval&quot;: [
+            0.18580605692255237,
+            0.657825856585129
+          ]
+        },
+        &quot;true_positive_rate&quot;: {
+          &quot;value&quot;: 0.8125,
+          &quot;successes&quot;: 13,
+          &quot;n&quot;: 16,
+          &quot;interval&quot;: [
+            0.445860441183938,
+            0.9811400448396883
+          ]
+        },
+        &quot;false_positive_rate&quot;: {
+          &quot;value&quot;: 0.0,
+          &quot;successes&quot;: 0,
+          &quot;n&quot;: 16,
+          &quot;interval&quot;: [
+            0.0,
+            0.3026864147078179
+          ]
+        },
+        &quot;error_rate&quot;: {
+          &quot;value&quot;: 0.09375,
+          &quot;successes&quot;: 3,
+          &quot;n&quot;: 32,
+          &quot;interval&quot;: [
+            0.009159508923697475,
+            0.3168662914285361
+          ]
+        }
+      }
+    ],
+    &quot;demographic_parity&quot;: {
+      &quot;difference&quot;: 0.1294642857142857,
+      &quot;interval&quot;: [
+        0.0,
+        0.5973823144714762
+      ]
+    },
+    &quot;equal_opportunity&quot;: {
+      &quot;difference&quot;: 0.1160714285714286,
+      &quot;interval&quot;: [
+        0.0,
+        0.5539160200182311
+      ]
+    },
+    &quot;false_positive_disparity&quot;: {
+      &quot;difference&quot;: 0.14285714285714285,
+      &quot;interval&quot;: [
+        0.0,
+        0.5337759901030066
+      ]
+    },
+    &quot;equalized_odds_difference&quot;: 0.14285714285714285,
+    &quot;disparate_impact&quot;: 0.7583333333333333,
+    &quot;confidence_level&quot;: 0.95,
+    &quot;interval_scope&quot;: &quot;Simultaneous exact binomial rate intervals; independent rows required&quot;,
+    &quot;limitations&quot;: &quot;Observed disparities do not establish ethical fairness or legal compliance; protected groups must be specified by the auditor.&quot;
+  },
+  &quot;drift&quot;: {
+    &quot;shifted&quot;: false,
+    &quot;features&quot;: [
+      {
+        &quot;feature&quot;: &quot;income_signal&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;pvalue&quot;: 0.08819235557785642,
+        &quot;ks&quot;: 0.18541666666666667,
+        &quot;wasserstein&quot;: 0.16730350849453066,
+        &quot;psi&quot;: 0.22187005186510408,
+        &quot;jensen_shannon_divergence&quot;: 0.03915280753974419,
+        &quot;adjusted_pvalue&quot;: 0.9701159113564206,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      },
+      {
+        &quot;feature&quot;: &quot;debt_signal&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;pvalue&quot;: 0.9618130888063152,
+        &quot;ks&quot;: 0.07291666666666663,
+        &quot;wasserstein&quot;: 0.1408468758673648,
+        &quot;psi&quot;: 0.0981994598084642,
+        &quot;jensen_shannon_divergence&quot;: 0.017562355899032118,
+        &quot;adjusted_pvalue&quot;: 1.0,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      },
+      {
+        &quot;feature&quot;: &quot;history_signal&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;pvalue&quot;: 0.3511159389272987,
+        &quot;ks&quot;: 0.1375,
+        &quot;wasserstein&quot;: 0.2555649930059626,
+        &quot;psi&quot;: 0.23665038776271277,
+        &quot;jensen_shannon_divergence&quot;: 0.04058617512940022,
+        &quot;adjusted_pvalue&quot;: 1.0,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      },
+      {
+        &quot;feature&quot;: &quot;correlated_proxy&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;pvalue&quot;: 0.44702048757132723,
+        &quot;ks&quot;: 0.12708333333333333,
+        &quot;wasserstein&quot;: 0.26023919597336315,
+        &quot;psi&quot;: 0.25911858803489685,
+        &quot;jensen_shannon_divergence&quot;: 0.045682443482420426,
+        &quot;adjusted_pvalue&quot;: 1.0,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      },
+      {
+        &quot;feature&quot;: &quot;synthetic_group&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;categorical&quot;,
+        &quot;pvalue&quot;: 0.6009885890487174,
+        &quot;unseen_categories&quot;: [],
+        &quot;sparse_cells&quot;: false,
+        &quot;jensen_shannon_divergence&quot;: 0.00109811552463072,
+        &quot;adjusted_pvalue&quot;: 1.0,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      }
+    ],
+    &quot;joint_correlation&quot;: {
+      &quot;features&quot;: [
+        &quot;income_signal&quot;,
+        &quot;debt_signal&quot;,
+        &quot;history_signal&quot;,
+        &quot;correlated_proxy&quot;
+      ],
+      &quot;reference_complete_cases&quot;: 160,
+      &quot;current_complete_cases&quot;: 60,
+      &quot;permutations&quot;: 199,
+      &quot;method&quot;: &quot;Permutation squared Frobenius correlation difference (upper triangle)&quot;,
+      &quot;scope&quot;: &quot;Complete-case joint numeric distribution; at most first30 numeric features; independent exchangeable rows required&quot;,
+      &quot;statistic&quot;: 0.006983348628612306,
+      &quot;pvalue&quot;: 0.985,
+      &quot;sampled_reference_n&quot;: 160,
+      &quot;sampled_current_n&quot;: 60,
+      &quot;seed&quot;: 42,
+      &quot;adjusted_pvalue&quot;: 1.0,
+      &quot;shifted&quot;: false
+    },
+    &quot;alpha&quot;: 0.05,
+    &quot;correction&quot;: &quot;Holm over marginal, missingness and joint correlation tests&quot;,
+    &quot;limitations&quot;: &quot;Independent observations required; sparse categorical chi-square tests are approximate. Marginal shift is not concept drift. This batch test does not certify an individual input as in distribution.&quot;
+  },
+  &quot;n&quot;: 60,
+  &quot;seed&quot;: 42,
+  &quot;alpha&quot;: 0.05,
+  &quot;reference_independent_declared&quot;: true,
+  &quot;limitations&quot;: [
+    &quot;Predictor and feature-screen policy must be frozen before evaluation&quot;,
+    &quot;No causality, automatic spurious-feature identification, or universal failure detection&quot;,
+    &quot;Bootstrap intervals are approximate and simultaneous interpretation needs enough repeats; exploratory association screens are descriptive&quot;,
+    &quot;At most the first configured feature limit is probed&quot;
+  ]
+}</pre></section><section><h2>Monitoring History</h2><pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;reason&quot;: &quot;No monitoring history supplied&quot;
+}</pre></section><section><h2>Assumptions</h2><pre>[
+  &quot;Frozen predictors and policies; untouched evaluation cases for population claims&quot;,
+  &quot;Compatible feature definitions and reference distributions&quot;,
+  &quot;Protected groups supplied by caller; sample audit coverage is descriptive&quot;
+]</pre></section><section><h2>Limitations</h2><pre>[
+  &quot;Technical demonstration; no causal, regulatory or universal safety claim&quot;,
+  &quot;SDK collection produces empirical evidence rather than iid certification&quot;,
+  &quot;Marginal replacement can leave the data manifold&quot;,
+  &quot;No integrated selective-risk guarantee without additional independent labeled calibration cases&quot;
+]</pre></section><section><h2>Cohort Verifications</h2><pre>[
+  {
+    &quot;algorithm&quot;: &quot;ERE-0.1&quot;,
+    &quot;status&quot;: &quot;empirical_evidence_only&quot;,
+    &quot;inference&quot;: &quot;empirical&quot;,
+    &quot;eligible_agreeing_models&quot;: 3,
+    &quot;models_total&quot;: 3,
+    &quot;perturbation_draws&quot;: 8,
+    &quot;features&quot;: [
+      {
+        &quot;feature&quot;: &quot;income_signal&quot;,
+        &quot;attribution&quot;: -0.000607843779833972,
+        &quot;direction&quot;: -1,
+        &quot;model_support&quot;: 0.0,
+        &quot;model_successes&quot;: 0,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 0.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: 0.009312402046349866,
+        &quot;fidelity_pass&quot;: false,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;not a nonzero deployed top-k reason&quot;,
+          &quot;signed deletion fidelity requirement failed or unavailable&quot;,
+          &quot;empirical model support below threshold&quot;,
+          &quot;empirical perturbation support below threshold&quot;
+        ]
+      },
+      {
+        &quot;feature&quot;: &quot;debt_signal&quot;,
+        &quot;attribution&quot;: -0.053880338602986216,
+        &quot;direction&quot;: -1,
+        &quot;model_support&quot;: 1.0,
+        &quot;model_successes&quot;: 3,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 1.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: 0.01252341406706975,
+        &quot;fidelity_pass&quot;: false,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;signed deletion fidelity requirement failed or unavailable&quot;
+        ]
+      },
+      {
+        &quot;feature&quot;: &quot;history_signal&quot;,
+        &quot;attribution&quot;: -0.015227632833938992,
+        &quot;direction&quot;: -1,
+        &quot;model_support&quot;: 0.0,
+        &quot;model_successes&quot;: 0,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 0.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: -0.024428223352788964,
+        &quot;fidelity_pass&quot;: true,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;not a nonzero deployed top-k reason&quot;,
+          &quot;empirical model support below threshold&quot;,
+          &quot;empirical perturbation support below threshold&quot;
+        ]
+      },
+      {
+        &quot;feature&quot;: &quot;correlated_proxy&quot;,
+        &quot;attribution&quot;: -0.4236127339670829,
+        &quot;direction&quot;: -1,
+        &quot;model_support&quot;: 1.0,
+        &quot;model_successes&quot;: 3,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 1.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: -0.3433892770592534,
+        &quot;fidelity_pass&quot;: true,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;empirically_supported&quot;,
+        &quot;reasons&quot;: []
+      },
+      {
+        &quot;feature&quot;: &quot;synthetic_group&quot;,
+        &quot;attribution&quot;: -0.012995839852930194,
+        &quot;direction&quot;: -1,
+        &quot;model_support&quot;: 0.0,
+        &quot;model_successes&quot;: 0,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 0.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: -0.00649791992646509,
+        &quot;fidelity_pass&quot;: false,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;not a nonzero deployed top-k reason&quot;,
+          &quot;signed deletion fidelity requirement failed or unavailable&quot;,
+          &quot;empirical model support below threshold&quot;,
+          &quot;empirical perturbation support below threshold&quot;
+        ]
+      }
+    ],
+    &quot;verified_reasons&quot;: [],
+    &quot;empirically_supported_reasons&quot;: [
+      &quot;correlated_proxy&quot;
+    ],
+    &quot;unverified_reasons&quot;: [
+      &quot;income_signal&quot;,
+      &quot;debt_signal&quot;,
+      &quot;history_signal&quot;,
+      &quot;synthetic_group&quot;
+    ],
+    &quot;summary_score&quot;: 50.0,
+    &quot;score_is_probability&quot;: false,
+    &quot;rank_correlation&quot;: 0.7999999999999998,
+    &quot;direction_agreement&quot;: [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.6666666666666666
+    ],
+    &quot;shifted&quot;: false,
+    &quot;temporal_evidence_available&quot;: false,
+    &quot;human_review_recommended&quot;: true,
+    &quot;config&quot;: {
+      &quot;confidence_level&quot;: 0.95,
+      &quot;reliability_threshold&quot;: 0.8,
+      &quot;top_k&quot;: 2,
+      &quot;min_models&quot;: 3,
+      &quot;robustness_threshold&quot;: 0.8,
+      &quot;fidelity_threshold&quot;: 0.01,
+      &quot;temporal_threshold&quot;: 0.8
+    },
+    &quot;sampling_contract&quot;: null,
+    &quot;assumptions&quot;: [
+      &quot;Compatible feature definitions, probability scale and reference distribution&quot;,
+      &quot;iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data&quot;,
+      &quot;iid perturbations from declared fixed constrained distribution for perturbation bounds&quot;,
+      &quot;Familywise bounds apply to one input; repeated adaptive queries need a new error budget&quot;
+    ],
+    &quot;limitations&quot;: [
+      &quot;No guarantee over the full theoretical Rashomon set&quot;,
+      &quot;Deletion sensitivity is an operational fidelity diagnostic, not causal truth&quot;,
+      &quot;No temporal generalization guarantee; unobserved drift may remain&quot;,
+      &quot;Empirical fixed collections do not support iid model confidence intervals&quot;
+    ],
+    &quot;prediction&quot;: 0,
+    &quot;probability&quot;: 0.08507326353317068,
+    &quot;positive_class&quot;: 1,
+    &quot;deployed_model&quot;: &quot;logistic&quot;,
+    &quot;all_attributions&quot;: [
+      [
+        -0.000607843779833972,
+        -0.053880338602986216,
+        -0.015227632833938992,
+        -0.4236127339670829,
+        -0.012995839852930194
+      ],
+      [
+        -0.02807875029542286,
+        -0.07054322606256423,
+        -0.023206306021289792,
+        -0.3742577678661762,
+        -0.016404400904672226
+      ],
+      [
+        -0.03067789728437144,
+        -0.07812175382244278,
+        -0.020831598262467263,
+        -0.39106772676120727,
+        3.185365186064715e-05
+      ]
+    ],
+    &quot;model_names&quot;: [
+      &quot;logistic&quot;,
+      &quot;random_forest&quot;,
+      &quot;extra_trees&quot;
+    ],
+    &quot;experiment_id&quot;: &quot;dc5fe6a54f8c4280976fb3374bfacf19&quot;,
+    &quot;dataset_sha256&quot;: &quot;45b5d5f265c0394e683ce486a563c06381db0e1f86e9f2b0b0d26f0ca07d6974&quot;,
+    &quot;timestamp&quot;: &quot;2026-11-25T22:18:33.327666+00:00&quot;,
+    &quot;fidelity_reference&quot;: &quot;disjoint training reference rows; operational signed deletion diagnostic&quot;,
+    &quot;perturbation_scope&quot;: &quot;donor interpolation with observed ranges; dependencies require a caller validator&quot;
+  },
+  {
+    &quot;algorithm&quot;: &quot;ERE-0.1&quot;,
+    &quot;status&quot;: &quot;empirical_evidence_only&quot;,
+    &quot;inference&quot;: &quot;empirical&quot;,
+    &quot;eligible_agreeing_models&quot;: 3,
+    &quot;models_total&quot;: 3,
+    &quot;perturbation_draws&quot;: 8,
+    &quot;features&quot;: [
+      {
+        &quot;feature&quot;: &quot;income_signal&quot;,
+        &quot;attribution&quot;: -0.014680780552925876,
+        &quot;direction&quot;: -1,
+        &quot;model_support&quot;: 0.0,
+        &quot;model_successes&quot;: 0,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 0.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: -0.007374582656664352,
+        &quot;fidelity_pass&quot;: false,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;not a nonzero deployed top-k reason&quot;,
+          &quot;signed deletion fidelity requirement failed or unavailable&quot;,
+          &quot;empirical model support below threshold&quot;,
+          &quot;empirical perturbation support below threshold&quot;
+        ]
+      },
+      {
+        &quot;feature&quot;: &quot;debt_signal&quot;,
+        &quot;attribution&quot;: -0.02113982916621604,
+        &quot;direction&quot;: -1,
+        &quot;model_support&quot;: 0.0,
+        &quot;model_successes&quot;: 0,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 0.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: 0.025614569655841635,
+        &quot;fidelity_pass&quot;: false,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;not a nonzero deployed top-k reason&quot;,
+          &quot;signed deletion fidelity requirement failed or unavailable&quot;,
+          &quot;empirical model support below threshold&quot;,
+          &quot;empirical perturbation support below threshold&quot;
+        ]
+      },
+      {
+        &quot;feature&quot;: &quot;history_signal&quot;,
+        &quot;attribution&quot;: 0.02338607181570851,
+        &quot;direction&quot;: 1,
+        &quot;model_support&quot;: 1.0,
+        &quot;model_successes&quot;: 3,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 1.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: 0.0008454940745467043,
+        &quot;fidelity_pass&quot;: false,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;signed deletion fidelity requirement failed or unavailable&quot;
+        ]
+      },
+      {
+        &quot;feature&quot;: &quot;correlated_proxy&quot;,
+        &quot;attribution&quot;: 0.41950555528547606,
+        &quot;direction&quot;: 1,
+        &quot;model_support&quot;: 1.0,
+        &quot;model_successes&quot;: 3,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 1.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: 0.5171110188388635,
+        &quot;fidelity_pass&quot;: true,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;empirically_supported&quot;,
+        &quot;reasons&quot;: []
+      },
+      {
+        &quot;feature&quot;: &quot;synthetic_group&quot;,
+        &quot;attribution&quot;: 0.0,
+        &quot;direction&quot;: 0,
+        &quot;model_support&quot;: 0.0,
+        &quot;model_successes&quot;: 0,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 0.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: 0.005986812105052919,
+        &quot;fidelity_pass&quot;: false,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;not a nonzero deployed top-k reason&quot;,
+          &quot;signed deletion fidelity requirement failed or unavailable&quot;,
+          &quot;empirical model support below threshold&quot;,
+          &quot;empirical perturbation support below threshold&quot;
+        ]
+      }
+    ],
+    &quot;verified_reasons&quot;: [],
+    &quot;empirically_supported_reasons&quot;: [
+      &quot;correlated_proxy&quot;
+    ],
+    &quot;unverified_reasons&quot;: [
+      &quot;income_signal&quot;,
+      &quot;debt_signal&quot;,
+      &quot;history_signal&quot;,
+      &quot;synthetic_group&quot;
+    ],
+    &quot;summary_score&quot;: 50.0,
+    &quot;score_is_probability&quot;: false,
+    &quot;rank_correlation&quot;: 0.9333333333333331,
+    &quot;direction_agreement&quot;: [
+      0.3333333333333333,
+      0.3333333333333333,
+      1.0,
+      1.0,
+      1.0
+    ],
+    &quot;shifted&quot;: false,
+    &quot;temporal_evidence_available&quot;: false,
+    &quot;human_review_recommended&quot;: true,
+    &quot;config&quot;: {
+      &quot;confidence_level&quot;: 0.95,
+      &quot;reliability_threshold&quot;: 0.8,
+      &quot;top_k&quot;: 2,
+      &quot;min_models&quot;: 3,
+      &quot;robustness_threshold&quot;: 0.8,
+      &quot;fidelity_threshold&quot;: 0.01,
+      &quot;temporal_threshold&quot;: 0.8
+    },
+    &quot;sampling_contract&quot;: null,
+    &quot;assumptions&quot;: [
+      &quot;Compatible feature definitions, probability scale and reference distribution&quot;,
+      &quot;iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data&quot;,
+      &quot;iid perturbations from declared fixed constrained distribution for perturbation bounds&quot;,
+      &quot;Familywise bounds apply to one input; repeated adaptive queries need a new error budget&quot;
+    ],
+    &quot;limitations&quot;: [
+      &quot;No guarantee over the full theoretical Rashomon set&quot;,
+      &quot;Deletion sensitivity is an operational fidelity diagnostic, not causal truth&quot;,
+      &quot;No temporal generalization guarantee; unobserved drift may remain&quot;,
+      &quot;Empirical fixed collections do not support iid model confidence intervals&quot;
+    ],
+    &quot;prediction&quot;: 1,
+    &quot;probability&quot;: 0.9223450757523163,
+    &quot;positive_class&quot;: 1,
+    &quot;deployed_model&quot;: &quot;logistic&quot;,
+    &quot;all_attributions&quot;: [
+      [
+        -0.014680780552925876,
+        -0.02113982916621604,
+        0.02338607181570851,
+        0.41950555528547606,
+        0.0
+      ],
+      [
+        0.06280191921033562,
+        0.06190156115541412,
+        0.23012442807334788,
+        0.46417665484620463,
+        0.0
+      ],
+      [
+        0.026949269175906676,
+        0.0009345587165537905,
+        0.1163276081060195,
+        0.4184165076738416,
+        0.0
+      ]
+    ],
+    &quot;model_names&quot;: [
+      &quot;logistic&quot;,
+      &quot;random_forest&quot;,
+      &quot;extra_trees&quot;
+    ],
+    &quot;experiment_id&quot;: &quot;dc5fe6a54f8c4280976fb3374bfacf19&quot;,
+    &quot;dataset_sha256&quot;: &quot;45b5d5f265c0394e683ce486a563c06381db0e1f86e9f2b0b0d26f0ca07d6974&quot;,
+    &quot;timestamp&quot;: &quot;2026-11-25T22:18:33.476073+00:00&quot;,
+    &quot;fidelity_reference&quot;: &quot;disjoint training reference rows; operational signed deletion diagnostic&quot;,
+    &quot;perturbation_scope&quot;: &quot;donor interpolation with observed ranges; dependencies require a caller validator&quot;
+  },
+  {
+    &quot;algorithm&quot;: &quot;ERE-0.1&quot;,
+    &quot;status&quot;: &quot;empirical_evidence_only&quot;,
+    &quot;inference&quot;: &quot;empirical&quot;,
+    &quot;eligible_agreeing_models&quot;: 3,
+    &quot;models_total&quot;: 3,
+    &quot;perturbation_draws&quot;: 8,
+    &quot;features&quot;: [
+      {
+        &quot;feature&quot;: &quot;income_signal&quot;,
+        &quot;attribution&quot;: 0.00840155303754736,
+        &quot;direction&quot;: 1,
+        &quot;model_support&quot;: 0.0,
+        &quot;model_successes&quot;: 0,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 0.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: 0.01875843072546854,
+        &quot;fidelity_pass&quot;: true,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;not a nonzero deployed top-k reason&quot;,
+          &quot;empirical model support below threshold&quot;,
+          &quot;empirical perturbation support below threshold&quot;
+        ]
+      },
+      {
+        &quot;feature&quot;: &quot;debt_signal&quot;,
+        &quot;attribution&quot;: 0.006484758697675397,
+        &quot;direction&quot;: 1,
+        &quot;model_support&quot;: 0.3333333333333333,
+        &quot;model_successes&quot;: 1,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 0.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: 0.052105811626527505,
+        &quot;fidelity_pass&quot;: true,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;not a nonzero deployed top-k reason&quot;,
+          &quot;empirical model support below threshold&quot;,
+          &quot;empirical perturbation support below threshold&quot;
+        ]
+      },
+      {
+        &quot;feature&quot;: &quot;history_signal&quot;,
+        &quot;attribution&quot;: -0.04906682119332914,
+        &quot;direction&quot;: -1,
+        &quot;model_support&quot;: 0.3333333333333333,
+        &quot;model_successes&quot;: 1,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 1.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: -0.06323433524633182,
+        &quot;fidelity_pass&quot;: true,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;empirical model support below threshold&quot;
+        ]
+      },
+      {
+        &quot;feature&quot;: &quot;correlated_proxy&quot;,
+        &quot;attribution&quot;: -0.4290938971034277,
+        &quot;direction&quot;: -1,
+        &quot;model_support&quot;: 1.0,
+        &quot;model_successes&quot;: 3,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 1.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: -0.4018687333502522,
+        &quot;fidelity_pass&quot;: true,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;empirically_supported&quot;,
+        &quot;reasons&quot;: []
+      },
+      {
+        &quot;feature&quot;: &quot;synthetic_group&quot;,
+        &quot;attribution&quot;: -0.014761695436264224,
+        &quot;direction&quot;: -1,
+        &quot;model_support&quot;: 0.0,
+        &quot;model_successes&quot;: 0,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 0.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: -0.007380847718132105,
+        &quot;fidelity_pass&quot;: false,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;not a nonzero deployed top-k reason&quot;,
+          &quot;signed deletion fidelity requirement failed or unavailable&quot;,
+          &quot;empirical model support below threshold&quot;,
+          &quot;empirical perturbation support below threshold&quot;
+        ]
+      }
+    ],
+    &quot;verified_reasons&quot;: [],
+    &quot;empirically_supported_reasons&quot;: [
+      &quot;correlated_proxy&quot;
+    ],
+    &quot;unverified_reasons&quot;: [
+      &quot;income_signal&quot;,
+      &quot;debt_signal&quot;,
+      &quot;history_signal&quot;,
+      &quot;synthetic_group&quot;
+    ],
+    &quot;summary_score&quot;: 66.66666666666666,
+    &quot;score_is_probability&quot;: false,
+    &quot;rank_correlation&quot;: 0.6999999999999998,
+    &quot;direction_agreement&quot;: [
+      0.3333333333333333,
+      1.0,
+      0.6666666666666666,
+      1.0,
+      0.3333333333333333
+    ],
+    &quot;shifted&quot;: false,
+    &quot;temporal_evidence_available&quot;: false,
+    &quot;human_review_recommended&quot;: true,
+    &quot;config&quot;: {
+      &quot;confidence_level&quot;: 0.95,
+      &quot;reliability_threshold&quot;: 0.8,
+      &quot;top_k&quot;: 2,
+      &quot;min_models&quot;: 3,
+      &quot;robustness_threshold&quot;: 0.8,
+      &quot;fidelity_threshold&quot;: 0.01,
+      &quot;temporal_threshold&quot;: 0.8
+    },
+    &quot;sampling_contract&quot;: null,
+    &quot;assumptions&quot;: [
+      &quot;Compatible feature definitions, probability scale and reference distribution&quot;,
+      &quot;iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data&quot;,
+      &quot;iid perturbations from declared fixed constrained distribution for perturbation bounds&quot;,
+      &quot;Familywise bounds apply to one input; repeated adaptive queries need a new error budget&quot;
+    ],
+    &quot;limitations&quot;: [
+      &quot;No guarantee over the full theoretical Rashomon set&quot;,
+      &quot;Deletion sensitivity is an operational fidelity diagnostic, not causal truth&quot;,
+      &quot;No temporal generalization guarantee; unobserved drift may remain&quot;,
+      &quot;Empirical fixed collections do not support iid model confidence intervals&quot;
+    ],
+    &quot;prediction&quot;: 0,
+    &quot;probability&quot;: 0.09826216035069299,
+    &quot;positive_class&quot;: 1,
+    &quot;deployed_model&quot;: &quot;logistic&quot;,
+    &quot;all_attributions&quot;: [
+      [
+        0.00840155303754736,
+        0.006484758697675397,
+        -0.04906682119332914,
+        -0.4290938971034277,
+        -0.014761695436264224
+      ],
+      [
+        -0.016374708240529667,
+        0.04264095847417042,
+        0.018789395722671576,
+        -0.29043974309640513,
+        0.019690889677564202
+      ],
+      [
+        -0.00794748449547436,
+        0.01707454815900128,
+        -0.018493172105707167,
+        -0.33970027072090714,
+        0.07395028509918673
+      ]
+    ],
+    &quot;model_names&quot;: [
+      &quot;logistic&quot;,
+      &quot;random_forest&quot;,
+      &quot;extra_trees&quot;
+    ],
+    &quot;experiment_id&quot;: &quot;dc5fe6a54f8c4280976fb3374bfacf19&quot;,
+    &quot;dataset_sha256&quot;: &quot;45b5d5f265c0394e683ce486a563c06381db0e1f86e9f2b0b0d26f0ca07d6974&quot;,
+    &quot;timestamp&quot;: &quot;2026-11-25T22:18:33.666215+00:00&quot;,
+    &quot;fidelity_reference&quot;: &quot;disjoint training reference rows; operational signed deletion diagnostic&quot;,
+    &quot;perturbation_scope&quot;: &quot;donor interpolation with observed ranges; dependencies require a caller validator&quot;
+  },
+  {
+    &quot;algorithm&quot;: &quot;ERE-0.1&quot;,
+    &quot;status&quot;: &quot;empirical_evidence_only&quot;,
+    &quot;inference&quot;: &quot;empirical&quot;,
+    &quot;eligible_agreeing_models&quot;: 3,
+    &quot;models_total&quot;: 3,
+    &quot;perturbation_draws&quot;: 8,
+    &quot;features&quot;: [
+      {
+        &quot;feature&quot;: &quot;income_signal&quot;,
+        &quot;attribution&quot;: 0.011139396165951831,
+        &quot;direction&quot;: 1,
+        &quot;model_support&quot;: 0.0,
+        &quot;model_successes&quot;: 0,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 0.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: 0.031157523205799453,
+        &quot;fidelity_pass&quot;: true,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;not a nonzero deployed top-k reason&quot;,
+          &quot;empirical model support below threshold&quot;,
+          &quot;empirical perturbation support below threshold&quot;
+        ]
+      },
+      {
+        &quot;feature&quot;: &quot;debt_signal&quot;,
+        &quot;attribution&quot;: 0.13904439804276925,
+        &quot;direction&quot;: 1,
+        &quot;model_support&quot;: 0.6666666666666666,
+        &quot;model_successes&quot;: 2,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 1.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: 0.29343659779482345,
+        &quot;fidelity_pass&quot;: true,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;empirical model support below threshold&quot;
+        ]
+      },
+      {
+        &quot;feature&quot;: &quot;history_signal&quot;,
+        &quot;attribution&quot;: -0.028237633098508574,
+        &quot;direction&quot;: -1,
+        &quot;model_support&quot;: 0.0,
+        &quot;model_successes&quot;: 0,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 0.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: -0.06094533328908691,
+        &quot;fidelity_pass&quot;: true,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;not a nonzero deployed top-k reason&quot;,
+          &quot;empirical model support below threshold&quot;,
+          &quot;empirical perturbation support below threshold&quot;
+        ]
+      },
+      {
+        &quot;feature&quot;: &quot;correlated_proxy&quot;,
+        &quot;attribution&quot;: 0.26269688141140946,
+        &quot;direction&quot;: 1,
+        &quot;model_support&quot;: 1.0,
+        &quot;model_successes&quot;: 3,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 1.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: 0.24259160074852681,
+        &quot;fidelity_pass&quot;: true,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;empirically_supported&quot;,
+        &quot;reasons&quot;: []
+      },
+      {
+        &quot;feature&quot;: &quot;synthetic_group&quot;,
+        &quot;attribution&quot;: 0.0,
+        &quot;direction&quot;: 0,
+        &quot;model_support&quot;: 0.0,
+        &quot;model_successes&quot;: 0,
+        &quot;model_lower_bound&quot;: null,
+        &quot;perturbation_support&quot;: 0.0,
+        &quot;perturbation_lower_bound&quot;: null,
+        &quot;deletion_effect&quot;: 0.012596186349367544,
+        &quot;fidelity_pass&quot;: false,
+        &quot;temporal_support&quot;: null,
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;reasons&quot;: [
+          &quot;not a nonzero deployed top-k reason&quot;,
+          &quot;signed deletion fidelity requirement failed or unavailable&quot;,
+          &quot;empirical model support below threshold&quot;,
+          &quot;empirical perturbation support below threshold&quot;
+        ]
+      }
+    ],
+    &quot;verified_reasons&quot;: [],
+    &quot;empirically_supported_reasons&quot;: [
+      &quot;correlated_proxy&quot;
+    ],
+    &quot;unverified_reasons&quot;: [
+      &quot;income_signal&quot;,
+      &quot;debt_signal&quot;,
+      &quot;history_signal&quot;,
+      &quot;synthetic_group&quot;
+    ],
+    &quot;summary_score&quot;: 83.33333333333333,
+    &quot;score_is_probability&quot;: false,
+    &quot;rank_correlation&quot;: 0.9333333333333331,
+    &quot;direction_agreement&quot;: [
+      0.6666666666666666,
+      1.0,
+      0.6666666666666666,
+      1.0,
+      1.0
+    ],
+    &quot;shifted&quot;: false,
+    &quot;temporal_evidence_available&quot;: false,
+    &quot;human_review_recommended&quot;: true,
+    &quot;config&quot;: {
+      &quot;confidence_level&quot;: 0.95,
+      &quot;reliability_threshold&quot;: 0.8,
+      &quot;top_k&quot;: 2,
+      &quot;min_models&quot;: 3,
+      &quot;robustness_threshold&quot;: 0.8,
+      &quot;fidelity_threshold&quot;: 0.01,
+      &quot;temporal_threshold&quot;: 0.8
+    },
+    &quot;sampling_contract&quot;: null,
+    &quot;assumptions&quot;: [
+      &quot;Compatible feature definitions, probability scale and reference distribution&quot;,
+      &quot;iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data&quot;,
+      &quot;iid perturbations from declared fixed constrained distribution for perturbation bounds&quot;,
+      &quot;Familywise bounds apply to one input; repeated adaptive queries need a new error budget&quot;
+    ],
+    &quot;limitations&quot;: [
+      &quot;No guarantee over the full theoretical Rashomon set&quot;,
+      &quot;Deletion sensitivity is an operational fidelity diagnostic, not causal truth&quot;,
+      &quot;No temporal generalization guarantee; unobserved drift may remain&quot;,
+      &quot;Empirical fixed collections do not support iid model confidence intervals&quot;
+    ],
+    &quot;prediction&quot;: 1,
+    &quot;probability&quot;: 0.810625289900293,
+    &quot;positive_class&quot;: 1,
+    &quot;deployed_model&quot;: &quot;logistic&quot;,
+    &quot;all_attributions&quot;: [
+      [
+        0.011139396165951831,
+        0.13904439804276925,
+        -0.028237633098508574,
+        0.26269688141140946,
+        0.0
+      ],
+      [
+        -0.012362915279146902,
+        0.04385812206305184,
+        0.09645822816653637,
+        0.25011649624836874,
+        0.0
+      ],
+      [
+        0.025815569457529608,
+        0.1616734556739351,
+        -0.014851329674599567,
+        0.3029237193234091,
+        0.0
+      ]
+    ],
+    &quot;model_names&quot;: [
+      &quot;logistic&quot;,
+      &quot;random_forest&quot;,
+      &quot;extra_trees&quot;
+    ],
+    &quot;experiment_id&quot;: &quot;dc5fe6a54f8c4280976fb3374bfacf19&quot;,
+    &quot;dataset_sha256&quot;: &quot;45b5d5f265c0394e683ce486a563c06381db0e1f86e9f2b0b0d26f0ca07d6974&quot;,
+    &quot;timestamp&quot;: &quot;2026-11-25T22:18:33.848495+00:00&quot;,
+    &quot;fidelity_reference&quot;: &quot;disjoint training reference rows; operational signed deletion diagnostic&quot;,
+    &quot;perturbation_scope&quot;: &quot;donor interpolation with observed ranges; dependencies require a caller validator&quot;
+  }
+]</pre></section><section><h2>Stress Test</h2><pre>{
+  &quot;severity&quot;: 0.1,
+  &quot;baseline&quot;: {
+    &quot;mean_probability&quot;: 0.48798815681077284,
+    &quot;mean_confidence&quot;: 0.9125583940888404,
+    &quot;feature_importance&quot;: {
+      &quot;income_signal&quot;: 0.02417098522473019,
+      &quot;debt_signal&quot;: 0.05916773744215766,
+      &quot;history_signal&quot;: 0.0477177207779904,
+      &quot;correlated_proxy&quot;: 0.3649528493560237,
+      &quot;synthetic_group&quot;: 0.005216195174535759
+    },
+    &quot;empirical_support_coverage&quot;: 1.0,
+    &quot;performance&quot;: {
+      &quot;accuracy&quot;: 0.9,
+      &quot;auroc&quot;: 0.9277777777777778,
+      &quot;precision&quot;: 0.9285714285714286,
+      &quot;recall&quot;: 0.8666666666666667,
+      &quot;f1&quot;: 0.896551724137931,
+      &quot;brier&quot;: 0.09036473751349794,
+      &quot;log_loss&quot;: 0.33463063080103433
+    }
+  },
+  &quot;scenarios&quot;: {
+    &quot;numerical_noise&quot;: {
+      &quot;mean_probability&quot;: 0.48536008814790893,
+      &quot;mean_confidence&quot;: 0.9078239456327941,
+      &quot;decision_change_rate&quot;: 0.0,
+      &quot;mean_magnitude_rank_correlation&quot;: 0.9849999999999998,
+      &quot;signed_top_k_retention&quot;: 0.975,
+      &quot;feature_importance&quot;: {
+        &quot;income_signal&quot;: 0.025907960698875306,
+        &quot;debt_signal&quot;: 0.06046531147648491,
+        &quot;history_signal&quot;: 0.04874052724298238,
+        &quot;correlated_proxy&quot;: 0.35836770354759223,
+        &quot;synthetic_group&quot;: 0.005190949434573274
+      },
+      &quot;empirical_support_coverage&quot;: 1.0,
+      &quot;performance&quot;: {
+        &quot;accuracy&quot;: 0.9,
+        &quot;auroc&quot;: 0.918888888888889,
+        &quot;precision&quot;: 0.9285714285714286,
+        &quot;recall&quot;: 0.8666666666666667,
+        &quot;f1&quot;: 0.896551724137931,
+        &quot;brier&quot;: 0.09358163960194353,
+        &quot;log_loss&quot;: 0.3485573195904745
+      }
+    },
+    &quot;missing_features&quot;: {
+      &quot;mean_probability&quot;: 0.4848540289984623,
+      &quot;mean_confidence&quot;: 0.8888257286111065,
+      &quot;decision_change_rate&quot;: 0.06666666666666667,
+      &quot;mean_magnitude_rank_correlation&quot;: 0.8899999999999999,
+      &quot;signed_top_k_retention&quot;: 0.875,
+      &quot;feature_importance&quot;: {
+        &quot;income_signal&quot;: 0.02774500485196364,
+        &quot;debt_signal&quot;: 0.08437992315571671,
+        &quot;history_signal&quot;: 0.056636398382959544,
+        &quot;correlated_proxy&quot;: 0.3128675012669526,
+        &quot;synthetic_group&quot;: 0.007987254684959672
+      },
+      &quot;empirical_support_coverage&quot;: 0.0,
+      &quot;performance&quot;: {
+        &quot;accuracy&quot;: 0.8333333333333334,
+        &quot;auroc&quot;: 0.9055555555555556,
+        &quot;precision&quot;: 0.8571428571428571,
+        &quot;recall&quot;: 0.8,
+        &quot;f1&quot;: 0.8275862068965517,
+        &quot;brier&quot;: 0.11367418991550425,
+        &quot;log_loss&quot;: 0.39667971470196883
+      }
+    },
+    &quot;population_shift&quot;: {
+      &quot;mean_probability&quot;: 0.6048914937060145,
+      &quot;mean_confidence&quot;: 0.8664388316587677,
+      &quot;decision_change_rate&quot;: 0.06666666666666667,
+      &quot;mean_magnitude_rank_correlation&quot;: 0.7649999999999999,
+      &quot;signed_top_k_retention&quot;: 0.8,
+      &quot;feature_importance&quot;: {
+        &quot;income_signal&quot;: 0.03335596772879844,
+        &quot;debt_signal&quot;: 0.05202715294169517,
+        &quot;history_signal&quot;: 0.054791949568518385,
+        &quot;correlated_proxy&quot;: 0.3344008838326718,
+        &quot;synthetic_group&quot;: 0.005663151208376042
+      },
+      &quot;empirical_support_coverage&quot;: 1.0,
+      &quot;performance&quot;: {
+        &quot;accuracy&quot;: 0.9,
+        &quot;auroc&quot;: 0.9277777777777778,
+        &quot;precision&quot;: 0.875,
+        &quot;recall&quot;: 0.9333333333333333,
+        &quot;f1&quot;: 0.9032258064516129,
+        &quot;brier&quot;: 0.10466844622517361,
+        &quot;log_loss&quot;: 0.3975225230121262
+      }
+    },
+    &quot;broken_correlations&quot;: {
+      &quot;mean_probability&quot;: 0.4900598562132709,
+      &quot;mean_confidence&quot;: 0.9159342819375951,
+      &quot;decision_change_rate&quot;: 0.06666666666666667,
+      &quot;mean_magnitude_rank_correlation&quot;: 0.9999999999999998,
+      &quot;signed_top_k_retention&quot;: 1.0,
+      &quot;feature_importance&quot;: {
+        &quot;income_signal&quot;: 0.02334917568588361,
+        &quot;debt_signal&quot;: 0.055723134651466985,
+        &quot;history_signal&quot;: 0.04723621216975899,
+        &quot;correlated_proxy&quot;: 0.3678370644132152,
+        &quot;synthetic_group&quot;: 0.004967499727244901
+      },
+      &quot;empirical_support_coverage&quot;: 1.0,
+      &quot;performance&quot;: {
+        &quot;accuracy&quot;: 0.8666666666666667,
+        &quot;auroc&quot;: 0.8911111111111111,
+        &quot;precision&quot;: 0.8928571428571429,
+        &quot;recall&quot;: 0.8333333333333334,
+        &quot;f1&quot;: 0.8620689655172413,
+        &quot;brier&quot;: 0.11498676883755725,
+        &quot;log_loss&quot;: 0.42990598634239435
+      }
+    }
+  },
+  &quot;explanation_cases&quot;: 20,
+  &quot;verification_cases&quot;: 1,
+  &quot;scope&quot;: &quot;Deliberate bounded stress diagnostics; empirical support coverage only, no formal shift validity or causal realism guarantee&quot;
+}</pre></section><section><h2>Monitoring</h2><pre>{
+  &quot;comparison&quot;: &quot;Training reference versus final holdout; one recorded synthetic window&quot;,
+  &quot;drift&quot;: {
+    &quot;shifted&quot;: false,
+    &quot;features&quot;: [
+      {
+        &quot;feature&quot;: &quot;income_signal&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;pvalue&quot;: 0.08819235557785642,
+        &quot;ks&quot;: 0.18541666666666667,
+        &quot;wasserstein&quot;: 0.16730350849453066,
+        &quot;psi&quot;: 0.22187005186510408,
+        &quot;jensen_shannon_divergence&quot;: 0.03915280753974419,
+        &quot;adjusted_pvalue&quot;: 0.9701159113564206,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      },
+      {
+        &quot;feature&quot;: &quot;debt_signal&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;pvalue&quot;: 0.9618130888063152,
+        &quot;ks&quot;: 0.07291666666666663,
+        &quot;wasserstein&quot;: 0.1408468758673648,
+        &quot;psi&quot;: 0.0981994598084642,
+        &quot;jensen_shannon_divergence&quot;: 0.017562355899032118,
+        &quot;adjusted_pvalue&quot;: 1.0,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      },
+      {
+        &quot;feature&quot;: &quot;history_signal&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;pvalue&quot;: 0.3511159389272987,
+        &quot;ks&quot;: 0.1375,
+        &quot;wasserstein&quot;: 0.2555649930059626,
+        &quot;psi&quot;: 0.23665038776271277,
+        &quot;jensen_shannon_divergence&quot;: 0.04058617512940022,
+        &quot;adjusted_pvalue&quot;: 1.0,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      },
+      {
+        &quot;feature&quot;: &quot;correlated_proxy&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;pvalue&quot;: 0.44702048757132723,
+        &quot;ks&quot;: 0.12708333333333333,
+        &quot;wasserstein&quot;: 0.26023919597336315,
+        &quot;psi&quot;: 0.25911858803489685,
+        &quot;jensen_shannon_divergence&quot;: 0.045682443482420426,
+        &quot;adjusted_pvalue&quot;: 1.0,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      },
+      {
+        &quot;feature&quot;: &quot;synthetic_group&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;categorical&quot;,
+        &quot;pvalue&quot;: 0.6009885890487174,
+        &quot;unseen_categories&quot;: [],
+        &quot;sparse_cells&quot;: false,
+        &quot;jensen_shannon_divergence&quot;: 0.00109811552463072,
+        &quot;adjusted_pvalue&quot;: 1.0,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      }
+    ],
+    &quot;joint_correlation&quot;: {
+      &quot;features&quot;: [
+        &quot;income_signal&quot;,
+        &quot;debt_signal&quot;,
+        &quot;history_signal&quot;,
+        &quot;correlated_proxy&quot;
+      ],
+      &quot;reference_complete_cases&quot;: 160,
+      &quot;current_complete_cases&quot;: 60,
+      &quot;permutations&quot;: 199,
+      &quot;method&quot;: &quot;Permutation squared Frobenius correlation difference (upper triangle)&quot;,
+      &quot;scope&quot;: &quot;Complete-case joint numeric distribution; at most first30 numeric features; independent exchangeable rows required&quot;,
+      &quot;statistic&quot;: 0.006983348628612306,
+      &quot;pvalue&quot;: 0.985,
+      &quot;sampled_reference_n&quot;: 160,
+      &quot;sampled_current_n&quot;: 60,
+      &quot;seed&quot;: 42,
+      &quot;adjusted_pvalue&quot;: 1.0,
+      &quot;shifted&quot;: false
+    },
+    &quot;alpha&quot;: 0.05,
+    &quot;correction&quot;: &quot;Holm over marginal, missingness and joint correlation tests&quot;,
+    &quot;limitations&quot;: &quot;Independent observations required; sparse categorical chi-square tests are approximate. Marginal shift is not concept drift. This batch test does not certify an individual input as in distribution.&quot;
+  }
+}</pre></section><section><h2>Failures</h2><pre>{
+  &quot;findings&quot;: [
+    {
+      &quot;kind&quot;: &quot;uncertain_predictions&quot;,
+      &quot;severity&quot;: &quot;review&quot;,
+      &quot;rows&quot;: [
+        33
+      ],
+      &quot;evidence&quot;: {
+        &quot;count&quot;: 1,
+        &quot;total&quot;: 60
+      },
+      &quot;remediation&quot;: &quot;Inspect these decisions and compare held-out subgroup error rates.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;model_decision_conflict&quot;,
+      &quot;severity&quot;: &quot;review&quot;,
+      &quot;rows&quot;: [
+        8,
+        33
+      ],
+      &quot;evidence&quot;: {
+        &quot;count&quot;: 2,
+        &quot;total&quot;: 60
+      },
+      &quot;remediation&quot;: &quot;Inspect these decisions and compare held-out subgroup error rates.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;feature_dependency_probe&quot;,
+      &quot;severity&quot;: &quot;review&quot;,
+      &quot;affected_features&quot;: [
+        &quot;debt_signal&quot;
+      ],
+      &quot;evidence&quot;: {
+        &quot;feature&quot;: &quot;debt_signal&quot;,
+        &quot;n&quot;: 60,
+        &quot;mean_effect&quot;: 0.05134458134174469,
+        &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+        &quot;paired_bootstrap_interval&quot;: [
+          0.011133496672270662,
+          0.0946556871497907
+        ],
+        &quot;simultaneous_hoeffding_interval&quot;: [
+          -0.36890603303607455,
+          0.47159519571956393
+        ],
+        &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+        &quot;repeats&quot;: 199,
+        &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+        &quot;decision_change_rate&quot;: 0.06666666666666667
+      },
+      &quot;remediation&quot;: &quot;Assess whether this model dependency is justified. Marginal replacement may be off-manifold; this is not proof of shortcut learning.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;feature_dependency_probe&quot;,
+      &quot;severity&quot;: &quot;review&quot;,
+      &quot;affected_features&quot;: [
+        &quot;correlated_proxy&quot;
+      ],
+      &quot;evidence&quot;: {
+        &quot;feature&quot;: &quot;correlated_proxy&quot;,
+        &quot;n&quot;: 60,
+        &quot;mean_effect&quot;: 0.1831063541151213,
+        &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+        &quot;paired_bootstrap_interval&quot;: [
+          0.06521229096325358,
+          0.3210874950337315
+        ],
+        &quot;simultaneous_hoeffding_interval&quot;: [
+          -0.23714426026269794,
+          0.6033569684929405
+        ],
+        &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+        &quot;repeats&quot;: 199,
+        &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+        &quot;decision_change_rate&quot;: 0.43333333333333335
+      },
+      &quot;remediation&quot;: &quot;Assess whether this model dependency is justified. Marginal replacement may be off-manifold; this is not proof of shortcut learning.&quot;
+    }
+  ],
+  &quot;feature_probes&quot;: [
+    {
+      &quot;feature&quot;: &quot;income_signal&quot;,
+      &quot;n&quot;: 60,
+      &quot;mean_effect&quot;: 0.017753059845216676,
+      &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+      &quot;paired_bootstrap_interval&quot;: [
+        0.0038521157094818606,
+        0.0386093923892996
+      ],
+      &quot;simultaneous_hoeffding_interval&quot;: [
+        -0.40249755453260255,
+        0.43800367422303593
+      ],
+      &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+      &quot;repeats&quot;: 199,
+      &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+      &quot;decision_change_rate&quot;: 0.03333333333333333
+    },
+    {
+      &quot;feature&quot;: &quot;debt_signal&quot;,
+      &quot;n&quot;: 60,
+      &quot;mean_effect&quot;: 0.05134458134174469,
+      &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+      &quot;paired_bootstrap_interval&quot;: [
+        0.011133496672270662,
+        0.0946556871497907
+      ],
+      &quot;simultaneous_hoeffding_interval&quot;: [
+        -0.36890603303607455,
+        0.47159519571956393
+      ],
+      &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+      &quot;repeats&quot;: 199,
+      &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+      &quot;decision_change_rate&quot;: 0.06666666666666667
+    },
+    {
+      &quot;feature&quot;: &quot;history_signal&quot;,
+      &quot;n&quot;: 60,
+      &quot;mean_effect&quot;: 0.010811598456415413,
+      &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+      &quot;paired_bootstrap_interval&quot;: [
+        -0.012668598455070098,
+        0.03258893727988545
+      ],
+      &quot;simultaneous_hoeffding_interval&quot;: [
+        -0.4094390159214038,
+        0.4310622128342347
+      ],
+      &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+      &quot;repeats&quot;: 199,
+      &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+      &quot;decision_change_rate&quot;: 0.03333333333333333
+    },
+    {
+      &quot;feature&quot;: &quot;correlated_proxy&quot;,
+      &quot;n&quot;: 60,
+      &quot;mean_effect&quot;: 0.1831063541151213,
+      &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+      &quot;paired_bootstrap_interval&quot;: [
+        0.06521229096325358,
+        0.3210874950337315
+      ],
+      &quot;simultaneous_hoeffding_interval&quot;: [
+        -0.23714426026269794,
+        0.6033569684929405
+      ],
+      &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+      &quot;repeats&quot;: 199,
+      &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+      &quot;decision_change_rate&quot;: 0.43333333333333335
+    },
+    {
+      &quot;feature&quot;: &quot;synthetic_group&quot;,
+      &quot;n&quot;: 60,
+      &quot;mean_effect&quot;: 0.0009898953201203796,
+      &quot;effect&quot;: &quot;brier_loss_increase&quot;,
+      &quot;paired_bootstrap_interval&quot;: [
+        -0.00108830284472812,
+        0.0038486586407753503
+      ],
+      &quot;simultaneous_hoeffding_interval&quot;: [
+        -0.41926071905769885,
+        0.42124050969793964
+      ],
+      &quot;hoeffding_scope&quot;: &quot;Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.&quot;,
+      &quot;repeats&quot;: 199,
+      &quot;interval_scope&quot;: &quot;Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool&quot;,
+      &quot;decision_change_rate&quot;: 0.0
+    }
+  ],
+  &quot;fairness&quot;: {
+    &quot;groups&quot;: [
+      {
+        &quot;group&quot;: &quot;B&quot;,
+        &quot;n&quot;: 28,
+        &quot;small_sample&quot;: false,
+        &quot;selection_rate&quot;: {
+          &quot;value&quot;: 0.5357142857142857,
+          &quot;successes&quot;: 15,
+          &quot;n&quot;: 28,
+          &quot;interval&quot;: [
+            0.27479286136564696,
+            0.7831883713940285
+          ]
+        },
+        &quot;true_positive_rate&quot;: {
+          &quot;value&quot;: 0.9285714285714286,
+          &quot;successes&quot;: 13,
+          &quot;n&quot;: 14,
+          &quot;interval&quot;: [
+            0.5536627382218159,
+            0.9997764612021691
+          ]
+        },
+        &quot;false_positive_rate&quot;: {
+          &quot;value&quot;: 0.14285714285714285,
+          &quot;successes&quot;: 2,
+          &quot;n&quot;: 14,
+          &quot;interval&quot;: [
+            0.006002379364786223,
+            0.5337759901030066
+          ]
+        },
+        &quot;error_rate&quot;: {
+          &quot;value&quot;: 0.10714285714285714,
+          &quot;successes&quot;: 3,
+          &quot;n&quot;: 28,
+          &quot;interval&quot;: [
+            0.010510557167316642,
+            0.3552565162818039
+          ]
+        }
+      },
+      {
+        &quot;group&quot;: &quot;A&quot;,
+        &quot;n&quot;: 32,
+        &quot;small_sample&quot;: false,
+        &quot;selection_rate&quot;: {
+          &quot;value&quot;: 0.40625,
+          &quot;successes&quot;: 13,
+          &quot;n&quot;: 32,
+          &quot;interval&quot;: [
+            0.18580605692255237,
+            0.657825856585129
+          ]
+        },
+        &quot;true_positive_rate&quot;: {
+          &quot;value&quot;: 0.8125,
+          &quot;successes&quot;: 13,
+          &quot;n&quot;: 16,
+          &quot;interval&quot;: [
+            0.445860441183938,
+            0.9811400448396883
+          ]
+        },
+        &quot;false_positive_rate&quot;: {
+          &quot;value&quot;: 0.0,
+          &quot;successes&quot;: 0,
+          &quot;n&quot;: 16,
+          &quot;interval&quot;: [
+            0.0,
+            0.3026864147078179
+          ]
+        },
+        &quot;error_rate&quot;: {
+          &quot;value&quot;: 0.09375,
+          &quot;successes&quot;: 3,
+          &quot;n&quot;: 32,
+          &quot;interval&quot;: [
+            0.009159508923697475,
+            0.3168662914285361
+          ]
+        }
+      }
+    ],
+    &quot;demographic_parity&quot;: {
+      &quot;difference&quot;: 0.1294642857142857,
+      &quot;interval&quot;: [
+        0.0,
+        0.5973823144714762
+      ]
+    },
+    &quot;equal_opportunity&quot;: {
+      &quot;difference&quot;: 0.1160714285714286,
+      &quot;interval&quot;: [
+        0.0,
+        0.5539160200182311
+      ]
+    },
+    &quot;false_positive_disparity&quot;: {
+      &quot;difference&quot;: 0.14285714285714285,
+      &quot;interval&quot;: [
+        0.0,
+        0.5337759901030066
+      ]
+    },
+    &quot;equalized_odds_difference&quot;: 0.14285714285714285,
+    &quot;disparate_impact&quot;: 0.7583333333333333,
+    &quot;confidence_level&quot;: 0.95,
+    &quot;interval_scope&quot;: &quot;Simultaneous exact binomial rate intervals; independent rows required&quot;,
+    &quot;limitations&quot;: &quot;Observed disparities do not establish ethical fairness or legal compliance; protected groups must be specified by the auditor.&quot;
+  },
+  &quot;drift&quot;: {
+    &quot;shifted&quot;: false,
+    &quot;features&quot;: [
+      {
+        &quot;feature&quot;: &quot;income_signal&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;pvalue&quot;: 0.08819235557785642,
+        &quot;ks&quot;: 0.18541666666666667,
+        &quot;wasserstein&quot;: 0.16730350849453066,
+        &quot;psi&quot;: 0.22187005186510408,
+        &quot;jensen_shannon_divergence&quot;: 0.03915280753974419,
+        &quot;adjusted_pvalue&quot;: 0.9701159113564206,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      },
+      {
+        &quot;feature&quot;: &quot;debt_signal&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;pvalue&quot;: 0.9618130888063152,
+        &quot;ks&quot;: 0.07291666666666663,
+        &quot;wasserstein&quot;: 0.1408468758673648,
+        &quot;psi&quot;: 0.0981994598084642,
+        &quot;jensen_shannon_divergence&quot;: 0.017562355899032118,
+        &quot;adjusted_pvalue&quot;: 1.0,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      },
+      {
+        &quot;feature&quot;: &quot;history_signal&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;pvalue&quot;: 0.3511159389272987,
+        &quot;ks&quot;: 0.1375,
+        &quot;wasserstein&quot;: 0.2555649930059626,
+        &quot;psi&quot;: 0.23665038776271277,
+        &quot;jensen_shannon_divergence&quot;: 0.04058617512940022,
+        &quot;adjusted_pvalue&quot;: 1.0,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      },
+      {
+        &quot;feature&quot;: &quot;correlated_proxy&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;pvalue&quot;: 0.44702048757132723,
+        &quot;ks&quot;: 0.12708333333333333,
+        &quot;wasserstein&quot;: 0.26023919597336315,
+        &quot;psi&quot;: 0.25911858803489685,
+        &quot;jensen_shannon_divergence&quot;: 0.045682443482420426,
+        &quot;adjusted_pvalue&quot;: 1.0,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      },
+      {
+        &quot;feature&quot;: &quot;synthetic_group&quot;,
+        &quot;reference_missing&quot;: 0.0,
+        &quot;current_missing&quot;: 0.0,
+        &quot;missing_pvalue&quot;: 1.0,
+        &quot;kind&quot;: &quot;categorical&quot;,
+        &quot;pvalue&quot;: 0.6009885890487174,
+        &quot;unseen_categories&quot;: [],
+        &quot;sparse_cells&quot;: false,
+        &quot;jensen_shannon_divergence&quot;: 0.00109811552463072,
+        &quot;adjusted_pvalue&quot;: 1.0,
+        &quot;missing_adjusted_pvalue&quot;: 1.0,
+        &quot;shifted&quot;: false
+      }
+    ],
+    &quot;joint_correlation&quot;: {
+      &quot;features&quot;: [
+        &quot;income_signal&quot;,
+        &quot;debt_signal&quot;,
+        &quot;history_signal&quot;,
+        &quot;correlated_proxy&quot;
+      ],
+      &quot;reference_complete_cases&quot;: 160,
+      &quot;current_complete_cases&quot;: 60,
+      &quot;permutations&quot;: 199,
+      &quot;method&quot;: &quot;Permutation squared Frobenius correlation difference (upper triangle)&quot;,
+      &quot;scope&quot;: &quot;Complete-case joint numeric distribution; at most first30 numeric features; independent exchangeable rows required&quot;,
+      &quot;statistic&quot;: 0.006983348628612306,
+      &quot;pvalue&quot;: 0.985,
+      &quot;sampled_reference_n&quot;: 160,
+      &quot;sampled_current_n&quot;: 60,
+      &quot;seed&quot;: 42,
+      &quot;adjusted_pvalue&quot;: 1.0,
+      &quot;shifted&quot;: false
+    },
+    &quot;alpha&quot;: 0.05,
+    &quot;correction&quot;: &quot;Holm over marginal, missingness and joint correlation tests&quot;,
+    &quot;limitations&quot;: &quot;Independent observations required; sparse categorical chi-square tests are approximate. Marginal shift is not concept drift. This batch test does not certify an individual input as in distribution.&quot;
+  },
+  &quot;n&quot;: 60,
+  &quot;seed&quot;: 42,
+  &quot;alpha&quot;: 0.05,
+  &quot;reference_independent_declared&quot;: true,
+  &quot;limitations&quot;: [
+    &quot;Predictor and feature-screen policy must be frozen before evaluation&quot;,
+    &quot;No causality, automatic spurious-feature identification, or universal failure detection&quot;,
+    &quot;Bootstrap intervals are approximate and simultaneous interpretation needs enough repeats; exploratory association screens are descriptive&quot;,
+    &quot;At most the first configured feature limit is probed&quot;
+  ]
+}</pre></section><section><h2>Seed</h2><pre>42</pre></section><section><h2>Scope</h2><pre>&quot;Deterministic synthetic demonstration; no real applicants, patients or private records&quot;</pre></section><section><h2>Report Generated At</h2><pre>&quot;2026-11-25T22:18:36.289202+00:00&quot;</pre></section><section><h2>Report Scope</h2><pre>&quot;Technical demonstration. Evidence applies only to the stated dataset, models and assumptions.&quot;</pre></section></html>

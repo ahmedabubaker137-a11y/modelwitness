@@ -1,0 +1,41 @@
+{
+  "german_credit": {
+    "url": "https://archive.ics.uci.edu/static/public/144/statlog+german+credit+data.zip",
+    "page": "https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data",
+    "citation": "Hofmann, H. (1994). Statlog (German Credit Data). DOI:10.24432/C5NC77.",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "archive_sha256": "e12d9d5def6845c0622634a1cd2ab87fa470668c4298f1ec52a4e403376a435b",
+    "normalized_sha256": "075a62dedf1054da66c2234c18d819c4c73421e71f72c3cbf78a668c5cfa4c03",
+    "acquired_utc": "2026-11-24T21:31:29.153900+00:00",
+    "rows": 1000,
+    "features": 20,
+    "normalization": "Original 20 raw columns. target=1 means bad credit. Cost matrix not optimized."
+  },
+  "adult": {
+    "url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+    "page": "https://archive.ics.uci.edu/dataset/2/adult",
+    "citation": "Becker, B. and Kohavi, R. (1996). Adult. DOI:10.24432/C5XW20.",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "archive_sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb",
+    "normalized_sha256": "8ada134f34e48ddf8d7678f76965d910fc7a4b0a8c1d2237c65f09aeb8385594",
+    "acquired_utc": "2026-11-24T21:31:45.144146+00:00",
+    "rows": 32561,
+    "features": 14,
+    "normalization": "Original adult.data development file only; adult.test reserved and unused. target=1 means income >50K. fnlwgt retained as a feature; no survey weighting."
+  },
+  "credit_default": {
+    "url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+    "page": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+    "citation": "Yeh, I. (2009). Default of Credit Card Clients. DOI:10.24432/C55S3H.",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+    "normalized_sha256": "febb7438e64468a5fb175ace36bc4f718a1cc11c22555beced7bdedfc6d32a21",
+    "acquired_utc": "2026-11-24T21:44:03.107597+00:00",
+    "rows": 30000,
+    "features": 23,
+    "normalization": "23 published input columns; ID removed. target=1 means default. Published integer categorical/status codes retain their numeric encoding; marginal numeric perturbations on these fields are not actionability claims."
+  }
+}

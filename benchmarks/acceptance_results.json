@@ -1,0 +1,69 @@
+{
+  "recorded_at": "2026-12-01T05:08:47.672951+00:00",
+  "package_version": "0.2.0",
+  "python_tests": {
+    "passed": 148,
+    "warnings": 2,
+    "seconds": 67.29,
+    "background_thread_warnings": "treated as errors"
+  },
+  "browser_tests": {
+    "passed": 6,
+    "seconds": 16.1,
+    "browser": "isolated headless installed Chrome",
+    "real_backend": true
+  },
+  "ruff": "passed",
+  "mypy": {
+    "passed": true,
+    "scope": [
+      "modelwitness/engine.py",
+      "modelwitness/stats.py"
+    ]
+  },
+  "frontend": "static production build and TypeScript passed",
+  "clean_wheel": {
+    "version": "0.2.0",
+    "outside_checkout": true,
+    "extras": [
+      "web",
+      "reports",
+      "parquet",
+      "explain",
+      "interchange"
+    ],
+    "sdk_verification": true,
+    "api_health": 200
+  },
+  "api_smoke": [
+    "actual upload",
+    "spawned training",
+    "model registry",
+    "JSON export",
+    "HTML export",
+    "PDF export"
+  ],
+  "dependency_audits": {
+    "python_installed_environment": "no known vulnerabilities reported",
+    "frontend_production": "no known vulnerabilities reported",
+    "scope": "Advisory results for scanned versions, not proof of absence; local unpublished package skipped."
+  },
+  "pdf": {
+    "path": "benchmarks/demo-audit-v2.pdf",
+    "pages": 22,
+    "all_pages_rendered_and_visually_reviewed": true
+  },
+  "private_viewer": {
+    "url": "https://modelwitness-audit-viewer.ahmedabubaker137.chatgpt.site",
+    "deployment_id": "appgdep_6b0dd86aa6b48191b3c2eaa456fd29ec",
+    "scope": "Owner-only demo/import viewer; Python backend remains local",
+    "minor_source_sync": "Final demo timestamp display correction pending valid source credential"
+  },
+  "not_verified": [
+    "GitHub source publication",
+    "remote CI",
+    "Docker image build/runtime",
+    "release tag/assets"
+  ],
+  "limitations": "See PROJECT_STATUS.md and REQUIREMENTS.md; these results do not establish scientific truth, production safety or full external acceptance."
+}

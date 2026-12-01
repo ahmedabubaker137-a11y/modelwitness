@@ -1,0 +1,78 @@
+name: validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install '.[web,reports,parquet,dev,explain,interchange]'
+      - run: ruff check .
+      - run: python -m mypy
+      - run: python -m pytest -q -W error::pytest.PytestUnhandledThreadExceptionWarning
+      - run: python -m build
+      - run: modelwitness verify --output /tmp/verification.json
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: frontend
+      - run: pnpm build
+        working-directory: frontend
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install '.[web,reports,parquet,interchange]'
+      - run: pnpm exec playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Browser integration
+        env:
+          MODELWITNESS_API_KEY: ci-integration-test-key-with-24-characters
+          MODELWITNESS_E2E_API_KEY: ci-integration-test-key-with-24-characters
+          MODELWITNESS_STATE: /tmp/modelwitness-ci-state
+        run: |
+          uvicorn modelwitness.api:app --host 127.0.0.1 --port 8000 --no-access-log > /tmp/modelwitness-api.log 2>&1 &
+          for i in $(seq 1 30); do curl --fail --silent http://127.0.0.1:8000/health && break; sleep 1; done
+          cd frontend
+          pnpm exec playwright test --config e2e/playwright.config.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-diagnostics
+          path: frontend/test-results
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t modelwitness:test .
+      - run: |
+          docker run -d --name mw --read-only --mount type=volume,destination=/data --tmpfs /tmp:rw,size=134217728 --memory=2g --cpus=2 --pids-limit=128 --security-opt=no-new-privileges --cap-drop=ALL -p 127.0.0.1:8000:8000 -e MODELWITNESS_API_KEY=ci-test-key-with-at-least-24-characters modelwitness:test
+          for i in $(seq 1 30); do curl --fail http://127.0.0.1:8000/health && exit 0; sleep 2; done
+          docker logs mw
+          exit 1
+      - name: Real container audit and exports
+        env:
+          MODELWITNESS_API_KEY: ci-test-key-with-at-least-24-characters
+        run: python scripts/container_smoke.py
+      - name: All CPU model factories in Linux image
+        run: |
+          docker run --rm --memory=2g --cpus=2 --tmpfs /tmp:rw,size=134217728 -w /tmp -v "$PWD/benchmarks:/benchmarks:ro" --entrypoint python modelwitness:test -c "import runpy; r=runpy.run_path('/benchmarks/model_family_smoke.py')['run'](); print(r); assert all(x['status'] != 'failed' for x in r['runs'])"
+      - name: Container logs
+        if: failure()
+        run: docker logs mw

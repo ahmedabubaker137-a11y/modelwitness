@@ -1,0 +1,345 @@
+{
+  "seed": 42,
+  "dataset": "synthetic classification, 300 rows, 4 features, one redundant",
+  "query_count": 3,
+  "deployed_model": "logistic",
+  "performance": {
+    "logistic": {
+      "accuracy": 0.9777777777777777,
+      "auroc": 1.0,
+      "precision": 0.9565217391304348,
+      "recall": 1.0,
+      "f1": 0.9777777777777777,
+      "brier": 0.018201855878069103,
+      "log_loss": 0.0850627540952351
+    },
+    "extra_trees": {
+      "accuracy": 1.0,
+      "auroc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "brier": 0.005760346411771922,
+      "log_loss": 0.048580002099536224
+    }
+  },
+  "methods": {
+    "marginal_replacement": {
+      "wall_seconds": 0.028724299976602197,
+      "mean_perturbation_rank_correlation": 1.0,
+      "top_1_retention": 1.0,
+      "direction_retention": 1.0,
+      "coefficient_not_contribution": false,
+      "magnitude_rank_correlation_with_replacement": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "shap_permutation": {
+      "wall_seconds": 1.3997721998021007,
+      "mean_perturbation_rank_correlation": 1.0,
+      "top_1_retention": 1.0,
+      "direction_retention": 1.0,
+      "coefficient_not_contribution": false,
+      "magnitude_rank_correlation_with_replacement": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "lime_continuous": {
+      "wall_seconds": 0.042942200088873506,
+      "mean_perturbation_rank_correlation": 1.0,
+      "top_1_retention": 1.0,
+      "direction_retention": 1.0,
+      "coefficient_not_contribution": true,
+      "magnitude_rank_correlation_with_replacement": [
+        1.0,
+        0.7999999999999999,
+        0.7999999999999999
+      ]
+    }
+  },
+  "raw": {
+    "marginal_replacement": {
+      "original": {
+        "attributions": [
+          [
+            0.25887853741402334,
+            0.2889861424016006,
+            0.014871154425928457,
+            -0.0011961963843983847
+          ],
+          [
+            -0.21546351368807182,
+            -0.23338288923338443,
+            -0.0456888400753786,
+            0.002654802390651991
+          ],
+          [
+            -0.28504958898075256,
+            -0.2796158500339841,
+            0.010693188287434638,
+            0.004535979423080594
+          ]
+        ]
+      },
+      "perturbed": {
+        "attributions": [
+          [
+            0.25869035573167043,
+            0.28849697178646627,
+            0.01437423118189507,
+            -0.0011600469733619168
+          ],
+          [
+            -0.21805104737165662,
+            -0.23560203228303947,
+            -0.049881750616848325,
+            0.0029342899076991134
+          ],
+          [
+            -0.28274421592973287,
+            -0.2772930444540104,
+            0.011361697845254273,
+            0.0049335720067338745
+          ]
+        ]
+      }
+    },
+    "shap_permutation": {
+      "original": {
+        "method": "shap_permutation",
+        "scale": "P(class=1)",
+        "features": [
+          "feature_a",
+          "feature_b",
+          "feature_c",
+          "feature_d"
+        ],
+        "attributions": [
+          [
+            0.28109136444876875,
+            0.31750643417195684,
+            0.03022687214948393,
+            -0.013930108055194474
+          ],
+          [
+            -0.15000530246209012,
+            -0.17248857689744992,
+            -0.04569210206518928,
+            0.009032611365410628
+          ],
+          [
+            -0.18238473917481104,
+            -0.16615107389067185,
+            0.01849396552044454,
+            0.00616091843628292
+          ]
+        ],
+        "base_values": [
+          0.376406583717763,
+          0.376406583717763,
+          0.376406583717763
+        ],
+        "probabilities": [
+          0.9913011464327781,
+          0.017253213658444264,
+          0.05252565460900753
+        ],
+        "seed": 42,
+        "max_evals": 45,
+        "ere_compatible": true,
+        "comparison_scope": "Compare only SHAP with the same masker, raw features, class and reference rows",
+        "limitations": [
+          "Marginal masking may break dependencies; Shapley values are not causal effects",
+          "Monte Carlo approximation and method variability require their own analysis"
+        ]
+      },
+      "perturbed": {
+        "method": "shap_permutation",
+        "scale": "P(class=1)",
+        "features": [
+          "feature_a",
+          "feature_b",
+          "feature_c",
+          "feature_d"
+        ],
+        "attributions": [
+          [
+            0.2815469636402952,
+            0.3176595515358053,
+            0.02960634910719761,
+            -0.01377905590792522
+          ],
+          [
+            -0.1495716030546209,
+            -0.170817960543001,
+            -0.04585817735705557,
+            0.009073954924623946
+          ],
+          [
+            -0.1798188208393699,
+            -0.1637495560431407,
+            0.01856382650851666,
+            0.0062351151504973275
+          ]
+        ],
+        "base_values": [
+          0.376406583717763,
+          0.376406583717763,
+          0.376406583717763
+        ],
+        "probabilities": [
+          0.9914403920931361,
+          0.019232797687709437,
+          0.05763714849426636
+        ],
+        "seed": 42,
+        "max_evals": 45,
+        "ere_compatible": true,
+        "comparison_scope": "Compare only SHAP with the same masker, raw features, class and reference rows",
+        "limitations": [
+          "Marginal masking may break dependencies; Shapley values are not causal effects",
+          "Monte Carlo approximation and method variability require their own analysis"
+        ]
+      }
+    },
+    "lime_continuous": {
+      "original": {
+        "method": "lime_continuous",
+        "features": [
+          "feature_a",
+          "feature_b",
+          "feature_c",
+          "feature_d"
+        ],
+        "coefficients": [
+          [
+            0.24073565736979083,
+            0.251058468092656,
+            0.06666356714887424,
+            -0.00437937470791942
+          ],
+          [
+            0.26910268721265296,
+            0.26605759327647044,
+            0.06429716026737266,
+            -0.010501497324408951
+          ],
+          [
+            0.27101912988851984,
+            0.28968262433547803,
+            0.06963337795094478,
+            -0.018584793261962062
+          ]
+        ],
+        "intercepts": [
+          0.5546018212899998,
+          0.5389423638497737,
+          0.5453631326900572
+        ],
+        "surrogate_r2": [
+          0.8170662334549185,
+          0.868742444178311,
+          0.8884642147556799
+        ],
+        "local_predictions": [
+          1.0204940840160601,
+          0.05018158283383478,
+          0.15842614771803032
+        ],
+        "probabilities": [
+          0.9913011464327781,
+          0.017253213658444264,
+          0.05252565460900753
+        ],
+        "seed": 42,
+        "num_samples": 1000,
+        "scale": "probability change per standardized feature unit in a local linear surrogate",
+        "ere_compatible": false,
+        "comparison_scope": "LIME coefficients are slopes, not signed contributions or SHAP values",
+        "limitations": [
+          "Gaussian neighborhoods may be off-manifold",
+          "High surrogate R2 does not establish explanation correctness",
+          "Do not feed these coefficients to ERE as comparable attributions"
+        ]
+      },
+      "perturbed": {
+        "method": "lime_continuous",
+        "features": [
+          "feature_a",
+          "feature_b",
+          "feature_c",
+          "feature_d"
+        ],
+        "coefficients": [
+          [
+            0.2405244226234139,
+            0.25067945558924226,
+            0.06658183216167333,
+            -0.00442815719012306
+          ],
+          [
+            0.269910225790243,
+            0.26699215762160605,
+            0.0646540054418457,
+            -0.010589647208912535
+          ],
+          [
+            0.27144929452764904,
+            0.2900730648134847,
+            0.06979208686001909,
+            -0.018619753311380053
+          ]
+        ],
+        "intercepts": [
+          0.5547974716199358,
+          0.5395114517504116,
+          0.5455248443564005
+        ],
+        "surrogate_r2": [
+          0.8166002382011099,
+          0.8700208569780976,
+          0.8890925470971323
+        ],
+        "local_predictions": [
+          1.021548901148385,
+          0.061427819977964815,
+          0.1697517966730268
+        ],
+        "probabilities": [
+          0.9914403920931361,
+          0.019232797687709437,
+          0.05763714849426636
+        ],
+        "seed": 42,
+        "num_samples": 1000,
+        "scale": "probability change per standardized feature unit in a local linear surrogate",
+        "ere_compatible": false,
+        "comparison_scope": "LIME coefficients are slopes, not signed contributions or SHAP values",
+        "limitations": [
+          "Gaussian neighborhoods may be off-manifold",
+          "High surrogate R2 does not establish explanation correctness",
+          "Do not feed these coefficients to ERE as comparable attributions"
+        ]
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "shap": "0.54.1",
+      "lime": "0.2.0.1"
+    }
+  },
+  "limitations": [
+    "Three queries are a demonstration, not an inferential sample",
+    "LIME slopes are not attribution contributions; cross-method ranks are descriptive only",
+    "No causal explanation ground truth; no superiority claim",
+    "Each method uses its native neighborhood/masking design; differences are not controlled causal method effects"
+  ]
+}

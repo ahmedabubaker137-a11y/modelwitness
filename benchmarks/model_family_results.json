@@ -1,0 +1,201 @@
+{
+  "timestamp_utc": "2026-11-24T21:43:36.323011+00:00",
+  "seed": 42,
+  "dependencies": {
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "interpret-core": "0.7.8"
+  },
+  "runs": [
+    {
+      "family": "logistic",
+      "status": "passed",
+      "performance": {
+        "logistic": {
+          "accuracy": 0.8055555555555556,
+          "auroc": 0.8641975308641975,
+          "precision": 0.9230769230769231,
+          "recall": 0.6666666666666666,
+          "f1": 0.7741935483870968,
+          "brier": 0.14863604948363782,
+          "log_loss": 0.5264534099808397
+        }
+      },
+      "audit_status": "insufficient_evidence",
+      "probability": 0.9982572392592317,
+      "wall_seconds": 0.16345910006202757
+    },
+    {
+      "family": "random_forest",
+      "status": "passed",
+      "performance": {
+        "random_forest": {
+          "accuracy": 0.9166666666666666,
+          "auroc": 0.9074074074074074,
+          "precision": 0.9411764705882353,
+          "recall": 0.8888888888888888,
+          "f1": 0.9142857142857143,
+          "brier": 0.1122520541047148,
+          "log_loss": 0.380120863912298
+        }
+      },
+      "audit_status": "insufficient_evidence",
+      "probability": 0.9999585104154131,
+      "wall_seconds": 0.17893980001099408
+    },
+    {
+      "family": "extra_trees",
+      "status": "passed",
+      "performance": {
+        "extra_trees": {
+          "accuracy": 0.9166666666666666,
+          "auroc": 0.8950617283950617,
+          "precision": 0.9411764705882353,
+          "recall": 0.8888888888888888,
+          "f1": 0.9142857142857143,
+          "brier": 0.11061544548657166,
+          "log_loss": 0.37879217759231565
+        }
+      },
+      "audit_status": "insufficient_evidence",
+      "probability": 0.9963336825529259,
+      "wall_seconds": 0.16504239989444613
+    },
+    {
+      "family": "hist_gradient",
+      "status": "passed",
+      "performance": {
+        "hist_gradient": {
+          "accuracy": 0.8055555555555556,
+          "auroc": 0.9135802469135803,
+          "precision": 0.9230769230769231,
+          "recall": 0.6666666666666666,
+          "f1": 0.7741935483870968,
+          "brier": 0.11870724624235729,
+          "log_loss": 0.3769340829361179
+        }
+      },
+      "audit_status": "insufficient_evidence",
+      "probability": 0.9529667270775779,
+      "wall_seconds": 0.12447559996508062
+    },
+    {
+      "family": "svm",
+      "status": "passed",
+      "performance": {
+        "svm": {
+          "accuracy": 0.8888888888888888,
+          "auroc": 0.9197530864197531,
+          "precision": 0.8888888888888888,
+          "recall": 0.8888888888888888,
+          "f1": 0.8888888888888888,
+          "brier": 0.09246550564175189,
+          "log_loss": 0.356913897384447
+        }
+      },
+      "audit_status": "insufficient_evidence",
+      "probability": 0.9973918130468951,
+      "wall_seconds": 0.0822051998693496
+    },
+    {
+      "family": "mlp",
+      "status": "passed",
+      "performance": {
+        "mlp": {
+          "accuracy": 0.9166666666666666,
+          "auroc": 0.9135802469135802,
+          "precision": 0.9411764705882353,
+          "recall": 0.8888888888888888,
+          "f1": 0.9142857142857143,
+          "brier": 0.10017748529714282,
+          "log_loss": 0.4027882319190986
+        }
+      },
+      "audit_status": "insufficient_evidence",
+      "probability": 0.9999232591217309,
+      "wall_seconds": 0.18259339989162982
+    },
+    {
+      "family": "xgboost",
+      "status": "passed",
+      "performance": {
+        "xgboost": {
+          "accuracy": 0.8055555555555556,
+          "auroc": 0.9074074074074073,
+          "precision": 0.9230769230769231,
+          "recall": 0.6666666666666666,
+          "f1": 0.7741935483870968,
+          "brier": 0.1321219950914383,
+          "log_loss": 0.4372594952583313
+        }
+      },
+      "audit_status": "insufficient_evidence",
+      "probability": 0.9850114583969116,
+      "wall_seconds": 0.7112362999469042
+    },
+    {
+      "family": "lightgbm",
+      "status": "passed",
+      "performance": {
+        "lightgbm": {
+          "accuracy": 0.8611111111111112,
+          "auroc": 0.9104938271604938,
+          "precision": 0.9333333333333333,
+          "recall": 0.7777777777777778,
+          "f1": 0.8484848484848485,
+          "brier": 0.12177585156399615,
+          "log_loss": 0.4579645782224223
+        }
+      },
+      "audit_status": "insufficient_evidence",
+      "probability": 0.9992061092757568,
+      "wall_seconds": 0.13658150006085634
+    },
+    {
+      "family": "catboost",
+      "status": "passed",
+      "performance": {
+        "catboost": {
+          "accuracy": 0.8333333333333334,
+          "auroc": 0.9228395061728395,
+          "precision": 0.9285714285714286,
+          "recall": 0.7222222222222222,
+          "f1": 0.8125,
+          "brier": 0.10793021606276589,
+          "log_loss": 0.36250467583546314
+        }
+      },
+      "audit_status": "insufficient_evidence",
+      "probability": 0.9628152802964695,
+      "wall_seconds": 0.7950986998621374
+    },
+    {
+      "family": "ebm",
+      "status": "passed",
+      "performance": {
+        "ebm": {
+          "accuracy": 0.8333333333333334,
+          "auroc": 0.8549382716049383,
+          "precision": 0.9285714285714286,
+          "recall": 0.7222222222222222,
+          "f1": 0.8125,
+          "brier": 0.1413574577316195,
+          "log_loss": 0.5052469538403671
+        }
+      },
+      "audit_status": "insufficient_evidence",
+      "probability": 0.9957021530345267,
+      "wall_seconds": 17.21562709985301
+    }
+  ],
+  "scope": "Single small CPU compatibility smoke per factory; not comparative model performance.",
+  "hardware_observation": {
+    "observed_utc": "2026-11-25T22:09:31.076102+00:00",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "machine": "AMD64",
+    "logical_cpu_count": 8,
+    "scope": "Hardware description observed after the recorded run on the same active execution host; no isolated-throughput or frequency claim."
+  }
+}

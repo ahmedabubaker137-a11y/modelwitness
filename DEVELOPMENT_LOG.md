@@ -1,0 +1,104 @@
+# Development log
+
+## 2026-11-24
+
+- Read the supplied project specification and inspected the empty workspace.
+- Reviewed primary explanation, model multiplicity, risk-control and two-sample
+  literature. Chose an explicit empirical/default versus conditional iid contract.
+- Implemented exact binomial bounds, simultaneous support gates, independent
+  finite-grid risk calibration, cluster bootstrap, and full crossed interactions.
+- Implemented the binary tabular SDK with disjoint training, validation,
+  probability-calibration and final-test splits. Added optional train-only search.
+- Added raw-feature deletion explanations and disjoint fidelity reference rows;
+  documented their mechanical relationship and off-manifold limitation.
+- Added fairness, drift, counterfactual, stress, failure findings and reports.
+- Added an authenticated local API, streamed upload limits, SQLite audit history,
+  spawned audit jobs, deadlines and downloadable real reports.
+- Added numerical SHAP/LIME adapters with incompatible LIME coefficient units
+  explicitly excluded from direct ERE evidence. Executed small baseline runs.
+- Executed controlled gate ablations, exact coverage enumeration, a dependence
+  counterexample, selective-risk calibration/evaluation and drift trials.
+- Corrected reviewed defects: integer configuration validation, empty bootstrap
+  cluster rejection, factor-name key collisions, unknown evaluation labels, and
+  malformed counterfactual probability matrices.
+- Initial test run hit the host's restricted default temporary folder. Reran with
+  a workspace-local temporary folder; no failing test was disabled.
+- Initial dependency installations hit network restrictions; network access was
+  granted. Used an isolated workspace virtual environment and explicit no-cache
+  package installs to avoid restricted user cache directories.
+- Dependency audit initially found vulnerable pip 25.0.1 in the virtual environment.
+  Upgraded pip to 26.3; subsequent audit found no known vulnerable installed
+  packages. The unpublished local package itself cannot be checked against PyPI.
+- Built a wheel and source distribution. A separate clean environment installation
+  is being checked. Docker is unavailable on this host.
+- GitHub connector identified the authenticated account and confirmed no existing
+  `modelwitness` repository. Connector has no repository-creation operation, GitHub
+  CLI is unavailable and local Git credentials are absent. No unrelated repository
+  has been changed.
+- A frontend dependency permission wait in a delegated session did not inherit
+  the root's grant. Recovered that session and continued source authoring; root
+  owns installation and verification.
+- Completed the Next.js static dashboard, added a genuine recorded synthetic audit,
+  checked TypeScript and production output, scanned production dependencies, and
+  observed successful local dashboard/demo HTTP responses.
+- Browser QA could not complete because the computer-use browser service returned
+  an expired continuation and then timed out during initialization after recovery.
+- Registered a private Sites viewer. Refreshed source credentials were already
+  expired according to the execution host; the supported helper refused publication.
+  Preserved Site identity and recorded the infrastructure blocker without bypass.
+- Final Python suite: 35 passed with one deprecation warning. Both pages of the
+  final PDF summary were rendered and visually inspected. Clean wheel installation
+  ran both SDK and CLI. No GitHub push, remote CI or release was claimed.
+
+See PROJECT_STATUS.md for the final check record and next actions. All work uses
+the actual development date; no historical commits or fabricated activity exist.
+
+## 2026-11-25
+
+- Completed final packaging, source and oversized-file checks, refreshed wheel/sdist,
+  and reran clean-wheel CLI verification. Report formatting regression: nine passed.
+- Preserved the unresolved publication and browser/container verification limits.
+  No release tag was created while essential deployment acceptance checks remain.
+
+## 2026-12-01: expanded 0.2.0 acceptance pass
+
+- Added independently generated heterogeneous model samples with frozen proposal
+  and staged error spending, independent operational policy calibration, five-way
+  split contracts and configurable preprocessing. Kept default evidence empirical.
+- Exercised all ten CPU model families, numeric/mixed SHAP and LIME, calibrated
+  numeric MLP Integrated Gradients, reviewed numeric ONNX and HTTPS inference guards.
+  Native ONNX Runtime DLL loading failed on Windows; official reference evaluation
+  passed the actual interchange comparisons and remains the disclosed fallback.
+- Expanded constrained stress/counterfactuals, intersectional fairness, joint drift,
+  failure probes, six-factor longitudinal decomposition and persistent monitoring.
+  Recorded four public datasets, 160 held-out audits, 24 scaling measurements,
+  exact support/risk/shift experiments and a three-query independent population study.
+- Integrated Argon2id users, roles/owners, hashed sessions/tokens, CSRF, rate limits,
+  bounded persistent jobs, reviewed model registry, deletion and human review.
+  Fixed SQLite closure, cancellation races, categorical missing-value transport,
+  no-scale ONNX/IG handling, Windows progress sharing and compressed-string expansion.
+- Final full suite: 148 passed in 61.41 seconds with two disclosed dependency/numeric
+  warnings and background-thread exceptions treated as errors. Ruff clean; MyPy
+  passed the two configured statistical-core files. Six genuine browser scenarios
+  passed in 14.3 seconds, including real API sessions and upload/training/results.
+- Successfully deployed the owner-only Sites audit viewer. It hosts demo/import
+  evidence; Python backend execution remains local. TLS verification stayed enabled.
+- GitHub CLI device authorization timed out despite the user's approval reports.
+  Connected account confirmed, but no dedicated repository available and connector
+  lacks creation. Requested a dedicated initialized repository; no unrelated source
+  was changed. Remote CI, Docker execution and release remain unverified.
+- Rebuilt the 0.2.0 wheel/sdist and refreshed docs/crosswalk. Final scans, isolated
+  install and report/package results are appended only after actual execution.
+- Follow-up final tree: 148 tests passed in 67.29 seconds. Browser rerun: six
+  passed in 18.9 seconds. Isolated wheel plus web/reports/Parquet/explain/interchange
+  extras ran SDK verification outside the checkout and API health returned 200.
+  The new container smoke script passed actual local upload/training/model registry
+  and all three export formats. This is not a claim of container execution.
+- Rendered and visually reviewed all 22 pages of the expanded PDF; captured the
+  actual dashboard. Corrected hardcoded demo date in source. Existing private
+  deployment remains available; the final minor revision could not sync because
+  a renewed source credential was already expired relative to the execution clock.
+  Did not change clocks, expiry metadata, TLS checks or access policy.
+- Final Python installed-environment and frontend production dependency audits
+  reported no known vulnerabilities. Final archives exclude ignored data/state/
+  credentials/test traces and retain the genuine public benchmark evidence.

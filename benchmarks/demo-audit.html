@@ -1,0 +1,308 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ModelWitness audit</title><style>body{font:16px system-ui;color:#162335;max-width:1000px;margin:2rem auto;padding:0 1rem}h1{border-bottom:3px solid #1c6780;padding-bottom:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f8;padding:1rem;font-size:14px}section{break-inside:avoid}h2{font-size:20px}</style><h1>ModelWitness audit report</h1><section><h2>Title</h2><pre>&quot;ModelWitness controlled synthetic audit&quot;</pre></section><section><h2>Algorithm</h2><pre>&quot;ERE-0.1&quot;</pre></section><section><h2>Seed</h2><pre>42</pre></section><section><h2>Dataset</h2><pre>{
+  &quot;name&quot;: &quot;controlled_correlated&quot;,
+  &quot;n&quot;: 400,
+  &quot;features&quot;: 6
+}</pre></section><section><h2>Performance</h2><pre>{
+  &quot;logistic&quot;: {
+    &quot;accuracy&quot;: 0.9333333333333333,
+    &quot;auroc&quot;: 0.9844444444444445,
+    &quot;precision&quot;: 0.8823529411764706,
+    &quot;recall&quot;: 1.0,
+    &quot;f1&quot;: 0.9375,
+    &quot;brier&quot;: 0.05601371505411571,
+    &quot;log_loss&quot;: 0.2109264543967005
+  },
+  &quot;random_forest&quot;: {
+    &quot;accuracy&quot;: 0.95,
+    &quot;auroc&quot;: 0.9833333333333334,
+    &quot;precision&quot;: 0.9090909090909091,
+    &quot;recall&quot;: 1.0,
+    &quot;f1&quot;: 0.9523809523809523,
+    &quot;brier&quot;: 0.056697341135308624,
+    &quot;log_loss&quot;: 0.1977754010268821
+  },
+  &quot;extra_trees&quot;: {
+    &quot;accuracy&quot;: 0.9166666666666666,
+    &quot;auroc&quot;: 0.9833333333333334,
+    &quot;precision&quot;: 0.9032258064516129,
+    &quot;recall&quot;: 0.9333333333333333,
+    &quot;f1&quot;: 0.9180327868852459,
+    &quot;brier&quot;: 0.057562770288469366,
+    &quot;log_loss&quot;: 0.21007630320020027
+  },
+  &quot;hist_gradient&quot;: {
+    &quot;accuracy&quot;: 0.8833333333333333,
+    &quot;auroc&quot;: 0.9688888888888889,
+    &quot;precision&quot;: 0.8709677419354839,
+    &quot;recall&quot;: 0.9,
+    &quot;f1&quot;: 0.8852459016393442,
+    &quot;brier&quot;: 0.07087042926059979,
+    &quot;log_loss&quot;: 0.23417387678360357
+  },
+  &quot;svm&quot;: {
+    &quot;accuracy&quot;: 0.9333333333333333,
+    &quot;auroc&quot;: 0.98,
+    &quot;precision&quot;: 0.8823529411764706,
+    &quot;recall&quot;: 1.0,
+    &quot;f1&quot;: 0.9375,
+    &quot;brier&quot;: 0.05432284779702626,
+    &quot;log_loss&quot;: 0.2015484110105602
+  }
+}</pre></section><section><h2>Verification</h2><pre>{
+  &quot;algorithm&quot;: &quot;ERE-0.1&quot;,
+  &quot;status&quot;: &quot;empirical_evidence_only&quot;,
+  &quot;inference&quot;: &quot;empirical&quot;,
+  &quot;eligible_agreeing_models&quot;: 3,
+  &quot;models_total&quot;: 5,
+  &quot;perturbation_draws&quot;: 16,
+  &quot;features&quot;: [
+    {
+      &quot;feature&quot;: &quot;x0&quot;,
+      &quot;attribution&quot;: 0.22328563853063244,
+      &quot;direction&quot;: 1,
+      &quot;model_support&quot;: 1.0,
+      &quot;model_successes&quot;: 3,
+      &quot;model_lower_bound&quot;: null,
+      &quot;perturbation_support&quot;: 1.0,
+      &quot;perturbation_lower_bound&quot;: null,
+      &quot;deletion_effect&quot;: 0.2212812817146791,
+      &quot;fidelity_pass&quot;: true,
+      &quot;temporal_support&quot;: null,
+      &quot;status&quot;: &quot;empirically_supported&quot;,
+      &quot;reasons&quot;: []
+    },
+    {
+      &quot;feature&quot;: &quot;x1&quot;,
+      &quot;attribution&quot;: 0.14634827353118451,
+      &quot;direction&quot;: 1,
+      &quot;model_support&quot;: 0.6666666666666666,
+      &quot;model_successes&quot;: 2,
+      &quot;model_lower_bound&quot;: null,
+      &quot;perturbation_support&quot;: 1.0,
+      &quot;perturbation_lower_bound&quot;: null,
+      &quot;deletion_effect&quot;: 0.12690660642812468,
+      &quot;fidelity_pass&quot;: true,
+      &quot;temporal_support&quot;: null,
+      &quot;status&quot;: &quot;unverified&quot;,
+      &quot;reasons&quot;: [
+        &quot;empirical model support below threshold&quot;
+      ]
+    },
+    {
+      &quot;feature&quot;: &quot;x2&quot;,
+      &quot;attribution&quot;: -0.07420680446186234,
+      &quot;direction&quot;: -1,
+      &quot;model_support&quot;: 0.3333333333333333,
+      &quot;model_successes&quot;: 1,
+      &quot;model_lower_bound&quot;: null,
+      &quot;perturbation_support&quot;: 0.0,
+      &quot;perturbation_lower_bound&quot;: null,
+      &quot;deletion_effect&quot;: -0.03639343315638699,
+      &quot;fidelity_pass&quot;: true,
+      &quot;temporal_support&quot;: null,
+      &quot;status&quot;: &quot;unverified&quot;,
+      &quot;reasons&quot;: [
+        &quot;not a nonzero deployed top-k reason&quot;,
+        &quot;empirical model support below threshold&quot;,
+        &quot;empirical perturbation support below threshold&quot;
+      ]
+    },
+    {
+      &quot;feature&quot;: &quot;x3&quot;,
+      &quot;attribution&quot;: -0.06994081454459367,
+      &quot;direction&quot;: -1,
+      &quot;model_support&quot;: 0.0,
+      &quot;model_successes&quot;: 0,
+      &quot;model_lower_bound&quot;: null,
+      &quot;perturbation_support&quot;: 0.0,
+      &quot;perturbation_lower_bound&quot;: null,
+      &quot;deletion_effect&quot;: -0.054349804435599114,
+      &quot;fidelity_pass&quot;: true,
+      &quot;temporal_support&quot;: null,
+      &quot;status&quot;: &quot;unverified&quot;,
+      &quot;reasons&quot;: [
+        &quot;not a nonzero deployed top-k reason&quot;,
+        &quot;empirical model support below threshold&quot;,
+        &quot;empirical perturbation support below threshold&quot;
+      ]
+    },
+    {
+      &quot;feature&quot;: &quot;x4&quot;,
+      &quot;attribution&quot;: 0.221455831247933,
+      &quot;direction&quot;: 1,
+      &quot;model_support&quot;: 1.0,
+      &quot;model_successes&quot;: 3,
+      &quot;model_lower_bound&quot;: null,
+      &quot;perturbation_support&quot;: 1.0,
+      &quot;perturbation_lower_bound&quot;: null,
+      &quot;deletion_effect&quot;: 0.18905967747925334,
+      &quot;fidelity_pass&quot;: true,
+      &quot;temporal_support&quot;: null,
+      &quot;status&quot;: &quot;empirically_supported&quot;,
+      &quot;reasons&quot;: []
+    },
+    {
+      &quot;feature&quot;: &quot;x5&quot;,
+      &quot;attribution&quot;: 0.01665847020610578,
+      &quot;direction&quot;: 1,
+      &quot;model_support&quot;: 0.0,
+      &quot;model_successes&quot;: 0,
+      &quot;model_lower_bound&quot;: null,
+      &quot;perturbation_support&quot;: 0.0,
+      &quot;perturbation_lower_bound&quot;: null,
+      &quot;deletion_effect&quot;: 0.014330322873672197,
+      &quot;fidelity_pass&quot;: true,
+      &quot;temporal_support&quot;: null,
+      &quot;status&quot;: &quot;unverified&quot;,
+      &quot;reasons&quot;: [
+        &quot;not a nonzero deployed top-k reason&quot;,
+        &quot;empirical model support below threshold&quot;,
+        &quot;empirical perturbation support below threshold&quot;
+      ]
+    }
+  ],
+  &quot;verified_reasons&quot;: [],
+  &quot;empirically_supported_reasons&quot;: [
+    &quot;x0&quot;,
+    &quot;x4&quot;
+  ],
+  &quot;unverified_reasons&quot;: [
+    &quot;x1&quot;,
+    &quot;x2&quot;,
+    &quot;x3&quot;,
+    &quot;x5&quot;
+  ],
+  &quot;summary_score&quot;: 88.88888888888889,
+  &quot;score_is_probability&quot;: false,
+  &quot;rank_correlation&quot;: 0.7714285714285715,
+  &quot;direction_agreement&quot;: [
+    1.0,
+    1.0,
+    1.0,
+    0.6666666666666666,
+    1.0,
+    1.0
+  ],
+  &quot;shifted&quot;: false,
+  &quot;temporal_evidence_available&quot;: false,
+  &quot;human_review_recommended&quot;: true,
+  &quot;config&quot;: {
+    &quot;confidence_level&quot;: 0.95,
+    &quot;reliability_threshold&quot;: 0.8,
+    &quot;top_k&quot;: 3,
+    &quot;min_models&quot;: 3,
+    &quot;robustness_threshold&quot;: 0.8,
+    &quot;fidelity_threshold&quot;: 0.01,
+    &quot;temporal_threshold&quot;: 0.8
+  },
+  &quot;sampling_contract&quot;: null,
+  &quot;assumptions&quot;: [
+    &quot;Compatible feature definitions, probability scale and reference distribution&quot;,
+    &quot;iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data&quot;,
+    &quot;iid perturbations from declared fixed constrained distribution for perturbation bounds&quot;,
+    &quot;Familywise bounds apply to one input; repeated adaptive queries need a new error budget&quot;
+  ],
+  &quot;limitations&quot;: [
+    &quot;No guarantee over the full theoretical Rashomon set&quot;,
+    &quot;Deletion sensitivity is an operational fidelity diagnostic, not causal truth&quot;,
+    &quot;No temporal generalization guarantee; unobserved drift may remain&quot;,
+    &quot;Empirical fixed collections do not support iid model confidence intervals&quot;
+  ],
+  &quot;prediction&quot;: 1,
+  &quot;probability&quot;: 0.8691772292999521,
+  &quot;positive_class&quot;: 1,
+  &quot;deployed_model&quot;: &quot;logistic&quot;,
+  &quot;model_names&quot;: [
+    &quot;logistic&quot;,
+    &quot;random_forest&quot;,
+    &quot;extra_trees&quot;,
+    &quot;hist_gradient&quot;,
+    &quot;svm&quot;
+  ],
+  &quot;experiment_id&quot;: &quot;6cedefea620a4e8cb4933cd925faabe3&quot;,
+  &quot;dataset_sha256&quot;: &quot;8efaf2569df1e458be78a8d5ba1253f3bc937ab81b2ef6fae99934ae19f1aa6a&quot;,
+  &quot;timestamp&quot;: &quot;2026-11-24T02:32:17.256016+00:00&quot;,
+  &quot;fidelity_reference&quot;: &quot;disjoint training reference rows; operational signed deletion diagnostic&quot;,
+  &quot;perturbation_scope&quot;: &quot;donor interpolation with observed ranges; dependencies require a caller validator&quot;
+}</pre></section><section><h2>Limitations</h2><pre>[
+  &quot;Small demonstration, not a comparative superiority study&quot;,
+  &quot;No SHAP/LIME baselines in this benchmark yet&quot;,
+  &quot;Fixed training collection is empirical; formal coverage is intentionally zero&quot;,
+  &quot;tracemalloc excludes some native library allocations&quot;
+]</pre></section><section><h2>Report Generated At</h2><pre>&quot;2026-11-24T02:34:29.954295+00:00&quot;</pre></section><section><h2>Report Scope</h2><pre>&quot;Technical demonstration. Evidence applies only to the stated dataset, models and assumptions.&quot;</pre></section><section><h2>Models</h2><pre>[
+  {
+    &quot;name&quot;: &quot;logistic&quot;,
+    &quot;validation&quot;: {
+      &quot;accuracy&quot;: 0.9240506329113924,
+      &quot;auroc&quot;: 0.9762820512820514,
+      &quot;precision&quot;: 0.9722222222222222,
+      &quot;recall&quot;: 0.875,
+      &quot;f1&quot;: 0.9210526315789473,
+      &quot;brier&quot;: 0.062123171250957086,
+      &quot;log_loss&quot;: 0.21940583757431276
+    },
+    &quot;cross_validation&quot;: null,
+    &quot;eligible&quot;: true,
+    &quot;deployed&quot;: true
+  },
+  {
+    &quot;name&quot;: &quot;random_forest&quot;,
+    &quot;validation&quot;: {
+      &quot;accuracy&quot;: 0.9240506329113924,
+      &quot;auroc&quot;: 0.9782051282051283,
+      &quot;precision&quot;: 0.9722222222222222,
+      &quot;recall&quot;: 0.875,
+      &quot;f1&quot;: 0.9210526315789473,
+      &quot;brier&quot;: 0.060483673128611304,
+      &quot;log_loss&quot;: 0.19971538079939857
+    },
+    &quot;cross_validation&quot;: null,
+    &quot;eligible&quot;: true,
+    &quot;deployed&quot;: false
+  },
+  {
+    &quot;name&quot;: &quot;extra_trees&quot;,
+    &quot;validation&quot;: {
+      &quot;accuracy&quot;: 0.9240506329113924,
+      &quot;auroc&quot;: 0.9852564102564103,
+      &quot;precision&quot;: 0.9722222222222222,
+      &quot;recall&quot;: 0.875,
+      &quot;f1&quot;: 0.9210526315789473,
+      &quot;brier&quot;: 0.05642189286643688,
+      &quot;log_loss&quot;: 0.20155982194125702
+    },
+    &quot;cross_validation&quot;: null,
+    &quot;eligible&quot;: true,
+    &quot;deployed&quot;: false
+  },
+  {
+    &quot;name&quot;: &quot;hist_gradient&quot;,
+    &quot;validation&quot;: {
+      &quot;accuracy&quot;: 0.9113924050632911,
+      &quot;auroc&quot;: 0.9865384615384616,
+      &quot;precision&quot;: 0.9230769230769231,
+      &quot;recall&quot;: 0.9,
+      &quot;f1&quot;: 0.9113924050632911,
+      &quot;brier&quot;: 0.05269760368275884,
+      &quot;log_loss&quot;: 0.17396371705607816
+    },
+    &quot;cross_validation&quot;: null,
+    &quot;eligible&quot;: true,
+    &quot;deployed&quot;: false
+  },
+  {
+    &quot;name&quot;: &quot;svm&quot;,
+    &quot;validation&quot;: {
+      &quot;accuracy&quot;: 0.9113924050632911,
+      &quot;auroc&quot;: 0.9705128205128205,
+      &quot;precision&quot;: 0.9459459459459459,
+      &quot;recall&quot;: 0.875,
+      &quot;f1&quot;: 0.9090909090909091,
+      &quot;brier&quot;: 0.06871992347305719,
+      &quot;log_loss&quot;: 0.24386204177701273
+    },
+    &quot;cross_validation&quot;: null,
+    &quot;eligible&quot;: true,
+    &quot;deployed&quot;: false
+  }
+]</pre></section></html>

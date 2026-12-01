@@ -1,0 +1,4316 @@
+{
+  "execution_started_utc": "2026-11-25T22:15:19.729012+00:00",
+  "algorithm": "ERE-0.1",
+  "seed": 61003,
+  "dataset": {
+    "rows": 600,
+    "features": [
+      "signal",
+      "noise_a",
+      "noise_b",
+      "noise_c"
+    ],
+    "dataset_sha256": "cf8a2ba99d561c765f4f9d3c47506ef46a9ecf059b37d13e1428e43598e7b160",
+    "generating_rule": "Independent standard normal features; Y=1{signal+0.08*independent standard normal noise>0}",
+    "scope": "Known structural label generator does not identify the support probability of every fitted explanation"
+  },
+  "frozen_pilot": {
+    "experiment_id": "2c3e534176d24b64ac228211717bcf63",
+    "config": {
+      "confidence_level": 0.9833333333333333,
+      "reliability_threshold": 0.8,
+      "top_k": 1,
+      "min_models": 3,
+      "robustness_threshold": 0.8,
+      "fidelity_threshold": 0.01,
+      "temporal_threshold": 0.8
+    },
+    "models": [
+      {
+        "name": "logistic",
+        "validation": {
+          "accuracy": 0.9583333333333334,
+          "auroc": 0.9961111111111111,
+          "precision": 0.9365079365079365,
+          "recall": 0.9833333333333333,
+          "f1": 0.959349593495935,
+          "brier": 0.03669116246107017,
+          "log_loss": 0.12002129461778398
+        },
+        "cross_validation": null,
+        "eligible": true,
+        "deployed": true
+      },
+      {
+        "name": "random_forest",
+        "validation": {
+          "accuracy": 0.9583333333333334,
+          "auroc": 0.995,
+          "precision": 0.9365079365079365,
+          "recall": 0.9833333333333333,
+          "f1": 0.959349593495935,
+          "brier": 0.029283872055251833,
+          "log_loss": 0.11027488355436028
+        },
+        "cross_validation": null,
+        "eligible": true,
+        "deployed": false
+      },
+      {
+        "name": "extra_trees",
+        "validation": {
+          "accuracy": 0.95,
+          "auroc": 0.9927777777777778,
+          "precision": 0.921875,
+          "recall": 0.9833333333333333,
+          "f1": 0.9516129032258065,
+          "brier": 0.03721150853128841,
+          "log_loss": 0.12696481523731148
+        },
+        "cross_validation": null,
+        "eligible": true,
+        "deployed": false
+      }
+    ],
+    "deployed_model": "logistic",
+    "performance_tolerance": 0.03,
+    "minimum_validation_accuracy": 0.9283333333333333,
+    "split_indices": {
+      "train": [
+        566,
+        260,
+        110,
+        12,
+        569,
+        393,
+        206,
+        208,
+        394,
+        519,
+        225,
+        536,
+        15,
+        475,
+        280,
+        593,
+        390,
+        3,
+        0,
+        299,
+        347,
+        242,
+        181,
+        364,
+        292,
+        53,
+        409,
+        466,
+        152,
+        427,
+        464,
+        50,
+        562,
+        125,
+        583,
+        266,
+        573,
+        192,
+        189,
+        532,
+        158,
+        195,
+        553,
+        198,
+        546,
+        521,
+        36,
+        325,
+        72,
+        550,
+        535,
+        135,
+        526,
+        201,
+        237,
+        214,
+        565,
+        230,
+        163,
+        171,
+        366,
+        282,
+        563,
+        120,
+        272,
+        402,
+        363,
+        468,
+        273,
+        480,
+        286,
+        295,
+        24,
+        414,
+        568,
+        447,
+        511,
+        333,
+        154,
+        70,
+        478,
+        337,
+        449,
+        197,
+        384,
+        412,
+        243,
+        420,
+        404,
+        326,
+        7,
+        100,
+        224,
+        49,
+        378,
+        124,
+        160,
+        222,
+        54,
+        580,
+        130,
+        32,
+        270,
+        60,
+        549,
+        434,
+        141,
+        92,
+        308,
+        307,
+        99,
+        254,
+        169,
+        570,
+        599,
+        314,
+        269,
+        372,
+        164,
+        399,
+        216,
+        309,
+        359,
+        20,
+        252,
+        471,
+        58,
+        537,
+        581,
+        377,
+        338,
+        426,
+        259,
+        27,
+        435,
+        151,
+        87,
+        431,
+        132,
+        256,
+        128,
+        233,
+        209,
+        303,
+        57,
+        362,
+        522,
+        598,
+        444,
+        34,
+        107,
+        539,
+        25,
+        473,
+        479,
+        35,
+        352,
+        332,
+        176,
+        590,
+        29,
+        213,
+        240,
+        255,
+        78,
+        261,
+        85,
+        380,
+        39,
+        488,
+        204,
+        491,
+        90,
+        455,
+        296,
+        422,
+        490,
+        436,
+        137,
+        315,
+        64,
+        586,
+        345,
+        139,
+        6,
+        495,
+        542,
+        202,
+        556,
+        281,
+        504,
+        512,
+        143,
+        170,
+        489,
+        218,
+        482,
+        271,
+        501,
+        339,
+        467,
+        75,
+        567,
+        38,
+        14,
+        33,
+        275,
+        335,
+        477,
+        591,
+        59,
+        231,
+        555,
+        481,
+        129,
+        538,
+        304,
+        105,
+        95,
+        200,
+        121,
+        238,
+        17,
+        184,
+        516,
+        316,
+        388,
+        392,
+        571,
+        116,
+        439,
+        88,
+        203,
+        510,
+        93,
+        262,
+        162,
+        429,
+        16,
+        585
+      ],
+      "validation": [
+        165,
+        500,
+        265,
+        496,
+        196,
+        138,
+        2,
+        193,
+        285,
+        268,
+        318,
+        80,
+        61,
+        291,
+        592,
+        579,
+        438,
+        300,
+        557,
+        547,
+        561,
+        446,
+        161,
+        310,
+        302,
+        502,
+        336,
+        287,
+        133,
+        19,
+        564,
+        432,
+        180,
+        45,
+        191,
+        594,
+        166,
+        257,
+        290,
+        134,
+        369,
+        68,
+        104,
+        317,
+        534,
+        343,
+        470,
+        207,
+        210,
+        441,
+        407,
+        79,
+        10,
+        117,
+        486,
+        249,
+        416,
+        474,
+        418,
+        1,
+        236,
+        289,
+        575,
+        182,
+        248,
+        525,
+        253,
+        492,
+        284,
+        73,
+        251,
+        361,
+        153,
+        101,
+        119,
+        77,
+        306,
+        148,
+        211,
+        419,
+        168,
+        459,
+        483,
+        62,
+        405,
+        588,
+        109,
+        328,
+        9,
+        360,
+        530,
+        382,
+        276,
+        229,
+        48,
+        497,
+        385,
+        76,
+        506,
+        30,
+        199,
+        63,
+        358,
+        320,
+        386,
+        267,
+        234,
+        503,
+        247,
+        74,
+        293,
+        246,
+        186,
+        582,
+        150,
+        179,
+        44,
+        375,
+        159,
+        313
+      ],
+      "calibration": [
+        428,
+        523,
+        298,
+        381,
+        341,
+        145,
+        183,
+        476,
+        544,
+        174,
+        283,
+        342,
+        324,
+        71,
+        321,
+        462,
+        126,
+        232,
+        66,
+        177,
+        65,
+        127,
+        514,
+        559,
+        319,
+        111,
+        499,
+        396,
+        463,
+        115,
+        89,
+        220,
+        576,
+        417,
+        103,
+        334,
+        155,
+        327,
+        83,
+        55,
+        227,
+        294,
+        442,
+        577,
+        250,
+        413,
+        398,
+        374,
+        411,
+        365,
+        353,
+        264,
+        421,
+        460,
+        517,
+        167,
+        277,
+        23,
+        122,
+        357,
+        185,
+        43,
+        350,
+        96,
+        400,
+        329,
+        368,
+        51,
+        82,
+        305,
+        403,
+        106,
+        545,
+        574,
+        596,
+        149,
+        258,
+        461,
+        351,
+        157,
+        389,
+        212,
+        560,
+        541,
+        391,
+        67,
+        144,
+        406,
+        172,
+        84
+      ],
+      "audit_policy": [
+        288,
+        274,
+        114,
+        355,
+        448,
+        408,
+        173,
+        509,
+        349,
+        228,
+        469,
+        493,
+        371,
+        367,
+        11,
+        457,
+        437,
+        113,
+        373,
+        589,
+        98,
+        552,
+        112,
+        297,
+        235,
+        28,
+        190,
+        376,
+        524,
+        41,
+        311,
+        515,
+        42,
+        529,
+        194,
+        494,
+        433,
+        387,
+        424,
+        47,
+        217,
+        423,
+        22,
+        558,
+        8,
+        543,
+        410,
+        348,
+        401,
+        46,
+        425,
+        484,
+        450,
+        56,
+        5,
+        241,
+        397,
+        140,
+        244,
+        323
+      ],
+      "test": [
+        451,
+        465,
+        91,
+        443,
+        94,
+        458,
+        595,
+        540,
+        226,
+        102,
+        13,
+        131,
+        456,
+        239,
+        578,
+        370,
+        533,
+        548,
+        584,
+        31,
+        86,
+        188,
+        97,
+        322,
+        507,
+        513,
+        245,
+        485,
+        205,
+        146,
+        354,
+        175,
+        278,
+        379,
+        356,
+        147,
+        219,
+        346,
+        223,
+        498,
+        21,
+        81,
+        430,
+        383,
+        572,
+        452,
+        52,
+        18,
+        4,
+        520,
+        215,
+        69,
+        40,
+        440,
+        330,
+        340,
+        142,
+        123,
+        312,
+        453,
+        395,
+        331,
+        551,
+        187,
+        527,
+        344,
+        454,
+        136,
+        221,
+        531,
+        597,
+        263,
+        37,
+        301,
+        528,
+        554,
+        518,
+        156,
+        279,
+        118,
+        587,
+        472,
+        415,
+        445,
+        178,
+        108,
+        508,
+        26,
+        487,
+        505
+      ]
+    },
+    "reference_indices": [
+      377,
+      243,
+      214,
+      197
+    ],
+    "fidelity_reference_indices": [
+      3,
+      216,
+      60,
+      24
+    ]
+  },
+  "global_error_budget": {
+    "alpha": 0.05,
+    "confidence_level": 0.95,
+    "query_positions_in_final_test": [
+      0,
+      1,
+      2
+    ],
+    "queries": 3,
+    "alpha_per_query": 0.016666666666666666,
+    "stages": [
+      30,
+      60,
+      120
+    ],
+    "alpha_per_stage_per_query": 0.005555555555555556,
+    "alpha_per_feature_per_family_per_stage": 0.0006944444444444445,
+    "scope": "Union-bound family over three fixed queries, three predeclared stages and both feature bound families; no independence across queries is required"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "packages": {
+      "modelwitness": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "queries": [
+    {
+      "test_position": 0,
+      "query": {
+        "signal": -0.5968758918887409,
+        "noise_a": 0.5479858632235087,
+        "noise_b": 1.1674066767833564,
+        "noise_c": -0.5712822558192833
+      },
+      "source_row_index": 451,
+      "proposal": {
+        "families": [
+          "logistic",
+          "random_forest",
+          "extra_trees"
+        ],
+        "hyperparameter_choices": [
+          [
+            "logistic",
+            "C",
+            [
+              0.3,
+              1.0,
+              3.0
+            ]
+          ],
+          [
+            "random_forest",
+            "max_depth",
+            [
+              3,
+              5,
+              null
+            ]
+          ],
+          [
+            "random_forest",
+            "min_samples_leaf",
+            [
+              2,
+              4
+            ]
+          ],
+          [
+            "extra_trees",
+            "max_features",
+            [
+              0.75,
+              1.0
+            ]
+          ],
+          [
+            "extra_trees",
+            "min_samples_leaf",
+            [
+              2,
+              4
+            ]
+          ]
+        ],
+        "seed": 62003
+      },
+      "attempted_family_counts": {
+        "random_forest": 25,
+        "logistic": 18,
+        "extra_trees": 17
+      },
+      "accepted_family_counts": {
+        "random_forest": 25,
+        "logistic": 18,
+        "extra_trees": 17
+      },
+      "distinct_accepted_families": 3,
+      "accepted_hyperparameter_configurations": 13,
+      "wall_seconds": 9.69396540010348,
+      "assessment": {
+        "algorithm": "ERE-0.1",
+        "status": "verified_under_specified_conditions",
+        "inference": "iid",
+        "eligible_agreeing_models": 60,
+        "models_total": 60,
+        "perturbation_draws": 128,
+        "features": [
+          {
+            "feature": "signal",
+            "attribution": -0.5123638710318444,
+            "direction": -1,
+            "model_support": 1.0,
+            "model_successes": 60,
+            "model_lower_bound": 0.8858508885607242,
+            "perturbation_support": 1.0,
+            "perturbation_lower_bound": 0.944768256818825,
+            "deletion_effect": -0.43866594454731545,
+            "fidelity_pass": true,
+            "temporal_support": null,
+            "status": "verified_under_specified_conditions",
+            "reasons": []
+          },
+          {
+            "feature": "noise_a",
+            "attribution": 0.0008316889846427585,
+            "direction": 1,
+            "model_support": 0.0,
+            "model_successes": 0,
+            "model_lower_bound": 0.0,
+            "perturbation_support": 0.0,
+            "perturbation_lower_bound": 0.0,
+            "deletion_effect": 0.0006420698797239581,
+            "fidelity_pass": false,
+            "temporal_support": null,
+            "status": "unverified",
+            "reasons": [
+              "not a nonzero deployed top-k reason",
+              "signed deletion fidelity requirement failed or unavailable",
+              "simultaneous model-support lower bound below threshold",
+              "simultaneous perturbation lower bound below threshold or unavailable"
+            ]
+          },
+          {
+            "feature": "noise_b",
+            "attribution": -0.00012064605569971944,
+            "direction": -1,
+            "model_support": 0.0,
+            "model_successes": 0,
+            "model_lower_bound": 0.0,
+            "perturbation_support": 0.0,
+            "perturbation_lower_bound": 0.0,
+            "deletion_effect": -0.00014651009228387225,
+            "fidelity_pass": false,
+            "temporal_support": null,
+            "status": "unverified",
+            "reasons": [
+              "not a nonzero deployed top-k reason",
+              "signed deletion fidelity requirement failed or unavailable",
+              "simultaneous model-support lower bound below threshold",
+              "simultaneous perturbation lower bound below threshold or unavailable"
+            ]
+          },
+          {
+            "feature": "noise_c",
+            "attribution": -0.000332450345267272,
+            "direction": -1,
+            "model_support": 0.0,
+            "model_successes": 0,
+            "model_lower_bound": 0.0,
+            "perturbation_support": 0.0,
+            "perturbation_lower_bound": 0.0,
+            "deletion_effect": -1.6901116361156543e-06,
+            "fidelity_pass": false,
+            "temporal_support": null,
+            "status": "unverified",
+            "reasons": [
+              "not a nonzero deployed top-k reason",
+              "signed deletion fidelity requirement failed or unavailable",
+              "simultaneous model-support lower bound below threshold",
+              "simultaneous perturbation lower bound below threshold or unavailable"
+            ]
+          }
+        ],
+        "verified_reasons": [
+          "signal"
+        ],
+        "empirically_supported_reasons": [],
+        "unverified_reasons": [
+          "noise_a",
+          "noise_b",
+          "noise_c"
+        ],
+        "summary_score": 100.0,
+        "score_is_probability": false,
+        "rank_correlation": 0.6272075922005612,
+        "direction_agreement": [
+          1.0,
+          0.8,
+          0.5833333333333334,
+          0.7666666666666667
+        ],
+        "shifted": false,
+        "temporal_evidence_available": false,
+        "human_review_recommended": false,
+        "config": {
+          "confidence_level": 0.9944444444444445,
+          "reliability_threshold": 0.8,
+          "top_k": 1,
+          "min_models": 3,
+          "robustness_threshold": 0.8,
+          "fidelity_threshold": 0.01,
+          "temporal_threshold": 0.8
+        },
+        "sampling_contract": {
+          "independent_draws": true,
+          "frozen_eligibility": true,
+          "independent_perturbations": true,
+          "description": "iid algorithmic proposal draws conditioned on frozen validation eligibility and deployed decision; fixed data, independent seeds",
+          "proposal": {
+            "families": [
+              "logistic",
+              "random_forest",
+              "extra_trees"
+            ],
+            "hyperparameter_choices": [
+              [
+                "logistic",
+                "C",
+                [
+                  0.3,
+                  1.0,
+                  3.0
+                ]
+              ],
+              [
+                "random_forest",
+                "max_depth",
+                [
+                  3,
+                  5,
+                  null
+                ]
+              ],
+              [
+                "random_forest",
+                "min_samples_leaf",
+                [
+                  2,
+                  4
+                ]
+              ],
+              [
+                "extra_trees",
+                "max_features",
+                [
+                  0.75,
+                  1.0
+                ]
+              ],
+              [
+                "extra_trees",
+                "min_samples_leaf",
+                [
+                  2,
+                  4
+                ]
+              ]
+            ],
+            "seed": 62003,
+            "base_hyperparameters": {},
+            "eligibility": {
+              "metric": "validation_accuracy",
+              "minimum": 0.9283333333333333,
+              "pilot_experiment_id": "2c3e534176d24b64ac228211717bcf63"
+            }
+          },
+          "perturbation_seed": 903081799,
+          "conditioning": "fixed pilot, train/calibration/validation data, reference and one query",
+          "scope": "model-generation distribution; not a complete theoretical Rashomon set"
+        },
+        "assumptions": [
+          "Compatible feature definitions, probability scale and reference distribution",
+          "iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data",
+          "iid perturbations from declared fixed constrained distribution for perturbation bounds",
+          "Familywise bounds apply to one input; repeated adaptive queries need a new error budget"
+        ],
+        "limitations": [
+          "No guarantee over the full theoretical Rashomon set",
+          "Deletion sensitivity is an operational fidelity diagnostic, not causal truth",
+          "No temporal generalization guarantee; unobserved drift may remain",
+          "Empirical fixed collections do not support iid model confidence intervals"
+        ],
+        "sampling": {
+          "records": [
+            {
+              "family": "random_forest",
+              "training_seed": 1920514295,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 2,
+                "random_state": 1920514295
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 0,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1525236926,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1525236926
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 1,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 280685798,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 280685798
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 2,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 2053952761,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 2053952761
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 3,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 2069198838,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 2,
+                "random_state": 2069198838
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 4,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1501292515,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1501292515
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 5,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 395075764,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 4,
+                "random_state": 395075764
+              },
+              "validation_accuracy": 0.9666666666666667,
+              "proposal_index": 6,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 18370016,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 18370016
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 7,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1940562813,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1940562813
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 8,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 757049619,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 757049619
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 9,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1163747957,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 1163747957
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 10,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 219751969,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 219751969
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 11,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 892417440,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 4,
+                "random_state": 892417440
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 12,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1197763079,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 1197763079
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 13,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1427123546,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 2,
+                "random_state": 1427123546
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 14,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 2017545060,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 2017545060
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 15,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 892910316,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 892910316
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 16,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 639797970,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 639797970
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 17,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1233186599,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1233186599
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 18,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 2102655641,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 4,
+                "random_state": 2102655641
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 19,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 550086211,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 550086211
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 20,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 2066879743,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 4,
+                "random_state": 2066879743
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 21,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 416459485,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 2,
+                "random_state": 416459485
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 22,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 2134476356,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 2134476356
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 23,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1174327536,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 1174327536
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 24,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1317727001,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1317727001
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 25,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 2113704951,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 2,
+                "random_state": 2113704951
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 26,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1423640663,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 1423640663
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 27,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 718212853,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 2,
+                "random_state": 718212853
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 28,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1678002291,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 2,
+                "random_state": 1678002291
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 29,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 840790810,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 840790810
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 30,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1703420427,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1703420427
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 31,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1141483429,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 4,
+                "random_state": 1141483429
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 32,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 77750204,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 2,
+                "random_state": 77750204
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 33,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1807681458,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 2,
+                "random_state": 1807681458
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 34,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 604555483,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 2,
+                "random_state": 604555483
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 35,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 196520288,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 2,
+                "random_state": 196520288
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 36,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1543267508,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 2,
+                "random_state": 1543267508
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 37,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 27677258,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 2,
+                "random_state": 27677258
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 38,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 562618855,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 2,
+                "random_state": 562618855
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 39,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1924032261,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 2,
+                "random_state": 1924032261
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 40,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1655317525,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 1655317525
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 41,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1767833873,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 4,
+                "random_state": 1767833873
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 42,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1526138925,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 2,
+                "random_state": 1526138925
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 43,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 969767870,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 2,
+                "random_state": 969767870
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 44,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 554465257,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 554465257
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 45,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 2043838407,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 2043838407
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 46,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 307060528,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 4,
+                "random_state": 307060528
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 47,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 244371601,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 2,
+                "random_state": 244371601
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 48,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1568451789,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 1568451789
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 49,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1373168480,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 4,
+                "random_state": 1373168480
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 50,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1309658113,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 4,
+                "random_state": 1309658113
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 51,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 802520875,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 802520875
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 52,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1267412288,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 4,
+                "random_state": 1267412288
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 53,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1196296707,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 1196296707
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 54,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 547891774,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 4,
+                "random_state": 547891774
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 55,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1931352799,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 2,
+                "random_state": 1931352799
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 56,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1357734607,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 2,
+                "random_state": 1357734607
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 57,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 441751046,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 441751046
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 58,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1820174759,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 2,
+                "random_state": 1820174759
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 59,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            }
+          ],
+          "proposal": {
+            "families": [
+              "logistic",
+              "random_forest",
+              "extra_trees"
+            ],
+            "hyperparameter_choices": [
+              [
+                "logistic",
+                "C",
+                [
+                  0.3,
+                  1.0,
+                  3.0
+                ]
+              ],
+              [
+                "random_forest",
+                "max_depth",
+                [
+                  3,
+                  5,
+                  null
+                ]
+              ],
+              [
+                "random_forest",
+                "min_samples_leaf",
+                [
+                  2,
+                  4
+                ]
+              ],
+              [
+                "extra_trees",
+                "max_features",
+                [
+                  0.75,
+                  1.0
+                ]
+              ],
+              [
+                "extra_trees",
+                "min_samples_leaf",
+                [
+                  2,
+                  4
+                ]
+              ]
+            ],
+            "seed": 62003,
+            "base_hyperparameters": {},
+            "eligibility": {
+              "metric": "validation_accuracy",
+              "minimum": 0.9283333333333333,
+              "pilot_experiment_id": "2c3e534176d24b64ac228211717bcf63"
+            }
+          },
+          "threshold": 0.9283333333333333,
+          "proposals_attempted": 60,
+          "complete": true,
+          "experiment_id": "2c3e534176d24b64ac228211717bcf63",
+          "query_sha256": "492358731f8083e8253492c1a5827866f8b36bb4fb072401003cd6738bdb107d"
+        },
+        "prediction": 0,
+        "probability": 0.004760704198693241,
+        "sampling_complete": true,
+        "incomplete_sampling_reason": null,
+        "sequential_design": {
+          "predeclared_stages": [
+            30,
+            60,
+            120
+          ],
+          "global_confidence_level": 0.9833333333333333,
+          "alpha_per_stage": 0.005555555555555573,
+          "completed_stages": [
+            {
+              "target": 30,
+              "accepted_draws": 30,
+              "proposals_attempted": 30,
+              "complete": true,
+              "verified_reasons": [],
+              "per_stage_confidence": 0.9944444444444445
+            },
+            {
+              "target": 60,
+              "accepted_draws": 60,
+              "proposals_attempted": 60,
+              "complete": true,
+              "verified_reasons": [
+                "signal"
+              ],
+              "per_stage_confidence": 0.9944444444444445
+            }
+          ],
+          "stopping_rule": "first stage with a verified reason, proposal exhaustion, or final stage",
+          "scope": "One fixed query and predeclared finite stage grid; no repeated-query guarantee"
+        }
+      }
+    },
+    {
+      "test_position": 1,
+      "query": {
+        "signal": 0.22331774674158464,
+        "noise_a": -1.1725215518170742,
+        "noise_b": -0.5055497696576856,
+        "noise_c": 2.4937700554934303
+      },
+      "source_row_index": 465,
+      "proposal": {
+        "families": [
+          "logistic",
+          "random_forest",
+          "extra_trees"
+        ],
+        "hyperparameter_choices": [
+          [
+            "logistic",
+            "C",
+            [
+              0.3,
+              1.0,
+              3.0
+            ]
+          ],
+          [
+            "random_forest",
+            "max_depth",
+            [
+              3,
+              5,
+              null
+            ]
+          ],
+          [
+            "random_forest",
+            "min_samples_leaf",
+            [
+              2,
+              4
+            ]
+          ],
+          [
+            "extra_trees",
+            "max_features",
+            [
+              0.75,
+              1.0
+            ]
+          ],
+          [
+            "extra_trees",
+            "min_samples_leaf",
+            [
+              2,
+              4
+            ]
+          ]
+        ],
+        "seed": 62004
+      },
+      "attempted_family_counts": {
+        "extra_trees": 17,
+        "logistic": 23,
+        "random_forest": 20
+      },
+      "accepted_family_counts": {
+        "extra_trees": 17,
+        "logistic": 23,
+        "random_forest": 20
+      },
+      "distinct_accepted_families": 3,
+      "accepted_hyperparameter_configurations": 12,
+      "wall_seconds": 5.869950400199741,
+      "assessment": {
+        "algorithm": "ERE-0.1",
+        "status": "verified_under_specified_conditions",
+        "inference": "iid",
+        "eligible_agreeing_models": 60,
+        "models_total": 60,
+        "perturbation_draws": 128,
+        "features": [
+          {
+            "feature": "signal",
+            "attribution": 0.4022875981645131,
+            "direction": 1,
+            "model_support": 1.0,
+            "model_successes": 60,
+            "model_lower_bound": 0.8858508885607242,
+            "perturbation_support": 1.0,
+            "perturbation_lower_bound": 0.944768256818825,
+            "deletion_effect": 0.48602363901180795,
+            "fidelity_pass": true,
+            "temporal_support": null,
+            "status": "verified_under_specified_conditions",
+            "reasons": []
+          },
+          {
+            "feature": "noise_a",
+            "attribution": -0.023564728872542684,
+            "direction": -1,
+            "model_support": 0.0,
+            "model_successes": 0,
+            "model_lower_bound": 0.0,
+            "perturbation_support": 0.0,
+            "perturbation_lower_bound": 0.0,
+            "deletion_effect": -0.016858917313407273,
+            "fidelity_pass": true,
+            "temporal_support": null,
+            "status": "unverified",
+            "reasons": [
+              "not a nonzero deployed top-k reason",
+              "simultaneous model-support lower bound below threshold",
+              "simultaneous perturbation lower bound below threshold or unavailable"
+            ]
+          },
+          {
+            "feature": "noise_b",
+            "attribution": 0.00046540150662000013,
+            "direction": 1,
+            "model_support": 0.0,
+            "model_successes": 0,
+            "model_lower_bound": 0.0,
+            "perturbation_support": 0.0,
+            "perturbation_lower_bound": 0.0,
+            "deletion_effect": 5.502704162874128e-05,
+            "fidelity_pass": false,
+            "temporal_support": null,
+            "status": "unverified",
+            "reasons": [
+              "not a nonzero deployed top-k reason",
+              "signed deletion fidelity requirement failed or unavailable",
+              "simultaneous model-support lower bound below threshold",
+              "simultaneous perturbation lower bound below threshold or unavailable"
+            ]
+          },
+          {
+            "feature": "noise_c",
+            "attribution": 0.005138708650795243,
+            "direction": 1,
+            "model_support": 0.0,
+            "model_successes": 0,
+            "model_lower_bound": 0.0,
+            "perturbation_support": 0.0,
+            "perturbation_lower_bound": 0.0,
+            "deletion_effect": 0.011035469723835845,
+            "fidelity_pass": true,
+            "temporal_support": null,
+            "status": "unverified",
+            "reasons": [
+              "not a nonzero deployed top-k reason",
+              "simultaneous model-support lower bound below threshold",
+              "simultaneous perturbation lower bound below threshold or unavailable"
+            ]
+          }
+        ],
+        "verified_reasons": [
+          "signal"
+        ],
+        "empirically_supported_reasons": [],
+        "unverified_reasons": [
+          "noise_a",
+          "noise_b",
+          "noise_c"
+        ],
+        "summary_score": 100.0,
+        "score_is_probability": false,
+        "rank_correlation": 0.8099999999999999,
+        "direction_agreement": [
+          1.0,
+          0.75,
+          0.5,
+          0.25
+        ],
+        "shifted": false,
+        "temporal_evidence_available": false,
+        "human_review_recommended": false,
+        "config": {
+          "confidence_level": 0.9944444444444445,
+          "reliability_threshold": 0.8,
+          "top_k": 1,
+          "min_models": 3,
+          "robustness_threshold": 0.8,
+          "fidelity_threshold": 0.01,
+          "temporal_threshold": 0.8
+        },
+        "sampling_contract": {
+          "independent_draws": true,
+          "frozen_eligibility": true,
+          "independent_perturbations": true,
+          "description": "iid algorithmic proposal draws conditioned on frozen validation eligibility and deployed decision; fixed data, independent seeds",
+          "proposal": {
+            "families": [
+              "logistic",
+              "random_forest",
+              "extra_trees"
+            ],
+            "hyperparameter_choices": [
+              [
+                "logistic",
+                "C",
+                [
+                  0.3,
+                  1.0,
+                  3.0
+                ]
+              ],
+              [
+                "random_forest",
+                "max_depth",
+                [
+                  3,
+                  5,
+                  null
+                ]
+              ],
+              [
+                "random_forest",
+                "min_samples_leaf",
+                [
+                  2,
+                  4
+                ]
+              ],
+              [
+                "extra_trees",
+                "max_features",
+                [
+                  0.75,
+                  1.0
+                ]
+              ],
+              [
+                "extra_trees",
+                "min_samples_leaf",
+                [
+                  2,
+                  4
+                ]
+              ]
+            ],
+            "seed": 62004,
+            "base_hyperparameters": {},
+            "eligibility": {
+              "metric": "validation_accuracy",
+              "minimum": 0.9283333333333333,
+              "pilot_experiment_id": "2c3e534176d24b64ac228211717bcf63"
+            }
+          },
+          "perturbation_seed": 829935142,
+          "conditioning": "fixed pilot, train/calibration/validation data, reference and one query",
+          "scope": "model-generation distribution; not a complete theoretical Rashomon set"
+        },
+        "assumptions": [
+          "Compatible feature definitions, probability scale and reference distribution",
+          "iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data",
+          "iid perturbations from declared fixed constrained distribution for perturbation bounds",
+          "Familywise bounds apply to one input; repeated adaptive queries need a new error budget"
+        ],
+        "limitations": [
+          "No guarantee over the full theoretical Rashomon set",
+          "Deletion sensitivity is an operational fidelity diagnostic, not causal truth",
+          "No temporal generalization guarantee; unobserved drift may remain",
+          "Empirical fixed collections do not support iid model confidence intervals"
+        ],
+        "sampling": {
+          "records": [
+            {
+              "family": "extra_trees",
+              "training_seed": 1991238522,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 1991238522
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 0,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1918887904,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 1918887904
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 1,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 2116834125,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 2116834125
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 2,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 812584476,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 2,
+                "random_state": 812584476
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 3,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1256550347,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 4,
+                "random_state": 1256550347
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 4,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1305513081,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1305513081
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 5,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1879309933,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 2,
+                "random_state": 1879309933
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 6,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1217057612,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 1217057612
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 7,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 735730696,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 735730696
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 8,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1814897826,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 4,
+                "random_state": 1814897826
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 9,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1616716246,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 1616716246
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 10,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1094817844,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 2,
+                "random_state": 1094817844
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 11,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 338220741,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 4,
+                "random_state": 338220741
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 12,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 421265237,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 4,
+                "random_state": 421265237
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 13,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 342811928,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 342811928
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 14,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 408258660,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 408258660
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 15,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 2050008727,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 2050008727
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 16,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1837996812,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 1837996812
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 17,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1749128549,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 1749128549
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 18,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 298620757,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 298620757
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 19,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 2038008696,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 2,
+                "random_state": 2038008696
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 20,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1732743319,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 1732743319
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 21,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1519560628,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 1519560628
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 22,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 865379042,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 865379042
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 23,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1023549082,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 1023549082
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 24,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1075846197,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 2,
+                "random_state": 1075846197
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 25,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1250267020,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 1250267020
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 26,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1388018133,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1388018133
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 27,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1562318942,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 4,
+                "random_state": 1562318942
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 28,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 100509239,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 4,
+                "random_state": 100509239
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 29,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 2005362200,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 2005362200
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 30,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 578266722,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 4,
+                "random_state": 578266722
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 31,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 204674201,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 204674201
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 32,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 507877936,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 507877936
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 33,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 852744791,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 852744791
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 34,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 645557516,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 4,
+                "random_state": 645557516
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 35,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 36635666,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 36635666
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 36,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1970907897,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 4,
+                "random_state": 1970907897
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 37,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1069187519,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 1069187519
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 38,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1692985720,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1692985720
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 39,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1474864845,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1474864845
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 40,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1948344028,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 1948344028
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 41,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 2083111574,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 2083111574
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 42,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 346623691,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 346623691
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 43,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1943605682,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1943605682
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 44,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1824780355,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 1824780355
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 45,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1900264526,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 1900264526
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 46,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1438374948,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 1438374948
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 47,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1422964587,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 4,
+                "random_state": 1422964587
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 48,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1895653675,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 1895653675
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 49,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 887082717,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 887082717
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 50,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1064388109,
+              "parameters": {
+                "max_depth": 5,
+                "min_samples_leaf": 2,
+                "random_state": 1064388109
+              },
+              "validation_accuracy": 0.9666666666666667,
+              "proposal_index": 51,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1408974092,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 1408974092
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 52,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 209187106,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 209187106
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 53,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1216673845,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 1216673845
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 54,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 348139331,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 348139331
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 55,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1288310925,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 2,
+                "random_state": 1288310925
+              },
+              "validation_accuracy": 0.9666666666666667,
+              "proposal_index": 56,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 346859494,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 346859494
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 57,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1698975370,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 1698975370
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 58,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1433384218,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 2,
+                "random_state": 1433384218
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 59,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            }
+          ],
+          "proposal": {
+            "families": [
+              "logistic",
+              "random_forest",
+              "extra_trees"
+            ],
+            "hyperparameter_choices": [
+              [
+                "logistic",
+                "C",
+                [
+                  0.3,
+                  1.0,
+                  3.0
+                ]
+              ],
+              [
+                "random_forest",
+                "max_depth",
+                [
+                  3,
+                  5,
+                  null
+                ]
+              ],
+              [
+                "random_forest",
+                "min_samples_leaf",
+                [
+                  2,
+                  4
+                ]
+              ],
+              [
+                "extra_trees",
+                "max_features",
+                [
+                  0.75,
+                  1.0
+                ]
+              ],
+              [
+                "extra_trees",
+                "min_samples_leaf",
+                [
+                  2,
+                  4
+                ]
+              ]
+            ],
+            "seed": 62004,
+            "base_hyperparameters": {},
+            "eligibility": {
+              "metric": "validation_accuracy",
+              "minimum": 0.9283333333333333,
+              "pilot_experiment_id": "2c3e534176d24b64ac228211717bcf63"
+            }
+          },
+          "threshold": 0.9283333333333333,
+          "proposals_attempted": 60,
+          "complete": true,
+          "experiment_id": "2c3e534176d24b64ac228211717bcf63",
+          "query_sha256": "39e04afa829203bc2dae32912c59c5b38909c2f1edef0b87a2af46cb191cc389"
+        },
+        "prediction": 1,
+        "probability": 0.9113929580783329,
+        "sampling_complete": true,
+        "incomplete_sampling_reason": null,
+        "sequential_design": {
+          "predeclared_stages": [
+            30,
+            60,
+            120
+          ],
+          "global_confidence_level": 0.9833333333333333,
+          "alpha_per_stage": 0.005555555555555573,
+          "completed_stages": [
+            {
+              "target": 30,
+              "accepted_draws": 30,
+              "proposals_attempted": 30,
+              "complete": true,
+              "verified_reasons": [],
+              "per_stage_confidence": 0.9944444444444445
+            },
+            {
+              "target": 60,
+              "accepted_draws": 60,
+              "proposals_attempted": 60,
+              "complete": true,
+              "verified_reasons": [
+                "signal"
+              ],
+              "per_stage_confidence": 0.9944444444444445
+            }
+          ],
+          "stopping_rule": "first stage with a verified reason, proposal exhaustion, or final stage",
+          "scope": "One fixed query and predeclared finite stage grid; no repeated-query guarantee"
+        }
+      }
+    },
+    {
+      "test_position": 2,
+      "query": {
+        "signal": -0.9551312188918719,
+        "noise_a": -1.0583957932268095,
+        "noise_b": -0.98919825321595,
+        "noise_c": -1.7012722274227698
+      },
+      "source_row_index": 91,
+      "proposal": {
+        "families": [
+          "logistic",
+          "random_forest",
+          "extra_trees"
+        ],
+        "hyperparameter_choices": [
+          [
+            "logistic",
+            "C",
+            [
+              0.3,
+              1.0,
+              3.0
+            ]
+          ],
+          [
+            "random_forest",
+            "max_depth",
+            [
+              3,
+              5,
+              null
+            ]
+          ],
+          [
+            "random_forest",
+            "min_samples_leaf",
+            [
+              2,
+              4
+            ]
+          ],
+          [
+            "extra_trees",
+            "max_features",
+            [
+              0.75,
+              1.0
+            ]
+          ],
+          [
+            "extra_trees",
+            "min_samples_leaf",
+            [
+              2,
+              4
+            ]
+          ]
+        ],
+        "seed": 62005
+      },
+      "attempted_family_counts": {
+        "logistic": 26,
+        "extra_trees": 17,
+        "random_forest": 17
+      },
+      "accepted_family_counts": {
+        "logistic": 26,
+        "extra_trees": 17,
+        "random_forest": 17
+      },
+      "distinct_accepted_families": 3,
+      "accepted_hyperparameter_configurations": 11,
+      "wall_seconds": 6.264611099846661,
+      "assessment": {
+        "algorithm": "ERE-0.1",
+        "status": "verified_under_specified_conditions",
+        "inference": "iid",
+        "eligible_agreeing_models": 60,
+        "models_total": 60,
+        "perturbation_draws": 128,
+        "features": [
+          {
+            "feature": "signal",
+            "attribution": -0.5064159109036627,
+            "direction": -1,
+            "model_support": 1.0,
+            "model_successes": 60,
+            "model_lower_bound": 0.8858508885607242,
+            "perturbation_support": 1.0,
+            "perturbation_lower_bound": 0.944768256818825,
+            "deletion_effect": -0.418112445635266,
+            "fidelity_pass": true,
+            "temporal_support": null,
+            "status": "verified_under_specified_conditions",
+            "reasons": []
+          },
+          {
+            "feature": "noise_a",
+            "attribution": -3.0326703353854292e-05,
+            "direction": -1,
+            "model_support": 0.0,
+            "model_successes": 0,
+            "model_lower_bound": 0.0,
+            "perturbation_support": 0.0,
+            "perturbation_lower_bound": 0.0,
+            "deletion_effect": -3.609068815962954e-05,
+            "fidelity_pass": false,
+            "temporal_support": null,
+            "status": "unverified",
+            "reasons": [
+              "not a nonzero deployed top-k reason",
+              "signed deletion fidelity requirement failed or unavailable",
+              "simultaneous model-support lower bound below threshold",
+              "simultaneous perturbation lower bound below threshold or unavailable"
+            ]
+          },
+          {
+            "feature": "noise_b",
+            "attribution": 1.2442872100826925e-06,
+            "direction": 1,
+            "model_support": 0.0,
+            "model_successes": 0,
+            "model_lower_bound": 0.0,
+            "perturbation_support": 0.0,
+            "perturbation_lower_bound": 0.0,
+            "deletion_effect": 7.912495776255066e-07,
+            "fidelity_pass": false,
+            "temporal_support": null,
+            "status": "unverified",
+            "reasons": [
+              "not a nonzero deployed top-k reason",
+              "signed deletion fidelity requirement failed or unavailable",
+              "simultaneous model-support lower bound below threshold",
+              "simultaneous perturbation lower bound below threshold or unavailable"
+            ]
+          },
+          {
+            "feature": "noise_c",
+            "attribution": -1.0548361803863936e-05,
+            "direction": -1,
+            "model_support": 0.0,
+            "model_successes": 0,
+            "model_lower_bound": 0.0,
+            "perturbation_support": 0.0,
+            "perturbation_lower_bound": 0.0,
+            "deletion_effect": -4.228425155989503e-06,
+            "fidelity_pass": false,
+            "temporal_support": null,
+            "status": "unverified",
+            "reasons": [
+              "not a nonzero deployed top-k reason",
+              "signed deletion fidelity requirement failed or unavailable",
+              "simultaneous model-support lower bound below threshold",
+              "simultaneous perturbation lower bound below threshold or unavailable"
+            ]
+          }
+        ],
+        "verified_reasons": [
+          "signal"
+        ],
+        "empirically_supported_reasons": [],
+        "unverified_reasons": [
+          "noise_a",
+          "noise_b",
+          "noise_c"
+        ],
+        "summary_score": 100.0,
+        "score_is_probability": false,
+        "rank_correlation": 0.7588388694761192,
+        "direction_agreement": [
+          1.0,
+          0.5833333333333334,
+          0.7,
+          0.5166666666666667
+        ],
+        "shifted": false,
+        "temporal_evidence_available": false,
+        "human_review_recommended": false,
+        "config": {
+          "confidence_level": 0.9944444444444445,
+          "reliability_threshold": 0.8,
+          "top_k": 1,
+          "min_models": 3,
+          "robustness_threshold": 0.8,
+          "fidelity_threshold": 0.01,
+          "temporal_threshold": 0.8
+        },
+        "sampling_contract": {
+          "independent_draws": true,
+          "frozen_eligibility": true,
+          "independent_perturbations": true,
+          "description": "iid algorithmic proposal draws conditioned on frozen validation eligibility and deployed decision; fixed data, independent seeds",
+          "proposal": {
+            "families": [
+              "logistic",
+              "random_forest",
+              "extra_trees"
+            ],
+            "hyperparameter_choices": [
+              [
+                "logistic",
+                "C",
+                [
+                  0.3,
+                  1.0,
+                  3.0
+                ]
+              ],
+              [
+                "random_forest",
+                "max_depth",
+                [
+                  3,
+                  5,
+                  null
+                ]
+              ],
+              [
+                "random_forest",
+                "min_samples_leaf",
+                [
+                  2,
+                  4
+                ]
+              ],
+              [
+                "extra_trees",
+                "max_features",
+                [
+                  0.75,
+                  1.0
+                ]
+              ],
+              [
+                "extra_trees",
+                "min_samples_leaf",
+                [
+                  2,
+                  4
+                ]
+              ]
+            ],
+            "seed": 62005,
+            "base_hyperparameters": {},
+            "eligibility": {
+              "metric": "validation_accuracy",
+              "minimum": 0.9283333333333333,
+              "pilot_experiment_id": "2c3e534176d24b64ac228211717bcf63"
+            }
+          },
+          "perturbation_seed": 2041660874,
+          "conditioning": "fixed pilot, train/calibration/validation data, reference and one query",
+          "scope": "model-generation distribution; not a complete theoretical Rashomon set"
+        },
+        "assumptions": [
+          "Compatible feature definitions, probability scale and reference distribution",
+          "iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data",
+          "iid perturbations from declared fixed constrained distribution for perturbation bounds",
+          "Familywise bounds apply to one input; repeated adaptive queries need a new error budget"
+        ],
+        "limitations": [
+          "No guarantee over the full theoretical Rashomon set",
+          "Deletion sensitivity is an operational fidelity diagnostic, not causal truth",
+          "No temporal generalization guarantee; unobserved drift may remain",
+          "Empirical fixed collections do not support iid model confidence intervals"
+        ],
+        "sampling": {
+          "records": [
+            {
+              "family": "logistic",
+              "training_seed": 205483044,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 205483044
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 0,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1370925778,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1370925778
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 1,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 247201498,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 2,
+                "random_state": 247201498
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 2,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 135350501,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 2,
+                "random_state": 135350501
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 3,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1992270425,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 1992270425
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 4,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1267410271,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 1267410271
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 5,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 102026888,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 102026888
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 6,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 153059942,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 153059942
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 7,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1078381687,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 2,
+                "random_state": 1078381687
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 8,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 493382839,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 493382839
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 9,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 2076063577,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 4,
+                "random_state": 2076063577
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 10,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1026745462,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 1026745462
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 11,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1790659013,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 1790659013
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 12,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 821159078,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 821159078
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 13,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 239828781,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 239828781
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 14,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 475611401,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 475611401
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 15,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 762710356,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 4,
+                "random_state": 762710356
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 16,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 494540312,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 494540312
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 17,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1415430799,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 1415430799
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 18,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 969832678,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 969832678
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 19,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1134694915,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 4,
+                "random_state": 1134694915
+              },
+              "validation_accuracy": 0.9666666666666667,
+              "proposal_index": 20,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 81973347,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 81973347
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 21,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1915795301,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 2,
+                "random_state": 1915795301
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 22,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1365016730,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 2,
+                "random_state": 1365016730
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 23,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 175771698,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 175771698
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 24,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1954511056,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1954511056
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 25,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1998116907,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 1998116907
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 26,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 867771894,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 2,
+                "random_state": 867771894
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 27,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1576578074,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 2,
+                "random_state": 1576578074
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 28,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1449989379,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 1449989379
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 29,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 290227894,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 290227894
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 30,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 797958142,
+              "parameters": {
+                "C": 3.0,
+                "random_state": 797958142
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 31,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1935524258,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 1935524258
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 32,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1966115371,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1966115371
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 33,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1150920457,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 1150920457
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 34,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 435336235,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 435336235
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 35,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1480672937,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 4,
+                "random_state": 1480672937
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 36,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1989279446,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 2,
+                "random_state": 1989279446
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 37,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 2116593004,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 4,
+                "random_state": 2116593004
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 38,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 765796680,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 765796680
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 39,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 234121033,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 234121033
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 40,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1249582727,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 2,
+                "random_state": 1249582727
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 41,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 515939041,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 515939041
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 42,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 2107372606,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 2,
+                "random_state": 2107372606
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 43,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1309967701,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 1309967701
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 44,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1890246870,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 1890246870
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 45,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 932049747,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 2,
+                "random_state": 932049747
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 46,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 328130580,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 328130580
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 47,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 677858062,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 2,
+                "random_state": 677858062
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 48,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 340939858,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 4,
+                "random_state": 340939858
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 49,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1229004258,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 4,
+                "random_state": 1229004258
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 50,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 659289773,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 659289773
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 51,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1687373829,
+              "parameters": {
+                "max_features": 1.0,
+                "min_samples_leaf": 2,
+                "random_state": 1687373829
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 52,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "extra_trees",
+              "training_seed": 1876343649,
+              "parameters": {
+                "max_features": 0.75,
+                "min_samples_leaf": 4,
+                "random_state": 1876343649
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 53,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 861877328,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 861877328
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 54,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 846593138,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 846593138
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 55,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 526249715,
+              "parameters": {
+                "C": 1.0,
+                "random_state": 526249715
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 56,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "logistic",
+              "training_seed": 1010401777,
+              "parameters": {
+                "C": 0.3,
+                "random_state": 1010401777
+              },
+              "validation_accuracy": 0.9583333333333334,
+              "proposal_index": 57,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1932039996,
+              "parameters": {
+                "max_depth": null,
+                "min_samples_leaf": 4,
+                "random_state": 1932039996
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 58,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            },
+            {
+              "family": "random_forest",
+              "training_seed": 1580861959,
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 2,
+                "random_state": 1580861959
+              },
+              "validation_accuracy": 0.95,
+              "proposal_index": 59,
+              "eligible": true,
+              "decision_agrees": true,
+              "accepted": true
+            }
+          ],
+          "proposal": {
+            "families": [
+              "logistic",
+              "random_forest",
+              "extra_trees"
+            ],
+            "hyperparameter_choices": [
+              [
+                "logistic",
+                "C",
+                [
+                  0.3,
+                  1.0,
+                  3.0
+                ]
+              ],
+              [
+                "random_forest",
+                "max_depth",
+                [
+                  3,
+                  5,
+                  null
+                ]
+              ],
+              [
+                "random_forest",
+                "min_samples_leaf",
+                [
+                  2,
+                  4
+                ]
+              ],
+              [
+                "extra_trees",
+                "max_features",
+                [
+                  0.75,
+                  1.0
+                ]
+              ],
+              [
+                "extra_trees",
+                "min_samples_leaf",
+                [
+                  2,
+                  4
+                ]
+              ]
+            ],
+            "seed": 62005,
+            "base_hyperparameters": {},
+            "eligibility": {
+              "metric": "validation_accuracy",
+              "minimum": 0.9283333333333333,
+              "pilot_experiment_id": "2c3e534176d24b64ac228211717bcf63"
+            }
+          },
+          "threshold": 0.9283333333333333,
+          "proposals_attempted": 60,
+          "complete": true,
+          "experiment_id": "2c3e534176d24b64ac228211717bcf63",
+          "query_sha256": "ced475caa64cdb60895187ec1ad8776296cdf8894f5043b70566ead47ed7a777"
+        },
+        "prediction": 0,
+        "probability": 8.63129343503634e-05,
+        "sampling_complete": true,
+        "incomplete_sampling_reason": null,
+        "sequential_design": {
+          "predeclared_stages": [
+            30,
+            60,
+            120
+          ],
+          "global_confidence_level": 0.9833333333333333,
+          "alpha_per_stage": 0.005555555555555573,
+          "completed_stages": [
+            {
+              "target": 30,
+              "accepted_draws": 30,
+              "proposals_attempted": 30,
+              "complete": true,
+              "verified_reasons": [],
+              "per_stage_confidence": 0.9944444444444445
+            },
+            {
+              "target": 60,
+              "accepted_draws": 60,
+              "proposals_attempted": 60,
+              "complete": true,
+              "verified_reasons": [
+                "signal"
+              ],
+              "per_stage_confidence": 0.9944444444444445
+            }
+          ],
+          "stopping_rule": "first stage with a verified reason, proposal exhaustion, or final stage",
+          "scope": "One fixed query and predeclared finite stage grid; no repeated-query guarantee"
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Conditional on fixed data, pilot, reference distribution, query points, proposal and eligibility rule",
+    "Uniform proposal-family probabilities become nonuniform after eligibility and decision rejection",
+    "Only this finite family/hyperparameter law is targeted; no complete model-space guarantee",
+    "Operational deletion fidelity and donor robustness are not causal explanation truth",
+    "Three fixed cases do not estimate population verification coverage or false verification rate",
+    "Finite stages are not an anytime confidence sequence; repeating this study until success requires a new global budget"
+  ],
+  "observed_fixed_case_coverage": {
+    "verified_cases": 3,
+    "cases": 3,
+    "fraction": 1.0,
+    "scope": "Descriptive fraction of the three predeclared cases only; not population coverage"
+  },
+  "execution_finished_utc": "2026-11-25T22:15:41.981068+00:00",
+  "elapsed_seconds": 22.25324730016291
+}

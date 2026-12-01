@@ -1,0 +1,319 @@
+{
+  "title": "ModelWitness controlled synthetic audit",
+  "algorithm": "ERE-0.1",
+  "seed": 42,
+  "dataset": {
+    "name": "controlled_correlated",
+    "n": 400,
+    "features": 6
+  },
+  "performance": {
+    "logistic": {
+      "accuracy": 0.9333333333333333,
+      "auroc": 0.9844444444444445,
+      "precision": 0.8823529411764706,
+      "recall": 1.0,
+      "f1": 0.9375,
+      "brier": 0.05601371505411571,
+      "log_loss": 0.2109264543967005
+    },
+    "random_forest": {
+      "accuracy": 0.95,
+      "auroc": 0.9833333333333334,
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1": 0.9523809523809523,
+      "brier": 0.056697341135308624,
+      "log_loss": 0.1977754010268821
+    },
+    "extra_trees": {
+      "accuracy": 0.9166666666666666,
+      "auroc": 0.9833333333333334,
+      "precision": 0.9032258064516129,
+      "recall": 0.9333333333333333,
+      "f1": 0.9180327868852459,
+      "brier": 0.057562770288469366,
+      "log_loss": 0.21007630320020027
+    },
+    "hist_gradient": {
+      "accuracy": 0.8833333333333333,
+      "auroc": 0.9688888888888889,
+      "precision": 0.8709677419354839,
+      "recall": 0.9,
+      "f1": 0.8852459016393442,
+      "brier": 0.07087042926059979,
+      "log_loss": 0.23417387678360357
+    },
+    "svm": {
+      "accuracy": 0.9333333333333333,
+      "auroc": 0.98,
+      "precision": 0.8823529411764706,
+      "recall": 1.0,
+      "f1": 0.9375,
+      "brier": 0.05432284779702626,
+      "log_loss": 0.2015484110105602
+    }
+  },
+  "verification": {
+    "algorithm": "ERE-0.1",
+    "status": "empirical_evidence_only",
+    "inference": "empirical",
+    "eligible_agreeing_models": 3,
+    "models_total": 5,
+    "perturbation_draws": 16,
+    "features": [
+      {
+        "feature": "x0",
+        "attribution": 0.22328563853063244,
+        "direction": 1,
+        "model_support": 1.0,
+        "model_successes": 3,
+        "model_lower_bound": null,
+        "perturbation_support": 1.0,
+        "perturbation_lower_bound": null,
+        "deletion_effect": 0.2212812817146791,
+        "fidelity_pass": true,
+        "temporal_support": null,
+        "status": "empirically_supported",
+        "reasons": []
+      },
+      {
+        "feature": "x1",
+        "attribution": 0.14634827353118451,
+        "direction": 1,
+        "model_support": 0.6666666666666666,
+        "model_successes": 2,
+        "model_lower_bound": null,
+        "perturbation_support": 1.0,
+        "perturbation_lower_bound": null,
+        "deletion_effect": 0.12690660642812468,
+        "fidelity_pass": true,
+        "temporal_support": null,
+        "status": "unverified",
+        "reasons": [
+          "empirical model support below threshold"
+        ]
+      },
+      {
+        "feature": "x2",
+        "attribution": -0.07420680446186234,
+        "direction": -1,
+        "model_support": 0.3333333333333333,
+        "model_successes": 1,
+        "model_lower_bound": null,
+        "perturbation_support": 0.0,
+        "perturbation_lower_bound": null,
+        "deletion_effect": -0.03639343315638699,
+        "fidelity_pass": true,
+        "temporal_support": null,
+        "status": "unverified",
+        "reasons": [
+          "not a nonzero deployed top-k reason",
+          "empirical model support below threshold",
+          "empirical perturbation support below threshold"
+        ]
+      },
+      {
+        "feature": "x3",
+        "attribution": -0.06994081454459367,
+        "direction": -1,
+        "model_support": 0.0,
+        "model_successes": 0,
+        "model_lower_bound": null,
+        "perturbation_support": 0.0,
+        "perturbation_lower_bound": null,
+        "deletion_effect": -0.054349804435599114,
+        "fidelity_pass": true,
+        "temporal_support": null,
+        "status": "unverified",
+        "reasons": [
+          "not a nonzero deployed top-k reason",
+          "empirical model support below threshold",
+          "empirical perturbation support below threshold"
+        ]
+      },
+      {
+        "feature": "x4",
+        "attribution": 0.221455831247933,
+        "direction": 1,
+        "model_support": 1.0,
+        "model_successes": 3,
+        "model_lower_bound": null,
+        "perturbation_support": 1.0,
+        "perturbation_lower_bound": null,
+        "deletion_effect": 0.18905967747925334,
+        "fidelity_pass": true,
+        "temporal_support": null,
+        "status": "empirically_supported",
+        "reasons": []
+      },
+      {
+        "feature": "x5",
+        "attribution": 0.01665847020610578,
+        "direction": 1,
+        "model_support": 0.0,
+        "model_successes": 0,
+        "model_lower_bound": null,
+        "perturbation_support": 0.0,
+        "perturbation_lower_bound": null,
+        "deletion_effect": 0.014330322873672197,
+        "fidelity_pass": true,
+        "temporal_support": null,
+        "status": "unverified",
+        "reasons": [
+          "not a nonzero deployed top-k reason",
+          "empirical model support below threshold",
+          "empirical perturbation support below threshold"
+        ]
+      }
+    ],
+    "verified_reasons": [],
+    "empirically_supported_reasons": [
+      "x0",
+      "x4"
+    ],
+    "unverified_reasons": [
+      "x1",
+      "x2",
+      "x3",
+      "x5"
+    ],
+    "summary_score": 88.88888888888889,
+    "score_is_probability": false,
+    "rank_correlation": 0.7714285714285715,
+    "direction_agreement": [
+      1.0,
+      1.0,
+      1.0,
+      0.6666666666666666,
+      1.0,
+      1.0
+    ],
+    "shifted": false,
+    "temporal_evidence_available": false,
+    "human_review_recommended": true,
+    "config": {
+      "confidence_level": 0.95,
+      "reliability_threshold": 0.8,
+      "top_k": 3,
+      "min_models": 3,
+      "robustness_threshold": 0.8,
+      "fidelity_threshold": 0.01,
+      "temporal_threshold": 0.8
+    },
+    "sampling_contract": null,
+    "assumptions": [
+      "Compatible feature definitions, probability scale and reference distribution",
+      "iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data",
+      "iid perturbations from declared fixed constrained distribution for perturbation bounds",
+      "Familywise bounds apply to one input; repeated adaptive queries need a new error budget"
+    ],
+    "limitations": [
+      "No guarantee over the full theoretical Rashomon set",
+      "Deletion sensitivity is an operational fidelity diagnostic, not causal truth",
+      "No temporal generalization guarantee; unobserved drift may remain",
+      "Empirical fixed collections do not support iid model confidence intervals"
+    ],
+    "prediction": 1,
+    "probability": 0.8691772292999521,
+    "positive_class": 1,
+    "deployed_model": "logistic",
+    "model_names": [
+      "logistic",
+      "random_forest",
+      "extra_trees",
+      "hist_gradient",
+      "svm"
+    ],
+    "experiment_id": "6cedefea620a4e8cb4933cd925faabe3",
+    "dataset_sha256": "8efaf2569df1e458be78a8d5ba1253f3bc937ab81b2ef6fae99934ae19f1aa6a",
+    "timestamp": "2026-11-24T02:32:17.256016+00:00",
+    "fidelity_reference": "disjoint training reference rows; operational signed deletion diagnostic",
+    "perturbation_scope": "donor interpolation with observed ranges; dependencies require a caller validator"
+  },
+  "limitations": [
+    "Small demonstration, not a comparative superiority study",
+    "No SHAP/LIME baselines in this benchmark yet",
+    "Fixed training collection is empirical; formal coverage is intentionally zero",
+    "tracemalloc excludes some native library allocations"
+  ],
+  "report_generated_at": "2026-11-24T02:34:29.954295+00:00",
+  "report_scope": "Technical demonstration. Evidence applies only to the stated dataset, models and assumptions.",
+  "models": [
+    {
+      "name": "logistic",
+      "validation": {
+        "accuracy": 0.9240506329113924,
+        "auroc": 0.9762820512820514,
+        "precision": 0.9722222222222222,
+        "recall": 0.875,
+        "f1": 0.9210526315789473,
+        "brier": 0.062123171250957086,
+        "log_loss": 0.21940583757431276
+      },
+      "cross_validation": null,
+      "eligible": true,
+      "deployed": true
+    },
+    {
+      "name": "random_forest",
+      "validation": {
+        "accuracy": 0.9240506329113924,
+        "auroc": 0.9782051282051283,
+        "precision": 0.9722222222222222,
+        "recall": 0.875,
+        "f1": 0.9210526315789473,
+        "brier": 0.060483673128611304,
+        "log_loss": 0.19971538079939857
+      },
+      "cross_validation": null,
+      "eligible": true,
+      "deployed": false
+    },
+    {
+      "name": "extra_trees",
+      "validation": {
+        "accuracy": 0.9240506329113924,
+        "auroc": 0.9852564102564103,
+        "precision": 0.9722222222222222,
+        "recall": 0.875,
+        "f1": 0.9210526315789473,
+        "brier": 0.05642189286643688,
+        "log_loss": 0.20155982194125702
+      },
+      "cross_validation": null,
+      "eligible": true,
+      "deployed": false
+    },
+    {
+      "name": "hist_gradient",
+      "validation": {
+        "accuracy": 0.9113924050632911,
+        "auroc": 0.9865384615384616,
+        "precision": 0.9230769230769231,
+        "recall": 0.9,
+        "f1": 0.9113924050632911,
+        "brier": 0.05269760368275884,
+        "log_loss": 0.17396371705607816
+      },
+      "cross_validation": null,
+      "eligible": true,
+      "deployed": false
+    },
+    {
+      "name": "svm",
+      "validation": {
+        "accuracy": 0.9113924050632911,
+        "auroc": 0.9705128205128205,
+        "precision": 0.9459459459459459,
+        "recall": 0.875,
+        "f1": 0.9090909090909091,
+        "brier": 0.06871992347305719,
+        "log_loss": 0.24386204177701273
+      },
+      "cross_validation": null,
+      "eligible": true,
+      "deployed": false
+    }
+  ]
+}

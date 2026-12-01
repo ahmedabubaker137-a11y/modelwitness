@@ -1,0 +1,53 @@
+{
+  "execution_utc": "2026-11-24T21:46:44.729233+00:00",
+  "seed": 42,
+  "results": [
+    {
+      "family": "logistic",
+      "sha256": "a90c25e10531ad2e8dece6f12fe5db57b319458fffb086a4cf93f8565cb864bf",
+      "bytes": 2143,
+      "calibration_preserved": true,
+      "runtime_backend": "onnx_reference",
+      "heldout_cases": 36,
+      "max_absolute_probability_error": 8.124690409339053e-08,
+      "dataset_sha256": "05d1053d9a0e157c931bdf9190daeff2bf8d4308109b658ea3594c7a758c4ef8",
+      "experiment_id": "a67b32c9286b4e06914fb05f54869bce"
+    },
+    {
+      "family": "random_forest",
+      "sha256": "4d1b83cceb33dd8160a8ffc213556a9bca92ebfdfef6e90ddfc523411139bf41",
+      "bytes": 21919,
+      "calibration_preserved": true,
+      "runtime_backend": "onnx_reference",
+      "heldout_cases": 36,
+      "max_absolute_probability_error": 2.019840273925766e-07,
+      "dataset_sha256": "05d1053d9a0e157c931bdf9190daeff2bf8d4308109b658ea3594c7a758c4ef8",
+      "experiment_id": "aa3d5c585ea642b0a9a2628797358b79"
+    },
+    {
+      "family": "extra_trees",
+      "sha256": "7d3b61eeedfdb7f6c6d9bc541834d86704b5e8c020d6c397132f00e429fdc06f",
+      "bytes": 42795,
+      "calibration_preserved": true,
+      "runtime_backend": "onnx_reference",
+      "heldout_cases": 36,
+      "max_absolute_probability_error": 1.8179108929317067e-07,
+      "dataset_sha256": "05d1053d9a0e157c931bdf9190daeff2bf8d4308109b658ea3594c7a758c4ef8",
+      "experiment_id": "aefc2cb7eea14f3e9f94b67baa62a27a"
+    }
+  ],
+  "native_onnxruntime_import_error": "DLL load failed while importing onnxruntime_pybind11_state: The specified module could not be found.",
+  "versions": {
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "onnx": "1.23.2",
+    "skl2onnx": "1.20.0",
+    "onnxruntime": "1.32.0"
+  },
+  "limitations": [
+    "Numeric raw columns only; categorical interchange not implemented",
+    "Reference evaluator is real ONNX inference but is slower than a native runtime",
+    "Trustlist digest must be obtained through a reviewed channel",
+    "Graph allowlists are not a replacement for OS isolation of third-party artifacts"
+  ]
+}

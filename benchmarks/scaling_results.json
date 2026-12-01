@@ -1,0 +1,482 @@
+{
+  "started_profile_utc": "2026-11-25T05:34:27.746763+00:00",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "warmup": "One 100-row/3-feature/all-three-family fit and verification before timing.",
+  "design": "Eight prespecified cells: one-factor-at-a-time rows/features/families/perturbations plus one combined cell; three repeats each.",
+  "measurements": [
+    {
+      "rows": 100,
+      "features": 6,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 0,
+      "seed": 42,
+      "fit_seconds": 0.8208548000548035,
+      "verify_seconds": 0.34133600001223385,
+      "python_current_traced_bytes": 457075,
+      "python_peak_traced_bytes": 640507,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 100,
+      "features": 6,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 1,
+      "seed": 43,
+      "fit_seconds": 0.8045655000023544,
+      "verify_seconds": 0.33448520000092685,
+      "python_current_traced_bytes": 465434,
+      "python_peak_traced_bytes": 644367,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 100,
+      "features": 6,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 2,
+      "seed": 44,
+      "fit_seconds": 0.8953309999778867,
+      "verify_seconds": 0.3566586000379175,
+      "python_current_traced_bytes": 460613,
+      "python_peak_traced_bytes": 651117,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 300,
+      "features": 6,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 0,
+      "seed": 42,
+      "fit_seconds": 0.871232199948281,
+      "verify_seconds": 0.3804415001068264,
+      "python_current_traced_bytes": 491663,
+      "python_peak_traced_bytes": 928855,
+      "audit_status": "empirical_evidence_only"
+    },
+    {
+      "rows": 300,
+      "features": 6,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 1,
+      "seed": 43,
+      "fit_seconds": 0.845260800095275,
+      "verify_seconds": 0.22706120018847287,
+      "python_current_traced_bytes": 396755,
+      "python_peak_traced_bytes": 924028,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 300,
+      "features": 6,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 2,
+      "seed": 44,
+      "fit_seconds": 0.8199108999688178,
+      "verify_seconds": 0.33879359997808933,
+      "python_current_traced_bytes": 469636,
+      "python_peak_traced_bytes": 924023,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 1000,
+      "features": 6,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 0,
+      "seed": 42,
+      "fit_seconds": 0.9196401999797672,
+      "verify_seconds": 0.36635540006682277,
+      "python_current_traced_bytes": 546467,
+      "python_peak_traced_bytes": 1929814,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 1000,
+      "features": 6,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 1,
+      "seed": 43,
+      "fit_seconds": 0.9015814000740647,
+      "verify_seconds": 0.35029880004003644,
+      "python_current_traced_bytes": 543403,
+      "python_peak_traced_bytes": 1926506,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 1000,
+      "features": 6,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 2,
+      "seed": 44,
+      "fit_seconds": 0.8892157999798656,
+      "verify_seconds": 0.3412943999283016,
+      "python_current_traced_bytes": 544533,
+      "python_peak_traced_bytes": 1928057,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 300,
+      "features": 3,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 0,
+      "seed": 42,
+      "fit_seconds": 0.9252230001147836,
+      "verify_seconds": 0.24022109992802143,
+      "python_current_traced_bytes": 474186,
+      "python_peak_traced_bytes": 721611,
+      "audit_status": "empirical_evidence_only"
+    },
+    {
+      "rows": 300,
+      "features": 3,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 1,
+      "seed": 43,
+      "fit_seconds": 0.858714499976486,
+      "verify_seconds": 0.34974189987406135,
+      "python_current_traced_bytes": 424720,
+      "python_peak_traced_bytes": 723277,
+      "audit_status": "empirical_evidence_only"
+    },
+    {
+      "rows": 300,
+      "features": 3,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 2,
+      "seed": 44,
+      "fit_seconds": 0.8102187002077699,
+      "verify_seconds": 0.3158837000373751,
+      "python_current_traced_bytes": 401993,
+      "python_peak_traced_bytes": 719206,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 300,
+      "features": 12,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 0,
+      "seed": 42,
+      "fit_seconds": 0.8530695999506861,
+      "verify_seconds": 0.399441699963063,
+      "python_current_traced_bytes": 561332,
+      "python_peak_traced_bytes": 1271056,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 300,
+      "features": 12,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 1,
+      "seed": 43,
+      "fit_seconds": 0.8757558001670986,
+      "verify_seconds": 0.4872054001316428,
+      "python_current_traced_bytes": 558072,
+      "python_peak_traced_bytes": 1268160,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 300,
+      "features": 12,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 2,
+      "seed": 44,
+      "fit_seconds": 0.9533486000727862,
+      "verify_seconds": 0.4003637998830527,
+      "python_current_traced_bytes": 561862,
+      "python_peak_traced_bytes": 1271466,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 300,
+      "features": 6,
+      "model_count": 1,
+      "families": [
+        "logistic"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 0,
+      "seed": 42,
+      "fit_seconds": 0.11038020020350814,
+      "verify_seconds": 0.12968320003710687,
+      "python_current_traced_bytes": 260175,
+      "python_peak_traced_bytes": 685767,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 300,
+      "features": 6,
+      "model_count": 1,
+      "families": [
+        "logistic"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 1,
+      "seed": 43,
+      "fit_seconds": 0.1078683000523597,
+      "verify_seconds": 0.1303146001882851,
+      "python_current_traced_bytes": 259901,
+      "python_peak_traced_bytes": 685171,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 300,
+      "features": 6,
+      "model_count": 1,
+      "families": [
+        "logistic"
+      ],
+      "perturbations": 8,
+      "reference_rows": 4,
+      "repeat": 2,
+      "seed": 44,
+      "fit_seconds": 0.11014629993587732,
+      "verify_seconds": 0.12732110009528697,
+      "python_current_traced_bytes": 259760,
+      "python_peak_traced_bytes": 684839,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 300,
+      "features": 6,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 16,
+      "reference_rows": 4,
+      "repeat": 0,
+      "seed": 42,
+      "fit_seconds": 0.8358143998775631,
+      "verify_seconds": 0.5049256000202149,
+      "python_current_traced_bytes": 567396,
+      "python_peak_traced_bytes": 928234,
+      "audit_status": "empirical_evidence_only"
+    },
+    {
+      "rows": 300,
+      "features": 6,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 16,
+      "reference_rows": 4,
+      "repeat": 1,
+      "seed": 43,
+      "fit_seconds": 0.8254914998542517,
+      "verify_seconds": 0.2927123000845313,
+      "python_current_traced_bytes": 462413,
+      "python_peak_traced_bytes": 924145,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 300,
+      "features": 6,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 16,
+      "reference_rows": 4,
+      "repeat": 2,
+      "seed": 44,
+      "fit_seconds": 0.8488521999679506,
+      "verify_seconds": 0.4866797998547554,
+      "python_current_traced_bytes": 548745,
+      "python_peak_traced_bytes": 926123,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 1000,
+      "features": 12,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 16,
+      "reference_rows": 4,
+      "repeat": 0,
+      "seed": 42,
+      "fit_seconds": 0.957240899791941,
+      "verify_seconds": 0.5805639999452978,
+      "python_current_traced_bytes": 834077,
+      "python_peak_traced_bytes": 3196536,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 1000,
+      "features": 12,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 16,
+      "reference_rows": 4,
+      "repeat": 1,
+      "seed": 43,
+      "fit_seconds": 0.9860338000580668,
+      "verify_seconds": 0.6960078999400139,
+      "python_current_traced_bytes": 652979,
+      "python_peak_traced_bytes": 3192775,
+      "audit_status": "insufficient_evidence"
+    },
+    {
+      "rows": 1000,
+      "features": 12,
+      "model_count": 3,
+      "families": [
+        "logistic",
+        "random_forest",
+        "extra_trees"
+      ],
+      "perturbations": 16,
+      "reference_rows": 4,
+      "repeat": 2,
+      "seed": 44,
+      "fit_seconds": 1.1393331000581384,
+      "verify_seconds": 0.5496618000324816,
+      "python_current_traced_bytes": 649298,
+      "python_peak_traced_bytes": 3197222,
+      "audit_status": "empirical_evidence_only"
+    }
+  ],
+  "limitations": [
+    "tracemalloc omits some native NumPy/BLAS/model allocations and is not RSS or a hard memory bound",
+    "Tracing itself adds overhead; these are instrumented warm-process measurements, not service latency SLAs",
+    "Single machine, one query per fitted model collection, synthetic numeric data; no large-scale or concurrent-load claim",
+    "Model count changes family composition, so the count effect includes architecture cost",
+    "The small grid does not estimate all scaling interactions or extrapolate to larger datasets"
+  ],
+  "finished_profile_utc": "2026-11-25T05:34:56.772313+00:00",
+  "hardware_observation": {
+    "observed_utc": "2026-11-25T22:09:31.076102+00:00",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "machine": "AMD64",
+    "logical_cpu_count": 8,
+    "scope": "Hardware description observed after the recorded run on the same active execution host; no isolated-throughput or frequency claim."
+  }
+}
