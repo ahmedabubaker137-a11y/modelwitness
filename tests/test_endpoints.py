@@ -214,6 +214,10 @@ def test_tcp_connect_pins_public_ip_but_tls_uses_original_hostname(monkeypatch):
     transport = Transport()
 
     class Context:
+        # Python 3.11's HTTPSConnection inspects these SSLContext attributes.
+        verify_mode = endpoints.ssl.CERT_REQUIRED
+        check_hostname = True
+
         def set_alpn_protocols(self, value):
             observed["alpn"] = value
 

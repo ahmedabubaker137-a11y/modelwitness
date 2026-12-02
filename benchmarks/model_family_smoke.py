@@ -17,7 +17,7 @@ def run():
     X = pd.DataFrame(X, columns=[f"x{i}" for i in range(5)])
     rows = []
     dependencies = {}
-    for package in ["scikit-learn", "xgboost", "lightgbm", "catboost", "interpret-core"]:
+    for package in ["scikit-learn", "xgboost", "xgboost-cpu", "lightgbm", "catboost", "interpret-core"]:
         try:
             dependencies[package] = version(package)
         except PackageNotFoundError:
