@@ -1,5 +1,29 @@
 # Development log
 
+## 2026-12-13: publication and release acceptance
+
+- Rechecked the public repository at ahmedabubaker137-a11y/modelwitness. Published
+  source tree matches the genuine local development tree; original local history
+  remains preserved alongside the separate GitHub publication commits.
+- Observed successful validation run 46781975558 and dependency-audit run
+  46781975531 for bcd5069b2cdc629fc3f78750714d76b7f039f670. Python 3.11/3.12/3.13,
+  frontend/browser integration and Docker jobs all completed successfully.
+- Linux Docker ran a real upload, spawned training, model registration and
+  JSON/HTML/PDF export with the documented resource restrictions. All ten CPU
+  model factories ran successfully in the image. This replaces the earlier
+  environment-limited container status below.
+- Initial remote Python 3.11 failure was a fake SSLContext missing verify_mode
+  and check_hostname. Corrected the test fixture, preserving production TLS.
+  Added a release gate that rejects wrong-source, pending, failed or PR-only
+  evidence. Full local suite passed 150 tests; Ruff and configured MyPy passed.
+- Release notes identify empirical versus formal evidence and deployment limits.
+  Release publication and refreshed viewer outcomes are recorded only when the
+  corresponding service reports them. Earlier dated entries below are historical.
+- Private viewer revision 63aae7835be9b3de9647ece6018e42b001cd4ddc deployed
+  successfully as appgdep_6b1e8fe3c46c8191b6992291df3e203d. Fixed the checkout's
+  process-local safe.directory setting after a user-ownership change; no TLS,
+  clock, expiry or audience override was used.
+
 ## 2026-11-24
 
 - Read the supplied project specification and inspected the empty workspace.

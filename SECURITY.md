@@ -35,8 +35,9 @@ controls below do not establish production security or consequential-use suitabi
   data when opening exports in spreadsheet applications.
 
 Compose declares an unprivileged process, no-new-privileges, dropped capabilities,
-a read-only filesystem, writable data volume and bounded temporary memory. Local
-container execution was unavailable; see PROJECT_STATUS.md for exact verification.
+a read-only filesystem, writable data volume and bounded temporary memory. The
+Linux image and real API upload/training/exports passed remotely with those limits;
+see PROJECT_STATUS.md for exact verification. This smoke run is not a load-test SLA.
 Dependency scans cover the scanned installed versions only. Keep dependencies and
 the host patched, and rerun tests/scans when either changes.
 

@@ -1,10 +1,10 @@
 {
-  "recorded_at": "2026-12-01T05:08:47.672951+00:00",
+  "recorded_at": "2026-12-13T12:34:41.010391+00:00",
   "package_version": "0.2.0",
   "python_tests": {
-    "passed": 148,
+    "passed": 150,
     "warnings": 2,
-    "seconds": 67.29,
+    "seconds": 78.93,
     "background_thread_warnings": "treated as errors"
   },
   "browser_tests": {
@@ -55,15 +55,537 @@
   },
   "private_viewer": {
     "url": "https://modelwitness-audit-viewer.ahmedabubaker137.chatgpt.site",
-    "deployment_id": "appgdep_6b0dd86aa6b48191b3c2eaa456fd29ec",
+    "deployment_id": "appgdep_6b1e8fe3c46c8191b6992291df3e203d",
+    "source_commit": "63aae7835be9b3de9647ece6018e42b001cd4ddc",
+    "status": "succeeded",
     "scope": "Owner-only demo/import viewer; Python backend remains local",
-    "minor_source_sync": "Final demo timestamp display correction pending valid source credential"
+    "minor_source_sync": "Recorded timestamp correction deployed"
   },
-  "not_verified": [
-    "GitHub source publication",
-    "remote CI",
-    "Docker image build/runtime",
-    "release tag/assets"
-  ],
-  "limitations": "See PROJECT_STATUS.md and REQUIREMENTS.md; these results do not establish scientific truth, production safety or full external acceptance."
+  "public_source": {
+    "url": "https://github.com/ahmedabubaker137-a11y/modelwitness",
+    "verified_code_commit": "bcd5069b2cdc629fc3f78750714d76b7f039f670"
+  },
+  "remote_acceptance": {
+    "source_commit": "bcd5069b2cdc629fc3f78750714d76b7f039f670",
+    "source_tree": "cc68d0ac883dcfadfe903d28e2f5a2606fe9a807",
+    "validation": {
+      "run_id": 46781975558,
+      "url": "https://github.com/ahmedabubaker137-a11y/modelwitness/actions/runs/46781975558",
+      "jobs": [
+        {
+          "id": 143122210700,
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46781975558,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run pnpm build",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run python -m pip install '.[web,reports,parquet,interchange]'",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run pnpm exec playwright install --with-deps chromium",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Browser integration",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            }
+          ]
+        },
+        {
+          "id": 143122211213,
+          "name": "python (3.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46781975558,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run python -m pip install '.[web,reports,parquet,dev,explain,interchange]'",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run ruff check .",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run python -m mypy",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run python -m pytest -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run python -m build",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run modelwitness verify --output /tmp/verification.json",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        },
+        {
+          "id": 143122211247,
+          "name": "docker",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46781975558,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run docker build -t modelwitness:test .",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run docker run -d --name mw --read-only --mount type=volume,destination=/data --tmpfs /tmp:rw,size=134217728 --memory=2g --cpus=2 --pids-limit=128 --security-opt=no-new-privileges --cap-drop=ALL -p 127.0.0.1:8000:8000 -e MODELWITNESS_API_KEY=ci-test-key-with-at-least-24-characters modelwitness:test",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Real container audit and exports",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "All CPU model factories in Linux image",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Container logs",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143122211269,
+          "name": "python (3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46781975558,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run python -m pip install '.[web,reports,parquet,dev,explain,interchange]'",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run ruff check .",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run python -m mypy",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run python -m pytest -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run python -m build",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run modelwitness verify --output /tmp/verification.json",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        },
+        {
+          "id": 143122211391,
+          "name": "python (3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46781975558,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run python -m pip install '.[web,reports,parquet,dev,explain,interchange]'",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run ruff check .",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run python -m mypy",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run python -m pytest -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run python -m build",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run modelwitness verify --output /tmp/verification.json",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        }
+      ]
+    },
+    "dependency_audit": {
+      "run_id": 46781975531,
+      "url": "https://github.com/ahmedabubaker137-a11y/modelwitness/actions/runs/46781975531",
+      "jobs": [
+        {
+          "id": 143122210613,
+          "name": "audit",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46781975531,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run python -m pip install '.[web,reports,parquet,dev,explain,interchange,advanced,public-data]'",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run pip-audit --progress-spinner off",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile && pnpm audit --prod",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "container": {
+    "image_build": "passed",
+    "real_upload_training_registry_and_all_exports": "passed",
+    "all_ten_cpu_factories": "passed",
+    "memory_limit_bytes": 2147483648,
+    "cpu_limit": 2,
+    "pid_limit": 128,
+    "read_only_root": true
+  },
+  "release": {
+    "version": "0.2.0",
+    "url": "https://github.com/ahmedabubaker137-a11y/modelwitness/releases/tag/v0.2.0",
+    "policy": "Only exact-source successful validation and dependency-audit runs accepted; terminal publication evidence is on GitHub and in the final delivery manifest"
+  },
+  "limitations": "See PROJECT_STATUS.md and REQUIREMENTS.md; the P/C scope boundaries remain. These results do not establish scientific truth or production safety."
 }

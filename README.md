@@ -2,6 +2,10 @@
 
 **Measure the reliability of model explanations.**
 
+[Source](https://github.com/ahmedabubaker137-a11y/modelwitness) ·
+[Validation](https://github.com/ahmedabubaker137-a11y/modelwitness/actions/workflows/ci.yml) ·
+[Releases](https://github.com/ahmedabubaker137-a11y/modelwitness/releases)
+
 ModelWitness audits binary tabular classifiers with the Explanation Reliability
 Engine (ERE). It combines signed top-k agreement, constrained perturbation support,
 feature-deletion diagnostics, simultaneous statistical bounds, and abstention.
@@ -85,7 +89,7 @@ data. The wheel supplies the Python SDK/API; the repository's `frontend/out` sup
 the dashboard. The [private hosted viewer](https://modelwitness-audit-viewer.ahmedabubaker137.chatgpt.site)
 supports the recorded demo and imported JSON. Python training and storage remain
 local. Six real browser integration scenarios passed; see PROJECT_STATUS.md for
-the current test record and pending GitHub/container verification.
+the current test record, successful GitHub workflows and actual container verification.
 
 Uploads accept CSV or Parquet, up to 8 MiB, 2,000 rows and 31 columns including
 the binary target. One spawned audit job runs at a time, with a 120-second deadline.
@@ -111,7 +115,7 @@ See PROJECT_STATUS.md for what was actually executed in the development environm
 - [Full specification crosswalk](REQUIREMENTS.md)
 
 The implementation was created with AI assistance in Codex beginning on
-November 24, 2026, with continued development through December 1. Its benchmarks
+November 24, 2026, with publication and acceptance work continuing through December 13. Its benchmarks
 and tests are recorded as executed. The owner
 should understand and independently review the implementation before representing
 its design or using it for consequential decisions.

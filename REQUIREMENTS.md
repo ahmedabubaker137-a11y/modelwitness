@@ -4,7 +4,7 @@ This is a requirement-level audit of the supplied master command, not a declarat
 that the whole specification is complete. Source/test references identify concrete
 implementations; executing a focused unit test is not proof of deployment or browser
 integration. Final environment-wide checks and publication outcomes belong in
-[PROJECT_STATUS.md](PROJECT_STATUS.md). Recheck pending rows after ongoing integration.
+[PROJECT_STATUS.md](PROJECT_STATUS.md). Public source and remote CI/Docker execution are verified; versioned assets and workflow evidence are linked there.
 
 **Evidence states:** **V** = implemented with recorded execution/tests; **I** = source
 implemented but final integration/verification remains; **P** = partial or deliberately
@@ -31,7 +31,7 @@ not adopted, with reason. No status is inferred solely from an installed depende
 | Workflow: prediction → eligibility → decision agreement → compatible explanations → consistency/direction/rank → constrained inputs → sensitivity/fidelity/UQ → time/shift → verification or abstention | V/P | SDK and ERE execute this flow. Temporal evidence and domain dependencies require caller inputs; absence is disclosed, not silently certified. |
 | Outputs: prediction/probability, rankings, verified/unverified reasons, uncertainty, disagreement, robustness/fidelity, shift, justification, assumptions/limits, review recommendation | V | Engine/SDK result dictionaries and reports; empirical bounds are unavailable rather than invented. Statuses include verified/partial/uncertain/insufficient/review and empirical-only labels. |
 | 0–100 transparent summary separate from statistical verification | V | Descriptive min-gate summary, explicitly not a calibrated probability or replacement for feature gates. |
-| Installable library, SDK, CLI, notebooks, mathematical tests, validation/benchmark scripts | V | Package/build evidence, notebooks01–03 with executed outputs, tests and benchmarks scripts. Final clean install after newest edits remains separately tracked. |
+| Installable library, SDK, CLI, notebooks, mathematical tests, validation/benchmark scripts | V | Package/build evidence, notebooks01–03 with executed outputs, tests and benchmarks scripts. Final 0.2.0 clean wheel installation and SDK/API execution passed outside the checkout. |
 | Algorithm-first effort and no fabricated proofs/results/improvements/history | V/P | Core and recorded experiment depth take priority; actual effort percentages were not instrumented and are not asserted. No synthetic contributions, fake endorsements or hindsight dates. |
 
 ## Twelve system modules (§5)
@@ -65,8 +65,8 @@ not adopted, with reason. No status is inferred solely from an installed depende
 | 9: Immutable/bounds/category/dependency/actionability constraints, diversity, distance, cross-model robustness | V | Constrained finite donor/interpolation pool, desired-class checks, greedy distinctness and scaled distances. Nearest feasible candidate only within searched pool, no global/causal outcome guarantee. |
 | 10: Uncertainty, disagreement, instability, influential features, OOD, subgroup failures, shortcut/spurious indicators, verification failure | V/P | discover_failures and advanced diagnostic probes identify observed evidence. Indicators prioritize investigation and cannot establish a hidden causal mechanism or enumerate all shortcuts. |
 | 10: Prioritized severity, model/feature scope, evidence and remediation | V | Actual findings link rows/features/metrics and corrective actions; no generic successful outcome substituted for analysis. |
-| 11: JSON/HTML/PDF export and real audit contents | V | reporting.py and genuine demo/benchmark reports; HTML escapes untrusted text, PDF render QA previously recorded. Final integrated new-report QA tracked in PROJECT_STATUS. |
-| 11: Data/model/config/algorithm/time/experiment provenance, findings/limits/review scope | V/P | Hashes, experiment identifiers, UTC records and config metadata. Complete lifecycle registry/retention integration undergoing API work. |
+| 11: JSON/HTML/PDF export and real audit contents | V | reporting.py and genuine demo/benchmark reports; HTML escapes untrusted text, All 22 refreshed PDF pages rendered and visually reviewed; real API/browser/container exports passed. |
+| 11: Data/model/config/algorithm/time/experiment provenance, findings/limits/review scope | V/P | Hashes, experiment identifiers, UTC records and config metadata. Owned dataset/model lifecycle and deletion/restart integration passed; operator backup retention remains external. |
 | 12: Responsive accessible restrained Next/React/TypeScript dashboard, actual metrics only | V | Static build/typecheck and six genuine Playwright scenarios passed, including nine sections, mobile/keyboard, hostile JSON, benchmark import and real authenticated upload/training/export. |
 | 12 Overview: score/performance/coverage/risks/drift/recent history | V/P | Evidence-backed page and history/alerts; no fabricated metric placeholders. Scope of calculated coverage must accompany denominator. |
 | 12 Datasets: upload/preview/statistics/quality/missingness/version history | V | Live upload/preview, quality and missingness bars, content hashes and version history; real upload browser and ownership API tests passed. |
@@ -87,11 +87,11 @@ not adopted, with reason. No status is inferred solely from an installed depende
 | FastAPI/Pydantic backend; database abstraction | V/P | Native SQLite parameterized access. SQLAlchemy was not needed for the initial bounded local registry; a shared SQL backend is an explicit extension. |
 | sklearn, optional boosters/EBM/MLP and SHAP/LIME; NumPy/SciPy/pandas statistical primitives | V | Actual installed versions and model/adaptor executions recorded; central ERE remains custom. PyTorch not mandatory for CPU non-neural core. |
 | PostgreSQL/Redis/Celery/MLflow/GPU where justified | C | Single-process supervisor and SQLite avoid unjustified distributed infrastructure. No scalability claim from omitting it. |
-| Unit/integration/statistical/property/end-to-end checks; Ruff/MyPy/Playwright | V/P | Pytest/Hypothesis/Ruff and real API jobs/builds. MyPy and Playwright execution cannot be inferred from type annotations or Next typecheck; browser evidence pending. |
-| Separate frontend/API/auth/data/training/explanation/selection/verification/robustness/fairness/drift/CF/jobs/registry/storage/report/SDK/logging modules | V/P | Modular monolith source map in ARCHITECTURE. Auth/registry/logging API wiring has its own integration acceptance gate. |
+| Unit/integration/statistical/property/end-to-end checks; Ruff/MyPy/Playwright | V/P | 150 local Python tests, Ruff, two configured statistical-core MyPy files and six actual browser scenarios passed. Remote Python 3.11–3.13 and browser jobs also passed; whole-package typing is not claimed. |
+| Separate frontend/API/auth/data/training/explanation/selection/verification/robustness/fairness/drift/CF/jobs/registry/storage/report/SDK/logging modules | V/P | Modular monolith source map in ARCHITECTURE. Auth/registry/logging integration and real browser session/upload/training/export scenarios passed. |
 | Architecture/component/data-flow/deployment/algorithm diagrams | V | Maintainable Mermaid diagrams in ARCHITECTURE, ALGORITHM and technical-guide. |
 | Professional tree/docs/license/CI/contribution/security/changelog/status/log/agents | V | Actual repository files. Flat focused Python modules replace empty speculative subpackages; raw datasets/build caches ignored. |
-| Natural writing, maintainable naming, no unused boilerplate/fake activity, attribution/disclosure | V/P | Review, lint and contribution disclosure; final source audit still needed after latest changes. No quantified human-style/novelty claim. |
+| Natural writing, maintainable naming, no unused boilerplate/fake activity, attribution/disclosure | V/P | Review, lint and contribution disclosure; final source, credential-pattern and artifact checks recorded in the delivery manifest. No quantified human-style/novelty claim. |
 
 ## Datasets, experiments, mathematics (§§9–11)
 
@@ -125,35 +125,33 @@ not adopted, with reason. No status is inferred solely from an installed depende
 | Batched/vectorized computation, efficient structures | V | NumPy support matrices, batched replacement prediction, finite-factor decomposition and bounded graphs/tensors. No asymptotic speedup claim from these implementation choices. |
 | Parallel model training, prediction/explanation caching where justified | C/P | Default n_jobs1 avoids CPU oversubscription; background process provides responsiveness. Comprehensive shared-model/prediction caches not implemented merely to satisfy a checkbox; measure before adding them. |
 | Configurable ensemble/perturbation budgets, justified adaptive sampling | V | Families/config/proposal counts/reference/perturbation limits; predeclared finite-stage alpha spending, not unrestricted repeated testing. |
-| Background jobs/progress/cancellation/resource bounds | V/P | Real progress/cancel/restart and bounded Windows file-sharing retries passed. Docker limits configured but execution unverified; native Windows hard RSS cap unavailable. |
+| Background jobs/progress/cancellation/resource bounds | V/P | Real progress/cancel/restart and bounded Windows file-sharing retries passed. Remote read-only Docker smoke passed with 2 GB / 2 CPU / 128 PID limits; native Windows hard RSS cap unavailable. |
 | Scaling across rows/model count/features/verification settings; lightweight defaults | V | profile_scaling.py:8prespecifiedcells×3repeats,100/300/1000rows,3/6/12features,1/3families,8/16perturbations. Tracemalloc omits native allocations; no large-scale concurrency/SLA claim. |
 
 ## Deployment, continuity, education, final acceptance (§§17–27)
 
 | Requirement | State | Evidence and final action |
 | --- | --- | --- |
-| Check authenticated modelwitness repository before create; avoid unrelated overwrite | B/I | Root owns authenticated account/access checks and current remote state. Local work never implies repository publication. |
-| Git init/config/ignore/README/license/description/topics/branches/meaningful incremental commits/remotes/pushes | V/B | Local history/config/ignore/docs exist; remote description/topics/push require verified authenticated deployment. Use actual timestamps; preserve genuine history. |
-| Pre-push tests/diff/secrets/private-data/large-file/destination review | I | Must run on exact final tree immediately before each push; earlier scans do not cover later changes automatically. |
-| GitHub Actions tests/build/frontend/Docker/dependency scan | V/B | Workflows configured; actual remote runs, accessibility and green status remain separate external evidence. |
-| Release tag/v0.1.0/notes/install/limits/results/requirements/remaining work | B/I | Prepare only after essential acceptance passes; do not call incomplete snapshot production-ready. No verified release URL yet. |
-| Docker/Compose and clean installation | V/B | Final 0.2.0 wheel/extras SDK and API smoke passed outside checkout. Real upload/train/all-format CI smoke script passed locally. No local Docker executable/daemon; image build/runtime remains unverified. |
+| Check authenticated modelwitness repository before create; avoid unrelated overwrite | V | Public ahmedabubaker137-a11y/modelwitness published through the authenticated connector; matching Git tree verified. Unrelated repositories untouched. |
+| Git init/config/ignore/README/license/description/topics/branches/meaningful incremental commits/remotes/pushes | V | Genuine local milestone history, remotes and public main publication retained, with actual dates. Repository description and explainable-ai/machine-learning topics saved and verified. |
+| Pre-push tests/diff/secrets/private-data/large-file/destination review | V | Full tests/Ruff, exact-tree diff review and Git-visible source credential/size checks recorded before final publication; ignored data/state/caches excluded. |
+| GitHub Actions tests/build/frontend/Docker/dependency scan | V | Validation 46781975558 and dependency-audit 46781975531 succeeded for exact published code bcd5069; job/step evidence saved in benchmarks/remote_acceptance.json. |
+| Release tag/v0.1.0/notes/install/limits/results/requirements/remaining work | V | Expanded package version is 0.2.0; original 0.1.0 remains a documented historical snapshot. Guarded development release requires successful CI/security for its exact source. Versioned assets and workflow evidence are linked in PROJECT_STATUS. |
+| Docker/Compose and clean installation | V | Separate 0.2.0 wheel/extras SDK/API install passed outside checkout. Remote Linux Docker image built and real upload/spawned training/model registration/JSON/HTML/PDF smoke plus all ten CPU families passed with resource limits. Compose configuration shares the tested image/settings; Compose itself was not separately invoked. |
 | Application hosting and URL | V/P | Owner-only Sites demo/import viewer successfully deployed at modelwitness-audit-viewer.ahmedabubaker137.chatgpt.site. Python backend remains local; no hosted training claim. |
 | Autonomous phases/investigate→implement→test→debug→review→deploy within authorization | V/P | Actual work and recorded failures/corrections; paid/authentication/irreversible changes still require genuine intervention. No bypass of restrictions or repeated unnecessary phase permission. |
-| Continuous QA: review sources/remove dead code/imports/deps/unfinished work; math/results/install/UI/API/container/CI/docs/commands/report verification | V/B | Current full tests/lint/core typing/build and browser integration executed; refreshed dependency scan clean. Container/remote CI/release require external execution. |
-| Preserve work, commits/status/log/architecture/algorithm/benchmarks/agents; exact resume path | V/I | Maintained files, reproducible scripts and actual Git milestones. Root updates final status/log and exact blockers. Do not mark whole project complete while acceptance items remain. |
+| Continuous QA: review sources/remove dead code/imports/deps/unfinished work; math/results/install/UI/API/container/CI/docs/commands/report verification | V/P | Full tests/lint/core typing/build, browser integration, clean install, report review and actual remote container/CI passed. Release has a separate guarded publication step; partial scientific/product scope remains explicitly listed. |
+| Preserve work, commits/status/log/architecture/algorithm/benchmarks/agents; exact resume path | V | Maintained source/docs, genuine local history bundle, separate publication history, reproducible benchmarks and evidence-linked status. |
 | Educational problem/design/statistics/decomposition/fidelity/abstention/shift/benchmarks/limits/tradeoffs/extensions | V | docs/technical-guide.md with 55 accurate questions, solved examples, Mermaid and 12 independent exercises. Updated sampler/policy/five-split explanations; genuine understanding and honest authorship emphasized. |
-| Full source/core/installable package/SDK/CLI/API/dashboard/benchmarks/notebooks/math/tests/Docker/CI/architecture/security/README/demo/status/guide/extensions | V/I | Delivered local artifacts exist. Final integrated execution, not filename existence, determines remaining acceptance. |
+| Full source/core/installable package/SDK/CLI/API/dashboard/benchmarks/notebooks/math/tests/Docker/CI/architecture/security/README/demo/status/guide/extensions | V | Source and delivery artifacts backed by local, clean-install, browser and remote execution evidence; this crosswalk discloses narrowed capabilities. |
 | Real dataset upload, trained models/selection/explanation/disagreement/UQ/verification/abstention/fidelity/robustness/fairness/drift/CF/findings/reports | V | Real browser upload/train/results/export and full API suite passed, with actual four-public-dataset SDK experiments and new monitoring/model/review routes. |
-| Test results, installation commands, known limits/future work and honest final review | V/P | 148 Python tests and six genuine browser cases passed; statistical-core MyPy and frontend build passed. External acceptance remains explicitly uncompleted. |
-| All acceptance criteria including Docker, clean install, authorized GitHub, verified CI, UI/backend integration | B/I | Whole-project completion remains false until every essential external/integration gate has actual evidence, or explicitly reported as uncompleted within environment limits. |
+| Test results, installation commands, known limits/future work and honest final review | V/P | 150 local Python tests and six actual browser cases passed; statistical-core MyPy and frontend build passed. Remote Python 3.11–3.13, browser, Docker and security workflows succeeded. |
+| All acceptance criteria including Docker, clean install, authorized GitHub, verified CI, UI/backend integration | V/P | Those essential execution gates are observed. Release publication is tracked in status. P/C rows remain disclosed scope boundaries; no universal scientific or production certification follows. |
 
 ## Review priorities
 
-Before publication: preserve the passed API/auth/job/model/monitoring, statistical,
-mixed-attribution/Integrated Gradients, wheel/extras, browser and report checks.
-Verify container execution and the exact GitHub destination/CI/release when the
-dedicated repository is available. Synchronize the final small viewer revision
-when Sites issues a credential valid on the execution clock. Reconcile this ledger
-with actual new evidence. No checklist entry authorizes a
-statistical, safety, privacy, fairness, scale, or deployment claim beyond its scope.
+Preserve the passed statistical, API/auth/job/model/monitoring, mixed attribution,
+wheel, browser, report and container checks. Re-run applicable checks for future
+source changes and retain exact-source remote workflow evidence for each release.
+The P/C rows above identify future work and explicit scope boundaries; no checklist
+entry establishes causal truth, production safety, fairness or regulatory approval.

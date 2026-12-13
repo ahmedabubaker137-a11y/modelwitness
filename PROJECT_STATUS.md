@@ -1,10 +1,11 @@
 # Project status
 
-Development snapshot **0.2.0**, December 1, 2026. The local SDK, API and dashboard
-have substantially expanded and passed the checks below. Whole-project acceptance
-is still open because GitHub publication, remote CI/release and container execution
-have not been observed. [REQUIREMENTS.md](REQUIREMENTS.md) maps the full request to
-evidence and boundaries; this is not a production-readiness claim.
+Development snapshot **0.2.0**, acceptance record updated December 13, 2026.
+The SDK, API, dashboard, public source and remote validation are verified below.
+Versioned assets and release-run evidence are on the [0.2.0 release page](https://github.com/ahmedabubaker137-a11y/modelwitness/releases/tag/v0.2.0).
+[REQUIREMENTS.md](REQUIREMENTS.md)
+maps the full request to evidence, partial features and deliberate boundaries.
+This is a development release, not a production-readiness claim.
 
 ## Implemented and exercised
 
@@ -36,7 +37,7 @@ evidence and boundaries; this is not a production-readiness claim.
 
 | Check | Observed outcome |
 | --- | --- |
-| Complete Python suite | **148 passed**, 67.29 seconds on the final source; background-thread exceptions treated as errors |
+| Complete Python suite | **150 passed**, final local rerun 78.93 seconds; background-thread exceptions treated as errors. Remote Python 3.11, 3.12 and 3.13 jobs also passed |
 | Warnings | Starlette/httpx deprecation; SciPy KS exact calculation fell back to its asymptotic method in one controlled test |
 | Ruff | All reported import-order issues fixed; final check clean |
 | MyPy | Passed for the two configured statistical-core files; whole-package typing is not claimed |
@@ -46,7 +47,7 @@ evidence and boundaries; this is not a production-readiness claim.
 | ONNX | Reviewed logistic/RF/ExtraTrees round trips matched within 2e-5 using the official reference evaluator |
 | Python dependencies | Final installed-environment pip-audit reported no known vulnerabilities; unpublished local package skipped |
 | Package | 0.2.0 wheel/sdist built; separate environment installed wheel with web/report/Parquet/explain/interchange extras, executed SDK verification and returned API health 200 outside the checkout |
-| Container smoke script | Actual local upload, spawned worker, model registration and JSON/HTML/PDF export passed; this verifies the script/API flow, not Docker execution |
+| Container runtime | GitHub Linux image build passed; real read-only container upload, spawned worker, model registration and JSON/HTML/PDF export passed with 2 GB / 2 CPU / 128 PID limits. All ten CPU model factories ran in the image |
 | Frontend dependencies | Production dependency audit reported no known vulnerabilities |
 | Report and screenshot | Full 22-page refreshed PDF rendered; every page visually inspected; genuine dashboard screenshot captured |
 
@@ -59,27 +60,34 @@ read retries; real restart recovery and sharing-regression tests passed.
 
 The **private audit viewer is deployed** at
 [modelwitness-audit-viewer.ahmedabubaker137.chatgpt.site](https://modelwitness-audit-viewer.ahmedabubaker137.chatgpt.site).
-Sites returned a successful deployment, `appgdep_6b0dd86aa6b48191b3c2eaa456fd29ec`.
+Sites returned a successful updated deployment, `appgdep_6b1e8fe3c46c8191b6992291df3e203d`,
+from source `63aae7835be9b3de9647ece6018e42b001cd4ddc`.
 It hosts the recorded demo and JSON-import viewer. Python training, authenticated
 inference and dataset storage run locally; a hosted Python backend is not claimed.
 Access remains restricted to the owner.
 
-A final source correction uses the recorded demo timestamp instead of a hardcoded
-date. The existing deployed viewer remains available; synchronizing this last small
-revision was blocked because the fresh Sites credential was already expired
-relative to the execution clock. No clock or expiry bypass was used.
+The final viewer source reads the recorded demo timestamp rather than a hardcoded
+date; its deployment result is recorded in benchmarks/acceptance_results.json.
 
-The connected GitHub account is `ahmedabubaker137-a11y`. A dedicated `modelwitness`
-repository was still unavailable on the latest check. The connector cannot create
-repositories, and CLI device authorization timed out despite user-reported approvals.
-No usable CLI credential was saved. A request to create the dedicated public
-repository initialized with a README is pending; unrelated repositories are untouched.
-After it exists, source publication, actual Actions results, Docker execution and
-a verified release remain required. Local commits and archives are not a remote release.
+Public source: [ahmedabubaker137-a11y/modelwitness](https://github.com/ahmedabubaker137-a11y/modelwitness).
+The published code commit `bcd5069b2cdc629fc3f78750714d76b7f039f670` has the exact
+same Git tree as the corresponding original local development commit. Genuine local
+history is retained separately from the connector-created publication history.
 
-Docker/Compose configuration and CI jobs exist. No local Docker executable or
-daemon is available, so actual container behavior must be verified on a Docker host.
-No green remote workflow, release tag or public source URL is asserted.
+Observed remote checks for that source:
+
+- [Validation](https://github.com/ahmedabubaker137-a11y/modelwitness/actions/runs/46781975558):
+  Python 3.11/3.12/3.13 tests, Ruff, configured MyPy, package builds and CLI; frontend
+  production build and six real browser cases; Docker build, real API smoke and
+  all ten CPU factories. Every job completed successfully.
+- [Dependency audit](https://github.com/ahmedabubaker137-a11y/modelwitness/actions/runs/46781975531):
+  installed Python extras and production frontend advisory scans passed.
+
+The initial Python 3.11 run exposed a test double missing SSLContext properties;
+the fixture was corrected and all versions passed. Production TLS verification was
+unchanged. Structured job/step evidence is in benchmarks/remote_acceptance.json.
+The release workflow requires successful validation and security runs for its exact
+selected source before publishing a versioned development release.
 
 ## Scientific and deployment boundaries
 
@@ -95,7 +103,8 @@ models, unrestricted categorical ONNX exchange, multiclass/regression contracts,
 distributed workers, encryption-at-rest management and a production SLA are outside
 this snapshot. Native ONNX Runtime could not load its Windows DLL here; the official
 ONNX reference evaluator was genuinely tested as the documented fallback. Native
-Windows jobs lack a hard process memory quota; container limits remain unverified.
+Windows jobs lack a hard process memory quota; the documented container limits were
+used in the successful remote smoke run, not stress-tested as a denial-of-service guarantee.
 
 Public benchmark scope is small, with capped rows and descriptive audited subsets.
 Real explanation correctness is unknown. No superiority or exhaustive discovery
@@ -106,7 +115,7 @@ stated assumptions and limitations.
 
 Work in this directory, run `python -m pytest`, `ruff check .`, `python -m mypy`,
 the frontend build/browser suite and `python -m build`. Use the exact current tree.
-Verify the dedicated GitHub destination, publish only reviewed source/evidence,
-observe Python/frontend/security/container workflows, then create a release with
-the recorded limitations. Do not mark whole-project acceptance complete before
-these external outcomes exist.
+Publish only reviewed source/evidence, observe Python/frontend/security/container
+workflows for the selected release source, and preserve the recorded limitations.
+The requirement crosswalk remains authoritative for partial or excluded capabilities;
+a successful development release does not turn those into production guarantees.
