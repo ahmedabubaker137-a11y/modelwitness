@@ -1,6 +1,7 @@
 "use client";
 
 import { isValidElement } from "react";
+import ProbabilityChart from "./probability-chart";
 
 type Json = Record<string, any>;
 const pct = (v: unknown) =>
@@ -142,8 +143,7 @@ export function StressEvidence({ value }: { value?: Json }) {
           num(v.mean_magnitude_rank_correlation),
         ])}
       />
-      <Bars
-        label="Observed prediction change rate"
+      <ProbabilityChart
         items={entries
           .filter(([, v]) => typeof v.decision_change_rate === "number")
           .map(([name, v]) => ({
@@ -234,6 +234,29 @@ export function FairnessEvidence({
             g.n_audited,
             pct(g.formal_verification_coverage),
             pct(g.empirical_support_coverage),
+          ])}
+        />
+      ) : null}
+      {groups?.length ? (
+        <DataTable
+          caption="Group explanation uncertainty"
+          heads={[
+            "Group",
+            "Formal coverage interval",
+            "Empirical coverage interval",
+            "Sample assessment",
+          ]}
+          rows={groups.map((group) => [
+            group.group,
+            Array.isArray(group.formal_coverage_interval)
+              ? group.formal_coverage_interval.map(pct).join(" – ")
+              : "Unavailable",
+            Array.isArray(group.empirical_coverage_interval)
+              ? group.empirical_coverage_interval.map(pct).join(" – ")
+              : "Unavailable",
+            group.small_sample
+              ? "Small sample"
+              : "Inspect interval and cohort selection",
           ])}
         />
       ) : null}

@@ -1,0 +1,26 @@
+{
+  "services": [
+    {
+      "type": "web",
+      "name": "modelwitness",
+      "runtime": "docker",
+      "repo": "https://github.com/ahmedabubaker137-a11y/modelwitness",
+      "branch": "main",
+      "dockerfilePath": "./Dockerfile",
+      "dockerContext": ".",
+      "plan": "1c-2g",
+      "numInstances": 1,
+      "autoDeployTrigger": "checksPass",
+      "healthCheckPath": "/health",
+      "disk": {"name": "modelwitness-state", "mountPath": "/data", "sizeGB": 1},
+      "envVars": [
+        {"key": "PORT", "value": "8000"},
+        {"key": "MODELWITNESS_STATE", "value": "/data"},
+        {"key": "MODELWITNESS_SECURE_COOKIES", "value": "true"},
+        {"key": "MODELWITNESS_ADMIN_USER", "value": "owner"},
+        {"key": "MODELWITNESS_ADMIN_PASSWORD", "generateValue": true},
+        {"key": "MODELWITNESS_API_KEY", "generateValue": true}
+      ]
+    }
+  ]
+}

@@ -41,15 +41,14 @@ def read_json_retry(path):
 def _worker_limits():
     os.environ['OMP_NUM_THREADS'] = '1'
     os.environ['OPENBLAS_NUM_THREADS'] = '1'
-    for name in ('MODELWITNESS_API_KEY', 'MODELWITNESS_ADMIN_PASSWORD'):
+    for name in [name for name in os.environ if name in ('MODELWITNESS_API_KEY', 'MODELWITNESS_ADMIN_PASSWORD', 'MODELWITNESS_ENDPOINTS')
+                 or name.startswith('MODELWITNESS_ENDPOINT_')]:
         os.environ.pop(name, None)
-    if os.name == 'posix':
-        import resource
-        resource.setrlimit(resource.RLIMIT_AS, (3*1024**3, 3*1024**3))
+    from .execution_limits import apply_memory_limit
+    return apply_memory_limit()
 
 
 def run_job(state, identifier, operation, params):
-    _worker_limits()
     state = Path(state)
     directory = state / 'jobs' / identifier
     directory.mkdir(exist_ok=True)
@@ -58,6 +57,7 @@ def run_job(state, identifier, operation, params):
         atomic_json(directory / 'progress.json', {'phase': phase, 'progress': fraction})
 
     try:
+        execution_limits = _worker_limits()
         import numpy as np
         import pandas as pd
 
@@ -130,7 +130,7 @@ def run_job(state, identifier, operation, params):
             if group_columns:
                 values = source[group_columns].iloc[auditor.split_indices_['test']].fillna('<missing>').astype(str)
                 groups = values.iloc[:, 0].tolist() if len(group_columns) == 1 else list(values.itertuples(index=False, name=None))
-            result = assemble_audit_report(auditor, groups=groups, max_verifications=4,
+            result = assemble_audit_report(auditor, groups=groups, max_verifications=params.get('cohort_audit_cases', 20),
                                             stress_severity=params.get('severity', .1))
             result['cohort_verifications'] = result['verification']
             sample = X.iloc[[params.get('row', 0)]]
@@ -178,9 +178,21 @@ def run_job(state, identifier, operation, params):
             try:
                 result['stress_test'] = auditor.stress_test(y=np.asarray(auditor.classes_)[auditor.y_test_],
                     severity=params.get('severity', .1), immutable=params.get('immutable', ()),
-                    bounds=params.get('bounds'), categorical=params.get('categorical'), dependencies=dependencies)
+                    bounds=params.get('bounds'), categorical=params.get('categorical'), dependencies=dependencies,
+                    actions=params.get('actions'))
             except ValueError:
                 result['stress_test'] = {'status': 'unavailable', 'reason': 'Evaluation cohort is incompatible with supplied feasibility constraints'}
+            if operation == 'stress':
+                from .interventions import InterventionPlan
+                progress('running_intervention_plan', .8)
+                cases = params.get('intervention_cases', 8)
+                result['stress_test'] = auditor.intervention_test(
+                    plan=InterventionPlan(kinds=tuple(params.get('stress_interventions', ['input'])),
+                        repeats=params.get('intervention_repeats', 2), max_cases=cases,
+                        verification_cases=min(4, cases), seed=params.get('seed', 42)+714),
+                    severity=params.get('severity', .1), immutable=params.get('immutable', ()),
+                    bounds=params.get('bounds'), categorical=params.get('categorical'), dependencies=dependencies,
+                    actions=params.get('actions'))
             result['configured_constraints'] = {key: params.get(key) for key in ('immutable', 'bounds', 'actions', 'categorical', 'dependencies')}
             result['monitoring'] = {'comparison': 'training reference versus held-out sample; single window', 'drift': result['drift']}
             result['row'], result['seed'], result['operation'] = params.get('row', 0), params.get('seed', 42), operation
@@ -206,6 +218,7 @@ def run_job(state, identifier, operation, params):
                     exports.append({'id': model_id, 'name': record['name'], 'path': None, 'sha256': None,
                                     'metadata': {**metadata, 'export_status': 'unavailable', 'reason': type(exc).__name__}})
             result['_model_exports'] = exports
+        result['execution_limits'] = execution_limits
         progress('completed', 1.)
         atomic_json(directory / 'result.json', result)
     except Exception as exc:  # noqa: BLE001 - redact all worker-boundary failures
@@ -214,8 +227,8 @@ def run_job(state, identifier, operation, params):
 
 
 def predict_worker(path, digest, rows, result_path):
-    _worker_limits()
     try:
+        _worker_limits()
         from .model_io import load_onnx
         model = load_onnx(path, trusted_sha256=digest, backend='reference')
         atomic_json(result_path, {'probabilities': model.predict_proba(rows).tolist(),
@@ -297,8 +310,11 @@ class JobManager:
                     db.execute('INSERT OR IGNORE INTO reviews VALUES (?,?,?,?,?,?)',
                                (identifier, row['owner'], 'pending', '', None, now()))
         self._cleanup_pending(identifier)
-        self.process.join(timeout=1)
-        self.process.close()
+        process = self.process
+        if process is None:
+            raise RuntimeError('Worker completion requires an active process')
+        process.join(timeout=1)
+        process.close()
         self.process, self.active_id = None, None
 
     def _cleanup_pending(self, identifier):

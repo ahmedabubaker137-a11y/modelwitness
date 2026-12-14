@@ -151,7 +151,7 @@ def pdp_ice(predict_proba, X, feature, *, grid=None, grid_size=20):
         raise ValueError('Use <=1000 rows and an existing numerical feature')
     if not 2 <= grid_size <= 100:
         raise ValueError('grid_size must be between 2 and 100')
-    grid = np.asarray(grid if grid is not None else np.linspace(*X[feature].quantile([.05, .95]), grid_size), float)
+    grid = np.asarray(grid if grid is not None else np.linspace(float(X[feature].quantile(.05)), float(X[feature].quantile(.95)), grid_size), float)
     if grid.ndim != 1 or not 1 <= len(grid) <= 100 or not np.isfinite(grid).all():
         raise ValueError('Provide 1..100 finite grid values')
     predict = _probability_function(predict_proba, X.columns)

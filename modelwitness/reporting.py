@@ -2,12 +2,14 @@
 
 import hashlib
 import json
+import math
 import platform
 from dataclasses import asdict
 from datetime import UTC, datetime
 from html import escape
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -70,17 +72,20 @@ def assemble_audit_report(
         seed=auditor.random_state,
         repeats=199,
     )
-    fairness = (
-        auditor.evaluate_fairness(frame, y, groups)
+    fairness: dict[str, Any] = (
+        auditor.evaluate_fairness(frame, y, groups, alpha=1-auditor.config.confidence_level)
         if y is not None and groups is not None
         else {
             "status": "unavailable",
             "reason": "Both evaluation labels and protected-group labels are required",
         }
     )
-    group_evidence = []
+    group_evidence: list[dict[str, Any]] = []
     if groups is not None:
+        from .stats import binomial_bounds
         sample_groups = list(groups)[: len(verifications)]
+        group_count = len(set(sample_groups))
+        family_alpha = 1-auditor.config.confidence_level
         for group in dict.fromkeys(sample_groups):
             indices = [i for i, g in enumerate(sample_groups) if g == group]
             feature_names = [f["feature"] for f in verifications[0]["features"]]
@@ -88,8 +93,14 @@ def assemble_audit_report(
                 {
                     "group": str(group),
                     "n_audited": len(indices),
+                    "small_sample": len(indices) < 20,
+                    "confidence_level": auditor.config.confidence_level,
                     "formal_verification_coverage": float(np.mean([verified[i] for i in indices])),
                     "empirical_support_coverage": float(np.mean([supported[i] for i in indices])),
+                    "formal_coverage_count": sum(verified[i] for i in indices),
+                    "empirical_coverage_count": sum(supported[i] for i in indices),
+                    "formal_coverage_interval": list(binomial_bounds(sum(verified[i] for i in indices), len(indices), family_alpha/(2*group_count))),
+                    "empirical_coverage_interval": list(binomial_bounds(sum(supported[i] for i in indices), len(indices), family_alpha/(2*group_count))),
                     "feature_mean_model_support": {
                         feature: float(
                             np.mean(
@@ -106,8 +117,20 @@ def assemble_audit_report(
                         for feature in feature_names
                     },
                     "scope": "Descriptive first-row audit subset; not a population fairness guarantee",
+                    "interval_scope": "Simultaneous exact group coverage intervals require independent identically distributed cases within each group; convenience/stratified evaluation subsets remain descriptive",
                 }
             )
+            evidence = group_evidence[-1]
+            radius = math.sqrt(math.log(2*group_count*len(feature_names)/family_alpha)/(2*len(indices)))
+            evidence['feature_mean_model_support_interval'] = {
+                feature: [max(0., mean-radius), min(1., mean+radius)]
+                for feature, mean in evidence['feature_mean_model_support'].items()}
+            evidence['support_interval_scope'] = 'Simultaneous bounded-mean Hoeffding intervals under independent cases; not confidence over the theoretical model class'
+        if truth is not None:
+            from .analytics import fairness_report
+            fairness['explanation_coverage'] = fairness_report(truth[:len(verifications)],
+                auditor.deployed_model_.predict(sample), sample_groups, coverage=supported, alpha=family_alpha)
+            fairness['explanation_coverage']['selection'] = 'Same explicitly selected audit subset as group explanation reliability'
     counterfactuals = []
     for i in range(min(3, len(sample))):
         try:
@@ -454,7 +477,7 @@ def write_report(report, output_path, format=None):
                     ],
                     [50, 64, 89, 89, 62, 157],
                 )
-                grouped_reasons = {}
+                grouped_reasons: dict[str, list[str]] = {}
                 for feature in features:
                     for reason in feature.get("reasons", []):
                         grouped_reasons.setdefault(reason, []).append(str(feature.get("feature")))

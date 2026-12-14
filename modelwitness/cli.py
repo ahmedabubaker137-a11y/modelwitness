@@ -50,6 +50,9 @@ def main(argv=None):
     parser.add_argument('--draws',type=int,default=100)
     parser.add_argument('--stages',default='30,100')
     parser.add_argument('--severity',type=float,default=.1)
+    parser.add_argument('--interventions', help='Comma-separated input,retraining,hyperparameters,reference,method,temporal')
+    parser.add_argument('--intervention-repeats', type=int, default=2)
+    parser.add_argument('--intervention-cases', type=int, default=8)
     parser.add_argument('--username')
     parser.add_argument('--role',choices=['viewer','auditor','admin'],default='auditor')
     parser.add_argument('--password-stdin',action='store_true')
@@ -183,7 +186,13 @@ def main(argv=None):
         policy=auditor.calibrate_policy(**config)
         result={'calibration':policy.calibration_,'evaluation':policy.verify(auditor.X_test_.head(5))}
     elif args.command=='stress':
-        result=auditor.stress_test(severity=args.severity,**config)
+        if args.interventions:
+            from .interventions import InterventionPlan
+            result=auditor.intervention_test(plan=InterventionPlan(kinds=tuple(args.interventions.split(',')),
+                repeats=args.intervention_repeats, max_cases=args.intervention_cases,
+                verification_cases=min(4, args.intervention_cases), seed=args.seed+714), severity=args.severity, **config)
+        else:
+            result=auditor.stress_test(severity=args.severity,**config)
     elif args.command=='counterfactual':
         result=auditor.counterfactual(sample,**config)
     elif args.command=='fairness':

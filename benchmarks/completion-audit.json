@@ -1,0 +1,2537 @@
+{
+  "title": "ModelWitness audit",
+  "algorithm": "ERE-0.1",
+  "experiment_id": "8a34995c25b24d62aee97b78a954e889",
+  "timestamp": "2026-12-14T00:16:41.395551+00:00",
+  "dataset_sha256": "529dfac2a211b60ca2ea6c40e0a89e07e87866f35d399e036fccb975b4e04ee8",
+  "evaluation_sha256": "e468db778b43a2d6a965fc363bfbec0a0a34b4a24cb4ec1691db33303d6fd89c",
+  "dataset": {
+    "evaluation_rows": 12,
+    "features": 4,
+    "training_quality": {
+      "rows": 400,
+      "columns": [
+        {
+          "name": "signal_a",
+          "kind": "numerical",
+          "missing": 0,
+          "unique": 400,
+          "iqr_outliers": 10
+        },
+        {
+          "name": "signal_b",
+          "kind": "numerical",
+          "missing": 0,
+          "unique": 400,
+          "iqr_outliers": 1
+        },
+        {
+          "name": "noise",
+          "kind": "numerical",
+          "missing": 0,
+          "unique": 400,
+          "iqr_outliers": 3
+        },
+        {
+          "name": "context",
+          "kind": "numerical",
+          "missing": 0,
+          "unique": 400,
+          "iqr_outliers": 2
+        }
+      ],
+      "duplicate_rows": 0,
+      "warnings": [],
+      "version_sha256": "ce96f8354f5d8a7886c3a05c6f8132e7162057a0dbc31da3e47fd8fb3793524d",
+      "limitations": [
+        "Heuristic leakage warnings cannot detect every semantic or temporal leakage path"
+      ],
+      "class_counts": {
+        "0": 204,
+        "1": 196
+      },
+      "minority_fraction": 0.49
+    }
+  },
+  "provenance": {
+    "seed": 81,
+    "algorithm_config": {
+      "confidence_level": 0.95,
+      "reliability_threshold": 0.8,
+      "top_k": 2,
+      "min_models": 3,
+      "robustness_threshold": 0.8,
+      "fidelity_threshold": 0.01,
+      "temporal_threshold": 0.8
+    },
+    "performance_tolerance": 0.02,
+    "preprocessing": {
+      "numeric_imputation": "median",
+      "scale_numeric": true,
+      "categorical_imputation": "most_frequent",
+      "categorical_fill_value": "<missing>"
+    },
+    "training_diagnostics": {
+      "requested_models": [
+        "logistic",
+        "extra_trees"
+      ],
+      "active_models": [
+        "logistic",
+        "extra_trees"
+      ],
+      "skipped_models": [],
+      "training_rows": 400,
+      "estimated_encoded_features": 4,
+      "estimated_train_cells": 1600,
+      "largest_partition_dense_cells": 1600,
+      "max_dense_cells": 10000000,
+      "svm_max_train_rows": 5000,
+      "scope": "Conservative float64 dense preprocessing element budget; native model memory is additional"
+    },
+    "packages": {
+      "modelwitness": "0.3.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1"
+    },
+    "python": "3.12.14",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "model_versions": [
+      {
+        "name": "logistic",
+        "model_version_sha256": "e2d377fb211a93af15c0a5b8ee428e3b697c53e100bc2629273ccc91094e3da7",
+        "version_scope": "Configuration and dataset fingerprint, not a serialized learned-parameter digest",
+        "parameters": "{\"memory\": null, \"model\": \"LogisticRegression(max_iter=1000, random_state=81)\", \"model__C\": 1.0, \"model__class_weight\": null, \"model__dual\": false, \"model__fit_intercept\": true, \"model__intercept_scaling\": 1, \"model__l1_ratio\": 0.0, \"model__max_iter\": 1000, \"model__n_jobs\": null, \"model__penalty\": \"deprecated\", \"model__random_state\": 81, \"model__solver\": \"lbfgs\", \"model__tol\": 0.0001, \"model__verbose\": 0, \"model__warm_start\": false, \"preprocess\": \"ColumnTransformer(transformers=[('numeric',\\n                                 Pipeline(steps=[('impute',\\n                                                  SimpleImputer(strategy='median')),\\n                                                 ('scale', StandardScaler())]),\\n                                 ['signal_a', 'signal_b', 'noise', 'context'])])\", \"preprocess__n_jobs\": null, \"preprocess__numeric\": \"Pipeline(steps=[('impute', SimpleImputer(strategy='median')),\\n                ('scale', StandardScaler())])\", \"preprocess__numeric__impute\": \"SimpleImputer(strategy='median')\", \"preprocess__numeric__impute__add_indicator\": false, \"preprocess__numeric__impute__copy\": true, \"preprocess__numeric__impute__fill_value\": null, \"preprocess__numeric__impute__keep_empty_features\": false, \"preprocess__numeric__impute__missing_values\": NaN, \"preprocess__numeric__impute__strategy\": \"median\", \"preprocess__numeric__memory\": null, \"preprocess__numeric__scale\": \"StandardScaler()\", \"preprocess__numeric__scale__copy\": true, \"preprocess__numeric__scale__with_mean\": true, \"preprocess__numeric__scale__with_std\": true, \"preprocess__numeric__steps\": [[\"impute\", \"SimpleImputer(strategy='median')\"], [\"scale\", \"StandardScaler()\"]], \"preprocess__numeric__transform_input\": null, \"preprocess__numeric__verbose\": false, \"preprocess__remainder\": \"drop\", \"preprocess__sparse_threshold\": 0.3, \"preprocess__transformer_weights\": null, \"preprocess__transformers\": [[\"numeric\", \"Pipeline(steps=[('impute', SimpleImputer(strategy='median')),\\n                ('scale', StandardScaler())])\", [\"signal_a\", \"signal_b\", \"noise\", \"context\"]]], \"preprocess__verbose\": false, \"preprocess__verbose_feature_names_out\": true, \"steps\": [[\"preprocess\", \"ColumnTransformer(transformers=[('numeric',\\n                                 Pipeline(steps=[('impute',\\n                                                  SimpleImputer(strategy='median')),\\n                                                 ('scale', StandardScaler())]),\\n                                 ['signal_a', 'signal_b', 'noise', 'context'])])\"], [\"model\", \"LogisticRegression(max_iter=1000, random_state=81)\"]], \"transform_input\": null, \"verbose\": false}",
+        "probability_calibrated": true
+      },
+      {
+        "name": "extra_trees",
+        "model_version_sha256": "05df44a6cfc7976b6d326ec7fefd33e8fbcdb7b3b025674bd8281f21d80306ab",
+        "version_scope": "Configuration and dataset fingerprint, not a serialized learned-parameter digest",
+        "parameters": "{\"memory\": null, \"model\": \"ExtraTreesClassifier(min_samples_leaf=3, n_estimators=30, n_jobs=1,\\n                     random_state=81)\", \"model__bootstrap\": false, \"model__ccp_alpha\": 0.0, \"model__class_weight\": null, \"model__criterion\": \"gini\", \"model__max_depth\": null, \"model__max_features\": \"sqrt\", \"model__max_leaf_nodes\": null, \"model__max_samples\": null, \"model__min_impurity_decrease\": 0.0, \"model__min_samples_leaf\": 3, \"model__min_samples_split\": 2, \"model__min_weight_fraction_leaf\": 0.0, \"model__monotonic_cst\": null, \"model__n_estimators\": 30, \"model__n_jobs\": 1, \"model__oob_score\": false, \"model__random_state\": 81, \"model__verbose\": 0, \"model__warm_start\": false, \"preprocess\": \"ColumnTransformer(transformers=[('numeric',\\n                                 Pipeline(steps=[('impute',\\n                                                  SimpleImputer(strategy='median')),\\n                                                 ('scale', StandardScaler())]),\\n                                 ['signal_a', 'signal_b', 'noise', 'context'])])\", \"preprocess__n_jobs\": null, \"preprocess__numeric\": \"Pipeline(steps=[('impute', SimpleImputer(strategy='median')),\\n                ('scale', StandardScaler())])\", \"preprocess__numeric__impute\": \"SimpleImputer(strategy='median')\", \"preprocess__numeric__impute__add_indicator\": false, \"preprocess__numeric__impute__copy\": true, \"preprocess__numeric__impute__fill_value\": null, \"preprocess__numeric__impute__keep_empty_features\": false, \"preprocess__numeric__impute__missing_values\": NaN, \"preprocess__numeric__impute__strategy\": \"median\", \"preprocess__numeric__memory\": null, \"preprocess__numeric__scale\": \"StandardScaler()\", \"preprocess__numeric__scale__copy\": true, \"preprocess__numeric__scale__with_mean\": true, \"preprocess__numeric__scale__with_std\": true, \"preprocess__numeric__steps\": [[\"impute\", \"SimpleImputer(strategy='median')\"], [\"scale\", \"StandardScaler()\"]], \"preprocess__numeric__transform_input\": null, \"preprocess__numeric__verbose\": false, \"preprocess__remainder\": \"drop\", \"preprocess__sparse_threshold\": 0.3, \"preprocess__transformer_weights\": null, \"preprocess__transformers\": [[\"numeric\", \"Pipeline(steps=[('impute', SimpleImputer(strategy='median')),\\n                ('scale', StandardScaler())])\", [\"signal_a\", \"signal_b\", \"noise\", \"context\"]]], \"preprocess__verbose\": false, \"preprocess__verbose_feature_names_out\": true, \"steps\": [[\"preprocess\", \"ColumnTransformer(transformers=[('numeric',\\n                                 Pipeline(steps=[('impute',\\n                                                  SimpleImputer(strategy='median')),\\n                                                 ('scale', StandardScaler())]),\\n                                 ['signal_a', 'signal_b', 'noise', 'context'])])\"], [\"model\", \"ExtraTreesClassifier(min_samples_leaf=3, n_estimators=30, n_jobs=1,\\n                     random_state=81)\"]], \"transform_input\": null, \"verbose\": false}",
+        "probability_calibrated": true
+      }
+    ]
+  },
+  "performance": {
+    "logistic": {
+      "accuracy": 0.6666666666666666,
+      "auroc": 0.7428571428571429,
+      "precision": 0.7142857142857143,
+      "recall": 0.7142857142857143,
+      "f1": 0.7142857142857143,
+      "brier": 0.19318855424659734,
+      "log_loss": 0.5959511888061139
+    },
+    "extra_trees": {
+      "accuracy": 0.8333333333333334,
+      "auroc": 0.8,
+      "precision": 0.7777777777777778,
+      "recall": 1.0,
+      "f1": 0.875,
+      "brier": 0.13739999840854758,
+      "log_loss": 0.456000941223617
+    }
+  },
+  "models": [
+    {
+      "name": "logistic",
+      "validation": {
+        "accuracy": 0.725,
+        "auroc": 0.7952180872348941,
+        "precision": 0.7529411764705882,
+        "recall": 0.6530612244897959,
+        "f1": 0.6994535519125683,
+        "brier": 0.19063921871623812,
+        "log_loss": 0.5831193163805974
+      },
+      "cross_validation": null,
+      "eligible": true,
+      "deployed": true
+    },
+    {
+      "name": "extra_trees",
+      "validation": {
+        "accuracy": 0.71,
+        "auroc": 0.779811924769908,
+        "precision": 0.7083333333333334,
+        "recall": 0.6938775510204082,
+        "f1": 0.7010309278350515,
+        "brier": 0.19765124596617314,
+        "log_loss": 0.5991629583747549
+      },
+      "cross_validation": null,
+      "eligible": true,
+      "deployed": false
+    }
+  ],
+  "explanations": {
+    "method": "marginal_feature_replacement",
+    "scale": "P(class=1)",
+    "class_1": 1,
+    "model": "logistic",
+    "features": [
+      "signal_a",
+      "signal_b",
+      "noise",
+      "context"
+    ],
+    "attributions": [
+      [
+        -0.23395362688563326,
+        -0.18208866324311013,
+        -0.01733967738686415,
+        0.0019358156784949343
+      ],
+      [
+        -0.24264715741883525,
+        -0.439850684572201,
+        -0.035050671898495145,
+        -8.101981664807023e-05
+      ],
+      [
+        0.022628824602090036,
+        0.07673911723542914,
+        0.012404024648574818,
+        -0.002128342702627073
+      ],
+      [
+        -0.223015650148785,
+        0.11836949477284109,
+        -0.025708095049182367,
+        -0.0008681520823884403
+      ],
+      [
+        0.2643228924632228,
+        0.0249141354279816,
+        0.028762089167207683,
+        -0.00017992637951846913
+      ],
+      [
+        -0.08154488422486483,
+        0.35171132020323637,
+        -0.015814050525676415,
+        0.0019293436081508908
+      ]
+    ],
+    "global_importance": [
+      {
+        "feature": "signal_b",
+        "importance": 0.19894556924246656
+      },
+      {
+        "feature": "signal_a",
+        "importance": 0.17801883929057186
+      },
+      {
+        "feature": "noise",
+        "importance": 0.022513101446000095
+      },
+      {
+        "feature": "context",
+        "importance": 0.0011871000446379797
+      }
+    ],
+    "scope": "global importance averages only the supplied rows",
+    "limitations": [
+      "Marginal replacement may be off-manifold and is not causal or additive SHAP"
+    ]
+  },
+  "verification": [
+    {
+      "algorithm": "ERE-0.1",
+      "status": "insufficient_evidence",
+      "inference": "empirical",
+      "eligible_agreeing_models": 1,
+      "models_total": 2,
+      "perturbation_draws": 4,
+      "features": [
+        {
+          "feature": "signal_a",
+          "attribution": -0.23395362688563326,
+          "direction": -1,
+          "model_support": 1.0,
+          "model_successes": 1,
+          "model_lower_bound": null,
+          "perturbation_support": 1.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": 0.24385605854883624,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable"
+          ]
+        },
+        {
+          "feature": "signal_b",
+          "attribution": -0.18208866324311013,
+          "direction": -1,
+          "model_support": 1.0,
+          "model_successes": 1,
+          "model_lower_bound": null,
+          "perturbation_support": 1.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": -0.23156314613075235,
+          "fidelity_pass": true,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "too few eligible decision-agreeing models"
+          ]
+        },
+        {
+          "feature": "noise",
+          "attribution": -0.01733967738686415,
+          "direction": -1,
+          "model_support": 0.0,
+          "model_successes": 0,
+          "model_lower_bound": null,
+          "perturbation_support": 0.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": -0.09741739187358961,
+          "fidelity_pass": true,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "not a nonzero deployed top-k reason",
+            "too few eligible decision-agreeing models",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        },
+        {
+          "feature": "context",
+          "attribution": 0.0019358156784949343,
+          "direction": 1,
+          "model_support": 0.0,
+          "model_successes": 0,
+          "model_lower_bound": null,
+          "perturbation_support": 0.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": 0.0006972886801106526,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "not a nonzero deployed top-k reason",
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        }
+      ],
+      "verified_reasons": [],
+      "empirically_supported_reasons": [],
+      "unverified_reasons": [
+        "signal_a",
+        "signal_b",
+        "noise",
+        "context"
+      ],
+      "summary_score": 50.0,
+      "score_is_probability": false,
+      "rank_correlation": 1.0,
+      "direction_agreement": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "shifted": false,
+      "temporal_evidence_available": false,
+      "human_review_recommended": true,
+      "config": {
+        "confidence_level": 0.95,
+        "reliability_threshold": 0.8,
+        "top_k": 2,
+        "min_models": 3,
+        "robustness_threshold": 0.8,
+        "fidelity_threshold": 0.01,
+        "temporal_threshold": 0.8
+      },
+      "sampling_contract": null,
+      "assumptions": [
+        "Compatible feature definitions, probability scale and reference distribution",
+        "iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data",
+        "iid perturbations from declared fixed constrained distribution for perturbation bounds",
+        "Familywise bounds apply to one input; repeated adaptive queries need a new error budget"
+      ],
+      "limitations": [
+        "No guarantee over the full theoretical Rashomon set",
+        "Deletion sensitivity is an operational fidelity diagnostic, not causal truth",
+        "No temporal generalization guarantee; unobserved drift may remain",
+        "Empirical fixed collections do not support iid model confidence intervals"
+      ],
+      "prediction": 0,
+      "probability": 0.3258976679064788,
+      "positive_class": 1,
+      "deployed_model": "logistic",
+      "all_attributions": [
+        [
+          -0.23395362688563326,
+          -0.18208866324311013,
+          -0.01733967738686415,
+          0.0019358156784949343
+        ],
+        [
+          -0.03861316580399998,
+          -0.019284637914759428,
+          0.01630315722621767,
+          0.04715490228028141
+        ]
+      ],
+      "model_names": [
+        "logistic",
+        "extra_trees"
+      ],
+      "eligible_agreeing_mask": [
+        true,
+        false
+      ],
+      "experiment_id": "8a34995c25b24d62aee97b78a954e889",
+      "dataset_sha256": "529dfac2a211b60ca2ea6c40e0a89e07e87866f35d399e036fccb975b4e04ee8",
+      "timestamp": "2026-12-14T00:16:41.018971+00:00",
+      "fidelity_reference": "disjoint training reference rows; operational signed deletion diagnostic",
+      "perturbation_scope": "donor interpolation with observed ranges; dependencies require a caller validator"
+    },
+    {
+      "algorithm": "ERE-0.1",
+      "status": "insufficient_evidence",
+      "inference": "empirical",
+      "eligible_agreeing_models": 2,
+      "models_total": 2,
+      "perturbation_draws": 4,
+      "features": [
+        {
+          "feature": "signal_a",
+          "attribution": -0.24264715741883525,
+          "direction": -1,
+          "model_support": 1.0,
+          "model_successes": 2,
+          "model_lower_bound": null,
+          "perturbation_support": 1.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": 0.11521843972543877,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable"
+          ]
+        },
+        {
+          "feature": "signal_b",
+          "attribution": -0.439850684572201,
+          "direction": -1,
+          "model_support": 1.0,
+          "model_successes": 2,
+          "model_lower_bound": null,
+          "perturbation_support": 1.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": -0.5089991923769718,
+          "fidelity_pass": true,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "too few eligible decision-agreeing models"
+          ]
+        },
+        {
+          "feature": "noise",
+          "attribution": -0.035050671898495145,
+          "direction": -1,
+          "model_support": 0.0,
+          "model_successes": 0,
+          "model_lower_bound": null,
+          "perturbation_support": 0.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": -0.08962855547837606,
+          "fidelity_pass": true,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "not a nonzero deployed top-k reason",
+            "too few eligible decision-agreeing models",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        },
+        {
+          "feature": "context",
+          "attribution": -8.101981664807023e-05,
+          "direction": -1,
+          "model_support": 0.0,
+          "model_successes": 0,
+          "model_lower_bound": null,
+          "perturbation_support": 0.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": -0.0007417420003110187,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "not a nonzero deployed top-k reason",
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        }
+      ],
+      "verified_reasons": [],
+      "empirically_supported_reasons": [],
+      "unverified_reasons": [
+        "signal_a",
+        "signal_b",
+        "noise",
+        "context"
+      ],
+      "summary_score": 50.0,
+      "score_is_probability": false,
+      "rank_correlation": 1.0,
+      "direction_agreement": [
+        1.0,
+        1.0,
+        0.5,
+        0.5
+      ],
+      "shifted": false,
+      "temporal_evidence_available": false,
+      "human_review_recommended": true,
+      "config": {
+        "confidence_level": 0.95,
+        "reliability_threshold": 0.8,
+        "top_k": 2,
+        "min_models": 3,
+        "robustness_threshold": 0.8,
+        "fidelity_threshold": 0.01,
+        "temporal_threshold": 0.8
+      },
+      "sampling_contract": null,
+      "assumptions": [
+        "Compatible feature definitions, probability scale and reference distribution",
+        "iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data",
+        "iid perturbations from declared fixed constrained distribution for perturbation bounds",
+        "Familywise bounds apply to one input; repeated adaptive queries need a new error budget"
+      ],
+      "limitations": [
+        "No guarantee over the full theoretical Rashomon set",
+        "Deletion sensitivity is an operational fidelity diagnostic, not causal truth",
+        "No temporal generalization guarantee; unobserved drift may remain",
+        "Empirical fixed collections do not support iid model confidence intervals"
+      ],
+      "prediction": 0,
+      "probability": 0.13467355435310513,
+      "positive_class": 1,
+      "deployed_model": "logistic",
+      "all_attributions": [
+        [
+          -0.24264715741883525,
+          -0.439850684572201,
+          -0.035050671898495145,
+          -8.101981664807023e-05
+        ],
+        [
+          -0.3113893382247669,
+          -0.4774502223599263,
+          0.013215718004479723,
+          0.0107622267789146
+        ]
+      ],
+      "model_names": [
+        "logistic",
+        "extra_trees"
+      ],
+      "eligible_agreeing_mask": [
+        true,
+        true
+      ],
+      "experiment_id": "8a34995c25b24d62aee97b78a954e889",
+      "dataset_sha256": "529dfac2a211b60ca2ea6c40e0a89e07e87866f35d399e036fccb975b4e04ee8",
+      "timestamp": "2026-12-14T00:16:41.059664+00:00",
+      "fidelity_reference": "disjoint training reference rows; operational signed deletion diagnostic",
+      "perturbation_scope": "donor interpolation with observed ranges; dependencies require a caller validator"
+    },
+    {
+      "algorithm": "ERE-0.1",
+      "status": "insufficient_evidence",
+      "inference": "empirical",
+      "eligible_agreeing_models": 2,
+      "models_total": 2,
+      "perturbation_draws": 4,
+      "features": [
+        {
+          "feature": "signal_a",
+          "attribution": 0.022628824602090036,
+          "direction": 1,
+          "model_support": 0.5,
+          "model_successes": 1,
+          "model_lower_bound": null,
+          "perturbation_support": 0.75,
+          "perturbation_lower_bound": null,
+          "deletion_effect": 0.5296255017823819,
+          "fidelity_pass": true,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "too few eligible decision-agreeing models",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        },
+        {
+          "feature": "signal_b",
+          "attribution": 0.07673911723542914,
+          "direction": 1,
+          "model_support": 0.5,
+          "model_successes": 1,
+          "model_lower_bound": null,
+          "perturbation_support": 1.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": 0.0010745265549827465,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable",
+            "empirical model support below threshold"
+          ]
+        },
+        {
+          "feature": "noise",
+          "attribution": 0.012404024648574818,
+          "direction": 1,
+          "model_support": 0.0,
+          "model_successes": 0,
+          "model_lower_bound": null,
+          "perturbation_support": 0.25,
+          "perturbation_lower_bound": null,
+          "deletion_effect": -0.05483763249689122,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "not a nonzero deployed top-k reason",
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        },
+        {
+          "feature": "context",
+          "attribution": -0.002128342702627073,
+          "direction": -1,
+          "model_support": 0.0,
+          "model_successes": 0,
+          "model_lower_bound": null,
+          "perturbation_support": 0.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": -0.003335271099744852,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "not a nonzero deployed top-k reason",
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        }
+      ],
+      "verified_reasons": [],
+      "empirically_supported_reasons": [],
+      "unverified_reasons": [
+        "signal_a",
+        "signal_b",
+        "noise",
+        "context"
+      ],
+      "summary_score": 25.0,
+      "score_is_probability": false,
+      "rank_correlation": 0.8,
+      "direction_agreement": [
+        0.5,
+        0.5,
+        1.0,
+        1.0
+      ],
+      "shifted": false,
+      "temporal_evidence_available": false,
+      "human_review_recommended": true,
+      "config": {
+        "confidence_level": 0.95,
+        "reliability_threshold": 0.8,
+        "top_k": 2,
+        "min_models": 3,
+        "robustness_threshold": 0.8,
+        "fidelity_threshold": 0.01,
+        "temporal_threshold": 0.8
+      },
+      "sampling_contract": null,
+      "assumptions": [
+        "Compatible feature definitions, probability scale and reference distribution",
+        "iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data",
+        "iid perturbations from declared fixed constrained distribution for perturbation bounds",
+        "Familywise bounds apply to one input; repeated adaptive queries need a new error budget"
+      ],
+      "limitations": [
+        "No guarantee over the full theoretical Rashomon set",
+        "Deletion sensitivity is an operational fidelity diagnostic, not causal truth",
+        "No temporal generalization guarantee; unobserved drift may remain",
+        "Empirical fixed collections do not support iid model confidence intervals"
+      ],
+      "prediction": 1,
+      "probability": 0.6868924080429557,
+      "positive_class": 1,
+      "deployed_model": "logistic",
+      "all_attributions": [
+        [
+          0.022628824602090036,
+          0.07673911723542914,
+          0.012404024648574818,
+          -0.002128342702627073
+        ],
+        [
+          -0.07028639116638558,
+          -0.057548276786658525,
+          0.019701366655597963,
+          -0.057298347461285926
+        ]
+      ],
+      "model_names": [
+        "logistic",
+        "extra_trees"
+      ],
+      "eligible_agreeing_mask": [
+        true,
+        true
+      ],
+      "experiment_id": "8a34995c25b24d62aee97b78a954e889",
+      "dataset_sha256": "529dfac2a211b60ca2ea6c40e0a89e07e87866f35d399e036fccb975b4e04ee8",
+      "timestamp": "2026-12-14T00:16:41.100357+00:00",
+      "fidelity_reference": "disjoint training reference rows; operational signed deletion diagnostic",
+      "perturbation_scope": "donor interpolation with observed ranges; dependencies require a caller validator"
+    },
+    {
+      "algorithm": "ERE-0.1",
+      "status": "insufficient_evidence",
+      "inference": "empirical",
+      "eligible_agreeing_models": 1,
+      "models_total": 2,
+      "perturbation_draws": 4,
+      "features": [
+        {
+          "feature": "signal_a",
+          "attribution": -0.223015650148785,
+          "direction": -1,
+          "model_support": 1.0,
+          "model_successes": 1,
+          "model_lower_bound": null,
+          "perturbation_support": 1.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": 0.29032710080101354,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable"
+          ]
+        },
+        {
+          "feature": "signal_b",
+          "attribution": 0.11836949477284109,
+          "direction": 1,
+          "model_support": 1.0,
+          "model_successes": 1,
+          "model_lower_bound": null,
+          "perturbation_support": 1.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": 0.1413181539670456,
+          "fidelity_pass": true,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "too few eligible decision-agreeing models"
+          ]
+        },
+        {
+          "feature": "noise",
+          "attribution": -0.025708095049182367,
+          "direction": -1,
+          "model_support": 0.0,
+          "model_successes": 0,
+          "model_lower_bound": null,
+          "perturbation_support": 0.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": -0.10777696211295362,
+          "fidelity_pass": true,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "not a nonzero deployed top-k reason",
+            "too few eligible decision-agreeing models",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        },
+        {
+          "feature": "context",
+          "attribution": -0.0008681520823884403,
+          "direction": -1,
+          "model_support": 0.0,
+          "model_successes": 0,
+          "model_lower_bound": null,
+          "perturbation_support": 0.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": -0.0022785414213304933,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "not a nonzero deployed top-k reason",
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        }
+      ],
+      "verified_reasons": [],
+      "empirically_supported_reasons": [],
+      "unverified_reasons": [
+        "signal_a",
+        "signal_b",
+        "noise",
+        "context"
+      ],
+      "summary_score": 50.0,
+      "score_is_probability": false,
+      "rank_correlation": 1.0,
+      "direction_agreement": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "shifted": false,
+      "temporal_evidence_available": false,
+      "human_review_recommended": true,
+      "config": {
+        "confidence_level": 0.95,
+        "reliability_threshold": 0.8,
+        "top_k": 2,
+        "min_models": 3,
+        "robustness_threshold": 0.8,
+        "fidelity_threshold": 0.01,
+        "temporal_threshold": 0.8
+      },
+      "sampling_contract": null,
+      "assumptions": [
+        "Compatible feature definitions, probability scale and reference distribution",
+        "iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data",
+        "iid perturbations from declared fixed constrained distribution for perturbation bounds",
+        "Familywise bounds apply to one input; repeated adaptive queries need a new error budget"
+      ],
+      "limitations": [
+        "No guarantee over the full theoretical Rashomon set",
+        "Deletion sensitivity is an operational fidelity diagnostic, not causal truth",
+        "No temporal generalization guarantee; unobserved drift may remain",
+        "Empirical fixed collections do not support iid model confidence intervals"
+      ],
+      "prediction": 0,
+      "probability": 0.4867019245332497,
+      "positive_class": 1,
+      "deployed_model": "logistic",
+      "all_attributions": [
+        [
+          -0.223015650148785,
+          0.11836949477284109,
+          -0.025708095049182367,
+          -0.0008681520823884403
+        ],
+        [
+          -0.015898212158447,
+          0.4122114889951343,
+          0.13363631449062152,
+          -0.06811742185369163
+        ]
+      ],
+      "model_names": [
+        "logistic",
+        "extra_trees"
+      ],
+      "eligible_agreeing_mask": [
+        true,
+        false
+      ],
+      "experiment_id": "8a34995c25b24d62aee97b78a954e889",
+      "dataset_sha256": "529dfac2a211b60ca2ea6c40e0a89e07e87866f35d399e036fccb975b4e04ee8",
+      "timestamp": "2026-12-14T00:16:41.141050+00:00",
+      "fidelity_reference": "disjoint training reference rows; operational signed deletion diagnostic",
+      "perturbation_scope": "donor interpolation with observed ranges; dependencies require a caller validator"
+    },
+    {
+      "algorithm": "ERE-0.1",
+      "status": "insufficient_evidence",
+      "inference": "empirical",
+      "eligible_agreeing_models": 2,
+      "models_total": 2,
+      "perturbation_draws": 4,
+      "features": [
+        {
+          "feature": "signal_a",
+          "attribution": 0.2643228924632228,
+          "direction": 1,
+          "model_support": 1.0,
+          "model_successes": 2,
+          "model_lower_bound": null,
+          "perturbation_support": 1.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": 0.7742667361726456,
+          "fidelity_pass": true,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "too few eligible decision-agreeing models"
+          ]
+        },
+        {
+          "feature": "signal_b",
+          "attribution": 0.0249141354279816,
+          "direction": 1,
+          "model_support": 0.5,
+          "model_successes": 1,
+          "model_lower_bound": null,
+          "perturbation_support": 0.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": -0.008110653692480874,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "not a nonzero deployed top-k reason",
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        },
+        {
+          "feature": "noise",
+          "attribution": 0.028762089167207683,
+          "direction": 1,
+          "model_support": 0.5,
+          "model_successes": 1,
+          "model_lower_bound": null,
+          "perturbation_support": 1.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": 0.007924704861567045,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable",
+            "empirical model support below threshold"
+          ]
+        },
+        {
+          "feature": "context",
+          "attribution": -0.00017992637951846913,
+          "direction": -1,
+          "model_support": 0.0,
+          "model_successes": 0,
+          "model_lower_bound": null,
+          "perturbation_support": 0.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": -0.0004602801766686593,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "not a nonzero deployed top-k reason",
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        }
+      ],
+      "verified_reasons": [],
+      "empirically_supported_reasons": [],
+      "unverified_reasons": [
+        "signal_a",
+        "signal_b",
+        "noise",
+        "context"
+      ],
+      "summary_score": 50.0,
+      "score_is_probability": false,
+      "rank_correlation": 0.8999999999999999,
+      "direction_agreement": [
+        1.0,
+        1.0,
+        1.0,
+        0.5
+      ],
+      "shifted": false,
+      "temporal_evidence_available": false,
+      "human_review_recommended": true,
+      "config": {
+        "confidence_level": 0.95,
+        "reliability_threshold": 0.8,
+        "top_k": 2,
+        "min_models": 3,
+        "robustness_threshold": 0.8,
+        "fidelity_threshold": 0.01,
+        "temporal_threshold": 0.8
+      },
+      "sampling_contract": null,
+      "assumptions": [
+        "Compatible feature definitions, probability scale and reference distribution",
+        "iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data",
+        "iid perturbations from declared fixed constrained distribution for perturbation bounds",
+        "Familywise bounds apply to one input; repeated adaptive queries need a new error budget"
+      ],
+      "limitations": [
+        "No guarantee over the full theoretical Rashomon set",
+        "Deletion sensitivity is an operational fidelity diagnostic, not causal truth",
+        "No temporal generalization guarantee; unobserved drift may remain",
+        "Empirical fixed collections do not support iid model confidence intervals"
+      ],
+      "prediction": 1,
+      "probability": 0.9471322841083649,
+      "positive_class": 1,
+      "deployed_model": "logistic",
+      "all_attributions": [
+        [
+          0.2643228924632228,
+          0.0249141354279816,
+          0.028762089167207683,
+          -0.00017992637951846913
+        ],
+        [
+          0.2262697410820782,
+          0.09419136907363457,
+          0.006557147680470998,
+          0.002719793110656288
+        ]
+      ],
+      "model_names": [
+        "logistic",
+        "extra_trees"
+      ],
+      "eligible_agreeing_mask": [
+        true,
+        true
+      ],
+      "experiment_id": "8a34995c25b24d62aee97b78a954e889",
+      "dataset_sha256": "529dfac2a211b60ca2ea6c40e0a89e07e87866f35d399e036fccb975b4e04ee8",
+      "timestamp": "2026-12-14T00:16:41.189833+00:00",
+      "fidelity_reference": "disjoint training reference rows; operational signed deletion diagnostic",
+      "perturbation_scope": "donor interpolation with observed ranges; dependencies require a caller validator"
+    },
+    {
+      "algorithm": "ERE-0.1",
+      "status": "insufficient_evidence",
+      "inference": "empirical",
+      "eligible_agreeing_models": 2,
+      "models_total": 2,
+      "perturbation_draws": 4,
+      "features": [
+        {
+          "feature": "signal_a",
+          "attribution": -0.08154488422486483,
+          "direction": -1,
+          "model_support": 0.5,
+          "model_successes": 1,
+          "model_lower_bound": null,
+          "perturbation_support": 1.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": 0.43535026872416294,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable",
+            "empirical model support below threshold"
+          ]
+        },
+        {
+          "feature": "signal_b",
+          "attribution": 0.35171132020323637,
+          "direction": 1,
+          "model_support": 1.0,
+          "model_successes": 2,
+          "model_lower_bound": null,
+          "perturbation_support": 1.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": 0.373657452387711,
+          "fidelity_pass": true,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "too few eligible decision-agreeing models"
+          ]
+        },
+        {
+          "feature": "noise",
+          "attribution": -0.015814050525676415,
+          "direction": -1,
+          "model_support": 0.0,
+          "model_successes": 0,
+          "model_lower_bound": null,
+          "perturbation_support": 0.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": -0.07359304636766728,
+          "fidelity_pass": true,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "not a nonzero deployed top-k reason",
+            "too few eligible decision-agreeing models",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        },
+        {
+          "feature": "context",
+          "attribution": 0.0019293436081508908,
+          "direction": 1,
+          "model_support": 0.0,
+          "model_successes": 0,
+          "model_lower_bound": null,
+          "perturbation_support": 0.0,
+          "perturbation_lower_bound": null,
+          "deletion_effect": 0.0007934263967906974,
+          "fidelity_pass": false,
+          "temporal_support": null,
+          "status": "unverified",
+          "reasons": [
+            "not a nonzero deployed top-k reason",
+            "too few eligible decision-agreeing models",
+            "signed deletion fidelity requirement failed or unavailable",
+            "empirical model support below threshold",
+            "empirical perturbation support below threshold"
+          ]
+        }
+      ],
+      "verified_reasons": [],
+      "empirically_supported_reasons": [],
+      "unverified_reasons": [
+        "signal_a",
+        "signal_b",
+        "noise",
+        "context"
+      ],
+      "summary_score": 50.0,
+      "score_is_probability": false,
+      "rank_correlation": 0.8999999999999999,
+      "direction_agreement": [
+        0.5,
+        1.0,
+        0.5,
+        0.5
+      ],
+      "shifted": false,
+      "temporal_evidence_available": false,
+      "human_review_recommended": true,
+      "config": {
+        "confidence_level": 0.95,
+        "reliability_threshold": 0.8,
+        "top_k": 2,
+        "min_models": 3,
+        "robustness_threshold": 0.8,
+        "fidelity_threshold": 0.01,
+        "temporal_threshold": 0.8
+      },
+      "sampling_contract": null,
+      "assumptions": [
+        "Compatible feature definitions, probability scale and reference distribution",
+        "iid mode: independent proposal draws and frozen per-draw eligibility conditional on fixed data",
+        "iid perturbations from declared fixed constrained distribution for perturbation bounds",
+        "Familywise bounds apply to one input; repeated adaptive queries need a new error budget"
+      ],
+      "limitations": [
+        "No guarantee over the full theoretical Rashomon set",
+        "Deletion sensitivity is an operational fidelity diagnostic, not causal truth",
+        "No temporal generalization guarantee; unobserved drift may remain",
+        "Empirical fixed collections do not support iid model confidence intervals"
+      ],
+      "prediction": 1,
+      "probability": 0.7216306848630364,
+      "positive_class": 1,
+      "deployed_model": "logistic",
+      "all_attributions": [
+        [
+          -0.08154488422486483,
+          0.35171132020323637,
+          -0.015814050525676415,
+          0.0019293436081508908
+        ],
+        [
+          0.022891949668679246,
+          0.487033002288375,
+          0.04428407794002298,
+          -0.01076091366067966
+        ]
+      ],
+      "model_names": [
+        "logistic",
+        "extra_trees"
+      ],
+      "eligible_agreeing_mask": [
+        true,
+        true
+      ],
+      "experiment_id": "8a34995c25b24d62aee97b78a954e889",
+      "dataset_sha256": "529dfac2a211b60ca2ea6c40e0a89e07e87866f35d399e036fccb975b4e04ee8",
+      "timestamp": "2026-12-14T00:16:41.230532+00:00",
+      "fidelity_reference": "disjoint training reference rows; operational signed deletion diagnostic",
+      "perturbation_scope": "donor interpolation with observed ranges; dependencies require a caller validator"
+    }
+  ],
+  "verification_coverage": {
+    "audited_rows": 6,
+    "evaluation_rows": 12,
+    "selection": "First max_verifications rows; descriptive subset",
+    "formal": 0.0,
+    "empirical": 0.0,
+    "abstention": 1.0
+  },
+  "fairness": {
+    "groups": [
+      {
+        "group": "(0, 0)",
+        "n": 3,
+        "small_sample": true,
+        "selection_rate": {
+          "value": 0.3333333333333333,
+          "successes": 1,
+          "n": 3,
+          "interval": [
+            0.0005211048364151528,
+            0.9770012312487109
+          ]
+        },
+        "true_positive_rate": {
+          "value": 0.0,
+          "successes": 0,
+          "n": 1,
+          "interval": [
+            0.0,
+            0.9984375
+          ]
+        },
+        "false_positive_rate": {
+          "value": 0.5,
+          "successes": 1,
+          "n": 2,
+          "interval": [
+            0.0007815554144329155,
+            0.9992184445855671
+          ]
+        },
+        "error_rate": {
+          "value": 0.6666666666666666,
+          "successes": 2,
+          "n": 3,
+          "interval": [
+            0.022998768751288937,
+            0.9994788951635848
+          ]
+        }
+      },
+      {
+        "group": "(1, 1)",
+        "n": 5,
+        "small_sample": true,
+        "selection_rate": {
+          "value": 0.6,
+          "successes": 3,
+          "n": 5,
+          "interval": [
+            0.05540426457836728,
+            0.98734023898503
+          ]
+        },
+        "true_positive_rate": {
+          "value": 0.75,
+          "successes": 3,
+          "n": 4,
+          "interval": [
+            0.07451526806660785,
+            0.9996091459093235
+          ]
+        },
+        "false_positive_rate": {
+          "value": 0.0,
+          "successes": 0,
+          "n": 1,
+          "interval": [
+            0.0,
+            0.9984375
+          ]
+        },
+        "error_rate": {
+          "value": 0.2,
+          "successes": 1,
+          "n": 5,
+          "interval": [
+            0.0003126954958059788,
+            0.8631315381067287
+          ]
+        }
+      },
+      {
+        "group": "(1, 0)",
+        "n": 3,
+        "small_sample": true,
+        "selection_rate": {
+          "value": 1.0,
+          "successes": 3,
+          "n": 3,
+          "interval": [
+            0.11603972084031952,
+            1.0
+          ]
+        },
+        "true_positive_rate": {
+          "value": 1.0,
+          "successes": 2,
+          "n": 2,
+          "interval": [
+            0.039528470752104757,
+            1.0
+          ]
+        },
+        "false_positive_rate": {
+          "value": 1.0,
+          "successes": 1,
+          "n": 1,
+          "interval": [
+            0.0015625000000000014,
+            1.0
+          ]
+        },
+        "error_rate": {
+          "value": 0.3333333333333333,
+          "successes": 1,
+          "n": 3,
+          "interval": [
+            0.0005211048364151528,
+            0.9770012312487109
+          ]
+        }
+      },
+      {
+        "group": "(0, 1)",
+        "n": 1,
+        "small_sample": true,
+        "selection_rate": {
+          "value": 0.0,
+          "successes": 0,
+          "n": 1,
+          "interval": [
+            0.0,
+            0.9984375
+          ]
+        },
+        "true_positive_rate": {
+          "value": null,
+          "successes": 0,
+          "n": 0,
+          "interval": [
+            0.0,
+            1.0
+          ]
+        },
+        "false_positive_rate": {
+          "value": 0.0,
+          "successes": 0,
+          "n": 1,
+          "interval": [
+            0.0,
+            0.9984375
+          ]
+        },
+        "error_rate": {
+          "value": 0.0,
+          "successes": 0,
+          "n": 1,
+          "interval": [
+            0.0,
+            0.9984375
+          ]
+        }
+      }
+    ],
+    "demographic_parity": {
+      "difference": 1.0,
+      "interval": [
+        0.0,
+        1.0
+      ]
+    },
+    "equal_opportunity": {
+      "difference": null,
+      "interval": [
+        0.0,
+        1.0
+      ],
+      "reason": "Undefined group denominator or fewer than two groups"
+    },
+    "false_positive_disparity": {
+      "difference": 1.0,
+      "interval": [
+        0.0,
+        1.0
+      ]
+    },
+    "equalized_odds_difference": null,
+    "disparate_impact": 0.0,
+    "confidence_level": 0.95,
+    "interval_scope": "Simultaneous exact binomial rate intervals; independent rows required",
+    "limitations": "Observed disparities do not establish ethical fairness or legal compliance; protected groups must be specified by the auditor.",
+    "explanation_coverage": {
+      "groups": [
+        {
+          "group": "(0, 0)",
+          "n": 2,
+          "small_sample": true,
+          "selection_rate": {
+            "value": 0.5,
+            "successes": 1,
+            "n": 2,
+            "interval": [
+              0.0008336808452091684,
+              0.9991663191547908
+            ]
+          },
+          "true_positive_rate": {
+            "value": 0.0,
+            "successes": 0,
+            "n": 1,
+            "interval": [
+              0.0,
+              0.9983333333333333
+            ]
+          },
+          "false_positive_rate": {
+            "value": 1.0,
+            "successes": 1,
+            "n": 1,
+            "interval": [
+              0.001666666666666668,
+              1.0
+            ]
+          },
+          "error_rate": {
+            "value": 1.0,
+            "successes": 2,
+            "n": 2,
+            "interval": [
+              0.04082482904638632,
+              1.0
+            ]
+          },
+          "verification_coverage": {
+            "value": 0.0,
+            "successes": 0,
+            "n": 2,
+            "interval": [
+              0.0,
+              0.9591751709536133
+            ]
+          }
+        },
+        {
+          "group": "(1, 1)",
+          "n": 3,
+          "small_sample": true,
+          "selection_rate": {
+            "value": 0.3333333333333333,
+            "successes": 1,
+            "n": 3,
+            "interval": [
+              0.000555864483628393,
+              0.9762408572702655
+            ]
+          },
+          "true_positive_rate": {
+            "value": 0.5,
+            "successes": 1,
+            "n": 2,
+            "interval": [
+              0.0008336808452091684,
+              0.9991663191547908
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "successes": 0,
+            "n": 1,
+            "interval": [
+              0.0,
+              0.9983333333333333
+            ]
+          },
+          "error_rate": {
+            "value": 0.3333333333333333,
+            "successes": 1,
+            "n": 3,
+            "interval": [
+              0.000555864483628393,
+              0.9762408572702655
+            ]
+          },
+          "verification_coverage": {
+            "value": 0.0,
+            "successes": 0,
+            "n": 3,
+            "interval": [
+              0.0,
+              0.8814368898503303
+            ]
+          }
+        },
+        {
+          "group": "(1, 0)",
+          "n": 1,
+          "small_sample": true,
+          "selection_rate": {
+            "value": 1.0,
+            "successes": 1,
+            "n": 1,
+            "interval": [
+              0.001666666666666668,
+              1.0
+            ]
+          },
+          "true_positive_rate": {
+            "value": null,
+            "successes": 0,
+            "n": 0,
+            "interval": [
+              0.0,
+              1.0
+            ]
+          },
+          "false_positive_rate": {
+            "value": 1.0,
+            "successes": 1,
+            "n": 1,
+            "interval": [
+              0.001666666666666668,
+              1.0
+            ]
+          },
+          "error_rate": {
+            "value": 1.0,
+            "successes": 1,
+            "n": 1,
+            "interval": [
+              0.001666666666666668,
+              1.0
+            ]
+          },
+          "verification_coverage": {
+            "value": 0.0,
+            "successes": 0,
+            "n": 1,
+            "interval": [
+              0.0,
+              0.9983333333333333
+            ]
+          }
+        }
+      ],
+      "demographic_parity": {
+        "difference": 0.6666666666666667,
+        "interval": [
+          0.0,
+          0.9994441355163716
+        ]
+      },
+      "equal_opportunity": {
+        "difference": null,
+        "interval": [
+          0.0,
+          1.0
+        ],
+        "reason": "Undefined group denominator or fewer than two groups"
+      },
+      "false_positive_disparity": {
+        "difference": 1.0,
+        "interval": [
+          0.0,
+          1.0
+        ]
+      },
+      "equalized_odds_difference": null,
+      "disparate_impact": 0.3333333333333333,
+      "confidence_level": 0.95,
+      "interval_scope": "Simultaneous exact binomial rate intervals; independent rows required",
+      "limitations": "Observed disparities do not establish ethical fairness or legal compliance; protected groups must be specified by the auditor.",
+      "selection": "Same explicitly selected audit subset as group explanation reliability"
+    }
+  },
+  "group_explanation_reliability": [
+    {
+      "group": "(0, 0)",
+      "n_audited": 2,
+      "small_sample": true,
+      "confidence_level": 0.95,
+      "formal_verification_coverage": 0.0,
+      "empirical_support_coverage": 0.0,
+      "formal_coverage_count": 0,
+      "empirical_coverage_count": 0,
+      "formal_coverage_interval": [
+        0.0,
+        0.9354502775632099
+      ],
+      "empirical_coverage_interval": [
+        0.0,
+        0.9354502775632099
+      ],
+      "feature_mean_model_support": {
+        "signal_a": 1.0,
+        "signal_b": 0.75,
+        "noise": 0.25,
+        "context": 0.0
+      },
+      "scope": "Descriptive first-row audit subset; not a population fairness guarantee",
+      "interval_scope": "Simultaneous exact group coverage intervals require independent identically distributed cases within each group; convenience/stratified evaluation subsets remain descriptive",
+      "feature_mean_model_support_interval": {
+        "signal_a": [
+          0.0,
+          1.0
+        ],
+        "signal_b": [
+          0.0,
+          1.0
+        ],
+        "noise": [
+          0.0,
+          1.0
+        ],
+        "context": [
+          0.0,
+          1.0
+        ]
+      },
+      "support_interval_scope": "Simultaneous bounded-mean Hoeffding intervals under independent cases; not confidence over the theoretical model class"
+    },
+    {
+      "group": "(1, 1)",
+      "n_audited": 3,
+      "small_sample": true,
+      "confidence_level": 0.95,
+      "formal_verification_coverage": 0.0,
+      "empirical_support_coverage": 0.0,
+      "formal_coverage_count": 0,
+      "empirical_coverage_count": 0,
+      "formal_coverage_interval": [
+        0.0,
+        0.8390851025657285
+      ],
+      "empirical_coverage_interval": [
+        0.0,
+        0.8390851025657285
+      ],
+      "feature_mean_model_support": {
+        "signal_a": 0.8333333333333334,
+        "signal_b": 1.0,
+        "noise": 0.0,
+        "context": 0.0
+      },
+      "scope": "Descriptive first-row audit subset; not a population fairness guarantee",
+      "interval_scope": "Simultaneous exact group coverage intervals require independent identically distributed cases within each group; convenience/stratified evaluation subsets remain descriptive",
+      "feature_mean_model_support_interval": {
+        "signal_a": [
+          0.0,
+          1.0
+        ],
+        "signal_b": [
+          0.0,
+          1.0
+        ],
+        "noise": [
+          0.0,
+          1.0
+        ],
+        "context": [
+          0.0,
+          1.0
+        ]
+      },
+      "support_interval_scope": "Simultaneous bounded-mean Hoeffding intervals under independent cases; not confidence over the theoretical model class"
+    },
+    {
+      "group": "(1, 0)",
+      "n_audited": 1,
+      "small_sample": true,
+      "confidence_level": 0.95,
+      "formal_verification_coverage": 0.0,
+      "empirical_support_coverage": 0.0,
+      "formal_coverage_count": 0,
+      "empirical_coverage_count": 0,
+      "formal_coverage_interval": [
+        0.0,
+        0.9958333333333333
+      ],
+      "empirical_coverage_interval": [
+        0.0,
+        0.9958333333333333
+      ],
+      "feature_mean_model_support": {
+        "signal_a": 0.5,
+        "signal_b": 0.5,
+        "noise": 0.0,
+        "context": 0.0
+      },
+      "scope": "Descriptive first-row audit subset; not a population fairness guarantee",
+      "interval_scope": "Simultaneous exact group coverage intervals require independent identically distributed cases within each group; convenience/stratified evaluation subsets remain descriptive",
+      "feature_mean_model_support_interval": {
+        "signal_a": [
+          0.0,
+          1.0
+        ],
+        "signal_b": [
+          0.0,
+          1.0
+        ],
+        "noise": [
+          0.0,
+          1.0
+        ],
+        "context": [
+          0.0,
+          1.0
+        ]
+      },
+      "support_interval_scope": "Simultaneous bounded-mean Hoeffding intervals under independent cases; not confidence over the theoretical model class"
+    }
+  ],
+  "stress": {
+    "severity": 0.1,
+    "baseline": {
+      "mean_probability": 0.5742930621999586,
+      "mean_confidence": 0.8129677417002119,
+      "feature_importance": {
+        "signal_a": 0.24627229703810719,
+        "signal_b": 0.15119429112870247,
+        "noise": 0.02170734919471946,
+        "context": 0.0008830490214468174
+      },
+      "empirical_support_coverage": 0.0,
+      "performance": {
+        "accuracy": 0.6666666666666666,
+        "auroc": 0.7428571428571429,
+        "precision": 0.7142857142857143,
+        "recall": 0.7142857142857143,
+        "f1": 0.7142857142857143,
+        "brier": 0.19318855424659734,
+        "log_loss": 0.5959511888061139
+      }
+    },
+    "scenarios": {
+      "numerical_noise": {
+        "mean_probability": 0.5867159658021531,
+        "mean_confidence": 0.8068867848377881,
+        "decision_change_rate": 0.08333333333333333,
+        "mean_magnitude_rank_correlation": 0.9833333333333334,
+        "signed_top_k_retention": 0.9583333333333334,
+        "feature_importance": {
+          "signal_a": 0.24036196762977804,
+          "signal_b": 0.14642048302550278,
+          "noise": 0.022217092693114986,
+          "context": 0.0008824202621831694
+        },
+        "empirical_support_coverage": 0.0,
+        "performance": {
+          "accuracy": 0.75,
+          "auroc": 0.7714285714285715,
+          "precision": 0.75,
+          "recall": 0.8571428571428571,
+          "f1": 0.8,
+          "brier": 0.17841743822961528,
+          "log_loss": 0.5755711779514466
+        }
+      },
+      "missing_features": {
+        "mean_probability": 0.6000095456349613,
+        "mean_confidence": 0.7597522977149608,
+        "decision_change_rate": 0.25,
+        "mean_magnitude_rank_correlation": 0.9166666666666666,
+        "signed_top_k_retention": 0.7916666666666666,
+        "feature_importance": {
+          "signal_a": 0.19347332772632295,
+          "signal_b": 0.1176884784609135,
+          "noise": 0.03660650564511373,
+          "context": 0.0010034787356756846
+        },
+        "empirical_support_coverage": 0.0,
+        "performance": {
+          "accuracy": 0.5833333333333334,
+          "auroc": 0.6285714285714286,
+          "precision": 0.625,
+          "recall": 0.7142857142857143,
+          "f1": 0.6666666666666666,
+          "brier": 0.2432058999979725,
+          "log_loss": 0.7329435440166295
+        }
+      },
+      "population_shift": {
+        "mean_probability": 0.5926614623014751,
+        "mean_confidence": 0.8180957255616274,
+        "decision_change_rate": 0.08333333333333333,
+        "mean_magnitude_rank_correlation": 0.8833333333333333,
+        "signed_top_k_retention": 0.875,
+        "feature_importance": {
+          "signal_a": 0.24228958553015068,
+          "signal_b": 0.15379208438973827,
+          "noise": 0.023763233618966245,
+          "context": 0.0009091618364506568
+        },
+        "empirical_support_coverage": 0.0,
+        "performance": {
+          "accuracy": 0.75,
+          "auroc": 0.7428571428571429,
+          "precision": 0.75,
+          "recall": 0.8571428571428571,
+          "f1": 0.8,
+          "brier": 0.18876119225692337,
+          "log_loss": 0.5959752174964839
+        }
+      },
+      "broken_correlations": {
+        "mean_probability": 0.5742930621999586,
+        "mean_confidence": 0.8129677417002119,
+        "decision_change_rate": 0.0,
+        "mean_magnitude_rank_correlation": 1.0,
+        "signed_top_k_retention": 1.0,
+        "feature_importance": {
+          "signal_a": 0.24627229703810719,
+          "signal_b": 0.15119429112870247,
+          "noise": 0.02170734919471946,
+          "context": 0.0008830490214468174
+        },
+        "empirical_support_coverage": 0.0,
+        "performance": {
+          "accuracy": 0.6666666666666666,
+          "auroc": 0.7428571428571429,
+          "precision": 0.7142857142857143,
+          "recall": 0.7142857142857143,
+          "f1": 0.7142857142857143,
+          "brier": 0.19318855424659734,
+          "log_loss": 0.5959511888061139
+        }
+      }
+    },
+    "explanation_cases": 12,
+    "verification_cases": 1,
+    "scope": "Deliberate bounded stress diagnostics; empirical support coverage only, no formal shift validity or causal realism guarantee"
+  },
+  "drift": {
+    "shifted": false,
+    "features": [
+      {
+        "feature": "signal_a",
+        "reference_missing": 0.0,
+        "current_missing": 0.0,
+        "missing_pvalue": 1.0,
+        "kind": "numeric",
+        "pvalue": 0.44015503621208846,
+        "ks": 0.24083333333333334,
+        "wasserstein": 0.3694585066880905,
+        "psi": 0.2928898023250597,
+        "jensen_shannon_divergence": 0.05067633422672511,
+        "adjusted_pvalue": 1.0,
+        "missing_adjusted_pvalue": 1.0,
+        "shifted": false
+      },
+      {
+        "feature": "signal_b",
+        "reference_missing": 0.0,
+        "current_missing": 0.0,
+        "missing_pvalue": 1.0,
+        "kind": "numeric",
+        "pvalue": 0.8705413110920507,
+        "ks": 0.16249999999999998,
+        "wasserstein": 0.24877433037675822,
+        "psi": 0.04807770576621088,
+        "jensen_shannon_divergence": 0.00862853076735387,
+        "adjusted_pvalue": 1.0,
+        "missing_adjusted_pvalue": 1.0,
+        "shifted": false
+      },
+      {
+        "feature": "noise",
+        "reference_missing": 0.0,
+        "current_missing": 0.0,
+        "missing_pvalue": 1.0,
+        "kind": "numeric",
+        "pvalue": 0.4489474259793316,
+        "ks": 0.23916666666666664,
+        "wasserstein": 0.46576787238885686,
+        "psi": 0.5033091056572275,
+        "jensen_shannon_divergence": 0.08666814887362216,
+        "adjusted_pvalue": 1.0,
+        "missing_adjusted_pvalue": 1.0,
+        "shifted": false
+      },
+      {
+        "feature": "context",
+        "reference_missing": 0.0,
+        "current_missing": 0.0,
+        "missing_pvalue": 1.0,
+        "kind": "numeric",
+        "pvalue": 0.8425886111723593,
+        "ks": 0.16833333333333333,
+        "wasserstein": 0.22876213194281142,
+        "psi": 0.2928898023250597,
+        "jensen_shannon_divergence": 0.05067633422672512,
+        "adjusted_pvalue": 1.0,
+        "missing_adjusted_pvalue": 1.0,
+        "shifted": false
+      }
+    ],
+    "joint_correlation": {
+      "features": [
+        "signal_a",
+        "signal_b",
+        "noise",
+        "context"
+      ],
+      "reference_complete_cases": 400,
+      "current_complete_cases": 12,
+      "permutations": 199,
+      "method": "Permutation squared Frobenius correlation difference (upper triangle)",
+      "scope": "Complete-case joint numeric distribution; at most first30 numeric features; independent exchangeable rows required",
+      "statistic": 0.15661071718732356,
+      "pvalue": 0.97,
+      "sampled_reference_n": 400,
+      "sampled_current_n": 12,
+      "seed": 42,
+      "adjusted_pvalue": 1.0,
+      "shifted": false
+    },
+    "alpha": 0.05,
+    "correction": "Holm over marginal, missingness and joint correlation tests",
+    "limitations": "Independent observations required; sparse categorical chi-square tests are approximate. Marginal shift is not concept drift. This batch test does not certify an individual input as in distribution."
+  },
+  "counterfactuals": [
+    {
+      "row": 0,
+      "result": {
+        "original_class": 0,
+        "desired_class": 1,
+        "candidates": [
+          {
+            "features": {
+              "signal_a": 0.42290757276844454,
+              "signal_b": 0.6011366405612218,
+              "noise": 0.4531107403803422,
+              "context": 1.2171230438927025
+            },
+            "probability": 0.5040632973011725,
+            "distance": 0.4215655554674136,
+            "comparison_models": 2
+          },
+          {
+            "features": {
+              "signal_a": 0.49678208781117306,
+              "signal_b": 0.4899363984385486,
+              "noise": 0.5453670158596573,
+              "context": 1.330259295220776
+            },
+            "probability": 0.5668463323224349,
+            "distance": 0.5428849763941638,
+            "comparison_models": 2
+          },
+          {
+            "features": {
+              "signal_a": 0.21243460942074024,
+              "signal_b": 0.10062841750420026,
+              "noise": 0.39635638820086583,
+              "context": 1.30695810426166
+            },
+            "probability": 0.5402968776661782,
+            "distance": 0.5965353017432835,
+            "comparison_models": 2
+          }
+        ],
+        "feasible_candidates": 2000,
+        "min_diversity": 0.25,
+        "interpolation_steps": 5,
+        "scope": "Finite donor/interpolation search with greedy distance-separated selection; no continuous global optimality. Model changes are not causal or guaranteed real-world outcomes."
+      }
+    },
+    {
+      "row": 1,
+      "result": {
+        "original_class": 0,
+        "desired_class": 1,
+        "candidates": [
+          {
+            "features": {
+              "signal_a": 1.4658301990902285,
+              "signal_b": 2.006524219555061,
+              "noise": 1.5202805314708292,
+              "context": -0.3266952281853543
+            },
+            "probability": 0.5741549879436112,
+            "distance": 1.3651164053856721,
+            "comparison_models": 2
+          },
+          {
+            "features": {
+              "signal_a": 0.8910982986929028,
+              "signal_b": 1.1875171767258736,
+              "noise": 0.8772146353660447,
+              "context": -0.06111153528758568
+            },
+            "probability": 0.5502112788903386,
+            "distance": 1.3909616553722743,
+            "comparison_models": 2
+          },
+          {
+            "features": {
+              "signal_a": 1.0742404059009392,
+              "signal_b": 1.6450302294792594,
+              "noise": 1.0685891392479476,
+              "context": -0.5484726073525622
+            },
+            "probability": 0.5033909957133812,
+            "distance": 1.4276489038808586,
+            "comparison_models": 2
+          }
+        ],
+        "feasible_candidates": 2000,
+        "min_diversity": 0.25,
+        "interpolation_steps": 5,
+        "scope": "Finite donor/interpolation search with greedy distance-separated selection; no continuous global optimality. Model changes are not causal or guaranteed real-world outcomes."
+      }
+    },
+    {
+      "row": 2,
+      "result": {
+        "original_class": 1,
+        "desired_class": 0,
+        "candidates": [
+          {
+            "features": {
+              "signal_a": -0.011055945225607655,
+              "signal_b": -0.06925661980836888,
+              "noise": -0.03578140251458747,
+              "context": -1.0247727807867055
+            },
+            "probability": 0.49581565576993647,
+            "distance": 0.4749759520164448,
+            "comparison_models": 2
+          },
+          {
+            "features": {
+              "signal_a": -0.11864266704854082,
+              "signal_b": -0.15981592937694844,
+              "noise": -0.06290300534653931,
+              "context": -1.1741462601402817
+            },
+            "probability": 0.46786327380088877,
+            "distance": 0.5301671070764443,
+            "comparison_models": 2
+          },
+          {
+            "features": {
+              "signal_a": 0.06365759224317108,
+              "signal_b": 0.18335719288087451,
+              "noise": -0.10599272774369492,
+              "context": -1.1054371340506612
+            },
+            "probability": 0.4673816735261519,
+            "distance": 0.5728842966518641,
+            "comparison_models": 2
+          }
+        ],
+        "feasible_candidates": 2000,
+        "min_diversity": 0.25,
+        "interpolation_steps": 5,
+        "scope": "Finite donor/interpolation search with greedy distance-separated selection; no continuous global optimality. Model changes are not causal or guaranteed real-world outcomes."
+      }
+    }
+  ],
+  "failure_discovery": {
+    "findings": [
+      {
+        "kind": "uncertain_predictions",
+        "severity": "review",
+        "rows": [
+          0,
+          3
+        ],
+        "evidence": {
+          "count": 2,
+          "total": 12
+        },
+        "remediation": "Inspect these decisions and compare held-out subgroup error rates."
+      },
+      {
+        "kind": "model_decision_conflict",
+        "severity": "review",
+        "rows": [
+          0,
+          3
+        ],
+        "evidence": {
+          "count": 2,
+          "total": 12
+        },
+        "remediation": "Inspect these decisions and compare held-out subgroup error rates."
+      },
+      {
+        "kind": "reference_range_outlier_probe",
+        "severity": "review",
+        "rows": [
+          7
+        ],
+        "evidence": {
+          "score": "Maximum absolute reference-IQR standardized feature deviation",
+          "reference_99th_percentile": 2.216921750480487,
+          "current_scores": [
+            2.5493310054210743
+          ],
+          "features": [
+            "signal_a",
+            "signal_b",
+            "noise",
+            "context"
+          ],
+          "scope": "Exploratory reference-relative outliers; not a calibrated OOD test"
+        },
+        "remediation": "Inspect input validity and feature combinations; obtain representative labeled cases before extending verification scope."
+      },
+      {
+        "kind": "feature_dependency_probe",
+        "severity": "review",
+        "affected_features": [
+          "signal_a"
+        ],
+        "evidence": {
+          "feature": "signal_a",
+          "n": 12,
+          "mean_effect": 0.2258427616681242,
+          "effect": "brier_loss_increase",
+          "paired_bootstrap_interval": [
+            0.016529651592051515,
+            0.46070834447753073
+          ],
+          "simultaneous_hoeffding_interval": [
+            -0.6938649650249655,
+            1.0
+          ],
+          "hoeffding_scope": "Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.",
+          "repeats": 199,
+          "interval_scope": "Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool",
+          "decision_change_rate": 0.4166666666666667
+        },
+        "remediation": "Assess whether this model dependency is justified. Marginal replacement may be off-manifold; this is not proof of shortcut learning."
+      }
+    ],
+    "feature_probes": [
+      {
+        "feature": "signal_a",
+        "n": 12,
+        "mean_effect": 0.2258427616681242,
+        "effect": "brier_loss_increase",
+        "paired_bootstrap_interval": [
+          0.016529651592051515,
+          0.46070834447753073
+        ],
+        "simultaneous_hoeffding_interval": [
+          -0.6938649650249655,
+          1.0
+        ],
+        "hoeffding_scope": "Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.",
+        "repeats": 199,
+        "interval_scope": "Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool",
+        "decision_change_rate": 0.4166666666666667
+      },
+      {
+        "feature": "signal_b",
+        "n": 12,
+        "mean_effect": -0.02352116573437975,
+        "effect": "brier_loss_increase",
+        "paired_bootstrap_interval": [
+          -0.16289303657405887,
+          0.09130818769236818
+        ],
+        "simultaneous_hoeffding_interval": [
+          -0.9432288924274695,
+          0.89618656095871
+        ],
+        "hoeffding_scope": "Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.",
+        "repeats": 199,
+        "interval_scope": "Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool",
+        "decision_change_rate": 0.3333333333333333
+      },
+      {
+        "feature": "noise",
+        "n": 12,
+        "mean_effect": -0.0075297556862025175,
+        "effect": "brier_loss_increase",
+        "paired_bootstrap_interval": [
+          -0.028474633314357956,
+          0.0076130581105544135
+        ],
+        "simultaneous_hoeffding_interval": [
+          -0.9272374823792923,
+          0.9121779710068872
+        ],
+        "hoeffding_scope": "Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.",
+        "repeats": 199,
+        "interval_scope": "Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool",
+        "decision_change_rate": 0.08333333333333333
+      },
+      {
+        "feature": "context",
+        "n": 12,
+        "mean_effect": 0.0006899697923349168,
+        "effect": "brier_loss_increase",
+        "paired_bootstrap_interval": [
+          -0.00039860841905981246,
+          0.0019185853498772671
+        ],
+        "simultaneous_hoeffding_interval": [
+          -0.9190177569007548,
+          0.9203976964854247
+        ],
+        "hoeffding_scope": "Finite-sample simultaneous mean-effect bounds only for untouched iid evaluation cases, a frozen predictor and an independent fixed donor pool. Supplying a reference is not proof of independence.",
+        "repeats": 199,
+        "interval_scope": "Approximate Bonferroni percentile case bootstrap conditional on a fixed independent donor pool",
+        "decision_change_rate": 0.0
+      }
+    ],
+    "fairness": {
+      "groups": [
+        {
+          "group": "(0, 0)",
+          "n": 3,
+          "small_sample": true,
+          "selection_rate": {
+            "value": 0.3333333333333333,
+            "successes": 1,
+            "n": 3,
+            "interval": [
+              0.0005211048364151524,
+              0.9770012312487109
+            ]
+          },
+          "true_positive_rate": {
+            "value": 0.0,
+            "successes": 0,
+            "n": 1,
+            "interval": [
+              0.0,
+              0.9984375
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.5,
+            "successes": 1,
+            "n": 2,
+            "interval": [
+              0.0007815554144329148,
+              0.9992184445855671
+            ]
+          },
+          "error_rate": {
+            "value": 0.6666666666666666,
+            "successes": 2,
+            "n": 3,
+            "interval": [
+              0.022998768751288926,
+              0.9994788951635848
+            ]
+          }
+        },
+        {
+          "group": "(1, 1)",
+          "n": 5,
+          "small_sample": true,
+          "selection_rate": {
+            "value": 0.6,
+            "successes": 3,
+            "n": 5,
+            "interval": [
+              0.055404264578367265,
+              0.98734023898503
+            ]
+          },
+          "true_positive_rate": {
+            "value": 0.75,
+            "successes": 3,
+            "n": 4,
+            "interval": [
+              0.07451526806660783,
+              0.9996091459093235
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "successes": 0,
+            "n": 1,
+            "interval": [
+              0.0,
+              0.9984375
+            ]
+          },
+          "error_rate": {
+            "value": 0.2,
+            "successes": 1,
+            "n": 5,
+            "interval": [
+              0.0003126954958059785,
+              0.8631315381067287
+            ]
+          }
+        },
+        {
+          "group": "(1, 0)",
+          "n": 3,
+          "small_sample": true,
+          "selection_rate": {
+            "value": 1.0,
+            "successes": 3,
+            "n": 3,
+            "interval": [
+              0.1160397208403195,
+              1.0
+            ]
+          },
+          "true_positive_rate": {
+            "value": 1.0,
+            "successes": 2,
+            "n": 2,
+            "interval": [
+              0.03952847075210474,
+              1.0
+            ]
+          },
+          "false_positive_rate": {
+            "value": 1.0,
+            "successes": 1,
+            "n": 1,
+            "interval": [
+              0.0015625,
+              1.0
+            ]
+          },
+          "error_rate": {
+            "value": 0.3333333333333333,
+            "successes": 1,
+            "n": 3,
+            "interval": [
+              0.0005211048364151524,
+              0.9770012312487109
+            ]
+          }
+        },
+        {
+          "group": "(0, 1)",
+          "n": 1,
+          "small_sample": true,
+          "selection_rate": {
+            "value": 0.0,
+            "successes": 0,
+            "n": 1,
+            "interval": [
+              0.0,
+              0.9984375
+            ]
+          },
+          "true_positive_rate": {
+            "value": null,
+            "successes": 0,
+            "n": 0,
+            "interval": [
+              0.0,
+              1.0
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "successes": 0,
+            "n": 1,
+            "interval": [
+              0.0,
+              0.9984375
+            ]
+          },
+          "error_rate": {
+            "value": 0.0,
+            "successes": 0,
+            "n": 1,
+            "interval": [
+              0.0,
+              0.9984375
+            ]
+          }
+        }
+      ],
+      "demographic_parity": {
+        "difference": 1.0,
+        "interval": [
+          0.0,
+          1.0
+        ]
+      },
+      "equal_opportunity": {
+        "difference": null,
+        "interval": [
+          0.0,
+          1.0
+        ],
+        "reason": "Undefined group denominator or fewer than two groups"
+      },
+      "false_positive_disparity": {
+        "difference": 1.0,
+        "interval": [
+          0.0,
+          1.0
+        ]
+      },
+      "equalized_odds_difference": null,
+      "disparate_impact": 0.0,
+      "confidence_level": 0.95,
+      "interval_scope": "Simultaneous exact binomial rate intervals; independent rows required",
+      "limitations": "Observed disparities do not establish ethical fairness or legal compliance; protected groups must be specified by the auditor."
+    },
+    "drift": {
+      "shifted": false,
+      "features": [
+        {
+          "feature": "signal_a",
+          "reference_missing": 0.0,
+          "current_missing": 0.0,
+          "missing_pvalue": 1.0,
+          "kind": "numeric",
+          "pvalue": 0.44015503621208846,
+          "ks": 0.24083333333333334,
+          "wasserstein": 0.3694585066880905,
+          "psi": 0.2928898023250597,
+          "jensen_shannon_divergence": 0.05067633422672511,
+          "adjusted_pvalue": 1.0,
+          "missing_adjusted_pvalue": 1.0,
+          "shifted": false
+        },
+        {
+          "feature": "signal_b",
+          "reference_missing": 0.0,
+          "current_missing": 0.0,
+          "missing_pvalue": 1.0,
+          "kind": "numeric",
+          "pvalue": 0.8705413110920507,
+          "ks": 0.16249999999999998,
+          "wasserstein": 0.24877433037675822,
+          "psi": 0.04807770576621088,
+          "jensen_shannon_divergence": 0.00862853076735387,
+          "adjusted_pvalue": 1.0,
+          "missing_adjusted_pvalue": 1.0,
+          "shifted": false
+        },
+        {
+          "feature": "noise",
+          "reference_missing": 0.0,
+          "current_missing": 0.0,
+          "missing_pvalue": 1.0,
+          "kind": "numeric",
+          "pvalue": 0.4489474259793316,
+          "ks": 0.23916666666666664,
+          "wasserstein": 0.46576787238885686,
+          "psi": 0.5033091056572275,
+          "jensen_shannon_divergence": 0.08666814887362216,
+          "adjusted_pvalue": 1.0,
+          "missing_adjusted_pvalue": 1.0,
+          "shifted": false
+        },
+        {
+          "feature": "context",
+          "reference_missing": 0.0,
+          "current_missing": 0.0,
+          "missing_pvalue": 1.0,
+          "kind": "numeric",
+          "pvalue": 0.8425886111723593,
+          "ks": 0.16833333333333333,
+          "wasserstein": 0.22876213194281142,
+          "psi": 0.2928898023250597,
+          "jensen_shannon_divergence": 0.05067633422672512,
+          "adjusted_pvalue": 1.0,
+          "missing_adjusted_pvalue": 1.0,
+          "shifted": false
+        }
+      ],
+      "joint_correlation": {
+        "features": [
+          "signal_a",
+          "signal_b",
+          "noise",
+          "context"
+        ],
+        "reference_complete_cases": 400,
+        "current_complete_cases": 12,
+        "permutations": 199,
+        "method": "Permutation squared Frobenius correlation difference (upper triangle)",
+        "scope": "Complete-case joint numeric distribution; at most first30 numeric features; independent exchangeable rows required",
+        "statistic": 0.15661071718732356,
+        "pvalue": 0.975,
+        "sampled_reference_n": 400,
+        "sampled_current_n": 12,
+        "seed": 81,
+        "adjusted_pvalue": 1.0,
+        "shifted": false
+      },
+      "alpha": 0.05,
+      "correction": "Holm over marginal, missingness and joint correlation tests",
+      "limitations": "Independent observations required; sparse categorical chi-square tests are approximate. Marginal shift is not concept drift. This batch test does not certify an individual input as in distribution."
+    },
+    "n": 12,
+    "seed": 81,
+    "alpha": 0.05,
+    "reference_independent_declared": true,
+    "limitations": [
+      "Predictor and feature-screen policy must be frozen before evaluation",
+      "No causality, automatic spurious-feature identification, or universal failure detection",
+      "Bootstrap intervals are approximate and simultaneous interpretation needs enough repeats; exploratory association screens are descriptive",
+      "At most the first configured feature limit is probed"
+    ]
+  },
+  "monitoring_history": {
+    "status": "unavailable",
+    "reason": "No monitoring history supplied"
+  },
+  "assumptions": [
+    "Frozen predictors and policies; untouched evaluation cases for population claims",
+    "Compatible feature definitions and reference distributions",
+    "Protected groups supplied by caller; sample audit coverage is descriptive"
+  ],
+  "limitations": [
+    "Technical demonstration; no causal, regulatory or universal safety claim",
+    "SDK collection produces empirical evidence rather than iid certification",
+    "Marginal replacement can leave the data manifold",
+    "No integrated selective-risk guarantee without additional independent labeled calibration cases"
+  ],
+  "report_generated_at": "2026-12-14T00:16:41.843819+00:00",
+  "report_scope": "Technical demonstration. Evidence applies only to the stated dataset, models and assumptions."
+}

@@ -56,7 +56,8 @@ class _ProbabilityModel:
     def _raw_probabilities(self, X):
         if self.encoded_width is not None and len(X)*self.encoded_width > self.max_dense_cells:
             raise ValueError('Dense prediction expansion exceeds max_dense_cells; reduce batch/reference size')
-        return self.pipeline.predict_proba(X)
+        from .cache import cached_prediction
+        return cached_prediction(self, X, lambda: self.pipeline.predict_proba(X))
 
     @staticmethod
     def logits(p):
@@ -64,6 +65,8 @@ class _ProbabilityModel:
         return np.log(p / (1-p)).reshape(-1, 1)
 
     def calibrate(self, X, y):
+        from .cache import invalidate_prediction_cache
+        invalidate_prediction_cache(self)
         self.calibrator = LogisticRegression(C=1., max_iter=500).fit(
             self.logits(self._raw_probabilities(X)[:, 1]), y)
 
@@ -355,12 +358,18 @@ class ModelAuditor:
         return result
 
     def verify(self, X, *, shifted=False, temporal_attributions=None, immutable=(), bounds=None,
-               dependency_validator=None, perturbation_severity=.04):
+               dependency_validator=None, perturbation_severity=.04, categorical=None, dependencies=None, actions=None):
         X = self._frame(X)
         if len(X) > 1:
             return [self.verify(X.iloc[[i]], shifted=shifted, temporal_attributions=temporal_attributions,
                                 immutable=immutable, bounds=bounds, dependency_validator=dependency_validator,
-                                perturbation_severity=perturbation_severity) for i in range(len(X))]
+                                perturbation_severity=perturbation_severity, categorical=categorical,
+                                dependencies=dependencies, actions=actions) for i in range(len(X))]
+        if categorical or dependencies or actions:
+            from .constraints import feasibility_validator
+            declared = feasibility_validator(X, bounds=bounds, categorical=categorical, dependencies=dependencies, actions=actions)
+            prior = dependency_validator
+            dependency_validator = declared if prior is None else lambda row: declared(row) and prior(row)
         base = self._attributions(self.deployed_model_, X)[0]
         attribution = np.stack([self._attributions(model, X)[0] for model in self.models_.values()])
         probability = float(self.deployed_model_.predict_proba(X)[0, 1])
@@ -379,6 +388,7 @@ class ModelAuditor:
         result.update({'prediction': self.classes_[int(decision)], 'probability': probability,
                        'positive_class': self.classes_[1], 'deployed_model': self.deployed_name_,
                        'all_attributions': attribution.tolist(), 'model_names': list(self.models_),
+                       'eligible_agreeing_mask': eligible_agree.tolist(),
                        'experiment_id': self.experiment_id_, 'dataset_sha256': self.dataset_sha256_,
                        'timestamp': datetime.now(UTC).isoformat(),
                        'fidelity_reference': 'disjoint training reference rows; operational signed deletion diagnostic',
@@ -427,7 +437,7 @@ class ModelAuditor:
                                      **kwargs)
 
     def stress_test(self, X=None, y=None, severity=.1, *, immutable=(), bounds=None,
-                    categorical=None, dependencies=None, max_verifications=1,
+                    categorical=None, dependencies=None, actions=None, max_verifications=1,
                     max_explanations=20):
         from .analytics import stress_scenarios
         if not isinstance(max_verifications, int) or not 0 <= max_verifications <= 20 or not 1 <= max_explanations <= 100:
@@ -437,7 +447,7 @@ class ModelAuditor:
         X = self._frame(self.X_test_ if X is None else X)
         scenarios = stress_scenarios(X, severity=severity, seed=self.random_state,
                                      immutable=immutable, bounds=bounds,
-                                     categorical=categorical, dependencies=dependencies)
+                                     categorical=categorical, dependencies=dependencies, actions=actions)
         labels = None
         if y is not None:
             if pd.isna(y).any() or set(np.unique(y)) - set(self.classes_) or len(y) != len(X):
@@ -451,7 +461,8 @@ class ModelAuditor:
         def verification_coverage(frame):
             if not verify_count:
                 return None
-            audits = [self.verify(frame.iloc[[i]]) for i in range(verify_count)]
+            audits = [self.verify(frame.iloc[[i]], immutable=immutable, bounds=bounds,
+                categorical=categorical, dependencies=dependencies, actions=actions) for i in range(verify_count)]
             return float(np.mean([bool(audit['empirically_supported_reasons']) for audit in audits]))
 
         baseline = {'mean_probability': float(probabilities_before.mean()),
@@ -485,6 +496,10 @@ class ModelAuditor:
         return {'severity': severity, 'baseline': baseline, 'scenarios': result,
                 'explanation_cases': explain_count, 'verification_cases': verify_count,
                 'scope': 'Deliberate bounded stress diagnostics; empirical support coverage only, no formal shift validity or causal realism guarantee'}
+
+    def intervention_test(self, X=None, y=None, **kwargs):
+        from .interventions import run_interventions
+        return run_interventions(self, X, y, **kwargs)
 
     def generate_report(self, path, X=None, **kwargs):
         from .reporting import assemble_audit_report, write_report

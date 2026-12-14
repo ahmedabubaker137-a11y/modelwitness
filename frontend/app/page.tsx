@@ -2,6 +2,7 @@
 
 import { isValidElement, useEffect, useRef, useState } from "react";
 import { AuditControls, AuditSettings, defaultSettings } from "./controls";
+import { EndpointPanel } from "./endpoint-panel";
 import {
   Bars,
   CounterfactualEvidence,
@@ -602,10 +603,13 @@ export default function Dashboard() {
       setReport(recorded);
       setBenchmark(null);
       setJob(null);
-      const recordedDate = typeof recorded.timestamp === "string"
-        ? recorded.timestamp.slice(0, 10)
-        : "date unavailable";
-      setSource(`Recorded synthetic audit - seed ${recorded.seed ?? "unavailable"} - ${recordedDate} (UTC)`);
+      const recordedDate =
+        typeof recorded.timestamp === "string"
+          ? recorded.timestamp.slice(0, 10)
+          : "date unavailable";
+      setSource(
+        `Recorded synthetic audit - seed ${recorded.seed ?? "unavailable"} - ${recordedDate} (UTC)`,
+      );
       setSection("Overview");
     } catch (e) {
       setError(String(e));
@@ -1331,6 +1335,74 @@ export default function Dashboard() {
               Measure changes in predictions and explanation evidence under
               declared perturbations.
             </p>
+            <fieldset className="family-options">
+              <legend>Intervention types</legend>
+              {[
+                "input",
+                "retraining",
+                "hyperparameters",
+                "reference",
+                "method",
+                "temporal",
+              ].map((kind) => (
+                <label className="check-label" key={kind}>
+                  <input
+                    type="checkbox"
+                    checked={settings.stress_interventions.includes(kind)}
+                    onChange={(event) =>
+                      setSettings({
+                        ...settings,
+                        stress_interventions: event.target.checked
+                          ? [...settings.stress_interventions, kind]
+                          : settings.stress_interventions.filter(
+                              (value) => value !== kind,
+                            ),
+                      })
+                    }
+                  />
+                  {kind.replaceAll("_", " ")}
+                </label>
+              ))}
+            </fieldset>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label>
+                Intervention repeats
+                <input
+                  type="number"
+                  min={1}
+                  max={3}
+                  value={settings.intervention_repeats}
+                  onChange={(event) =>
+                    setSettings({
+                      ...settings,
+                      intervention_repeats: Number(event.target.value),
+                    })
+                  }
+                />
+              </label>
+              <label>
+                Paired evaluation cases
+                <input
+                  type="number"
+                  min={1}
+                  max={40}
+                  value={settings.intervention_cases}
+                  onChange={(event) =>
+                    setSettings({
+                      ...settings,
+                      intervention_cases: Number(event.target.value),
+                    })
+                  }
+                />
+              </label>
+            </div>
+            <p className="hint">
+              Variants use the same evaluation rows. Retraining keeps original
+              training, calibration and validation partitions. Temporal prefixes
+              have chronological meaning only when source order is
+              chronological. SHAP and LIME retain their declared units; optional
+              explain dependencies are required for method tests.
+            </p>
             <label>
               Stress severity: {settings.severity.toFixed(2)}
               <input
@@ -1362,6 +1434,58 @@ export default function Dashboard() {
           <div className="panel">
             <h2>Stress comparison</h2>
             <StressEvidence value={report?.stress || report?.stress_test} />
+            {report?.stress?.interventions && (
+              <DataTable
+                caption="Paired model and reference interventions"
+                heads={[
+                  "Intervention",
+                  "Repeat",
+                  "Accuracy",
+                  "Decision changes",
+                  "Empirical coverage",
+                  "Signed top-k retention",
+                ]}
+                rows={Object.entries(report.stress.interventions).flatMap(
+                  ([kind, records]) =>
+                    Array.isArray(records)
+                      ? records.map((record: Json) => [
+                          kind,
+                          String(record.repeat + 1),
+                          pct(record.after?.performance?.accuracy),
+                          pct(record.comparison?.decision_change_rate),
+                          pct(record.after?.empirical_support_coverage),
+                          pct(record.comparison?.signed_top_k_retention),
+                        ])
+                      : [],
+                )}
+              />
+            )}
+            {report?.stress?.interventions?.method && (
+              <DataTable
+                caption="Explanation method interventions"
+                heads={[
+                  "Method",
+                  "Status",
+                  "Native scale",
+                  "Top reason retention",
+                  "Prediction mismatch",
+                ]}
+                rows={Object.entries(report.stress.interventions.method).map(
+                  ([name, record]) => {
+                    const value = record as Json;
+                    return [
+                      name,
+                      value.status,
+                      value.native_scale,
+                      pct(value.top_1_retention),
+                      String(
+                        value.max_raw_prediction_mismatch ?? "Unavailable",
+                      ),
+                    ];
+                  },
+                )}
+              />
+            )}
           </div>
         </>
       );
@@ -1558,6 +1682,7 @@ export default function Dashboard() {
       return (
         <>
           {modelRegistry()}
+          <EndpointPanel request={request} enabled={canWrite} />
           <div className="panel">
             <h2>Training configuration</h2>
             {dataset ? (
@@ -1832,6 +1957,7 @@ export default function Dashboard() {
       return (
         <>
           {modelRegistry()}
+          <EndpointPanel request={request} enabled={canWrite} />
           <div className="panel">
             <h2>Empirical comparison collection</h2>
             <p>

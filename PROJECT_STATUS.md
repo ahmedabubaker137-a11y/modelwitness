@@ -1,5 +1,40 @@
 # Project status
 
+## 0.3.0 completion follow-up — December 14, 2026
+
+The identified engineering gaps are implemented: paired interventions across
+SDK/CLI/API/dashboard; subgroup explanation coverage and uncertainty; native worker
+quotas; reviewed HTTPS aliases with explicit transfer consent; finite consensus
+reference baselines; scoped caching; SQLAlchemy registry; Tailwind/Recharts; and
+MyPy checks across all 30 modules. See docs/remaining-work.md and REQUIREMENTS.md.
+
+| Final local check | Observed outcome |
+| --- | --- |
+| Python | 170 passed in 74.38 seconds; thread exceptions treated as errors |
+| Warnings | Starlette/httpx deprecation and one SciPy KS exact-to-asymptotic fallback |
+| Ruff / MyPy | Clean; no issues in all 30 package modules |
+| Browser | All six scenarios passed in 34.5 seconds, including session/CSRF, upload, all intervention kinds, subgroup evidence and exports |
+| Frontend | Next.js production build and TypeScript checks passed with Tailwind/Recharts |
+| Installed package | 0.3 wheel plus web/report/Parquet/explain/interchange extras installed in a separate environment; all six CLI interventions ran outside checkout; API health 200; pip check clean |
+| Backend restart | Real upload/training/all intervention kinds/JSON/HTML/PDF export passed; dataset digest, completed job and PDF persisted across process restart |
+| Experiments | Independent 100-case subgroup audit, six intervention kinds, 160 recorded public-audit baseline analyses (57 matching model masks), three paired cache measurements, controlled shortcut reversal |
+| Reports | All 32 PDF pages rendered and visually reviewed; plot and real dashboard screenshot reviewed/captured |
+| Dependency audits | Installed Python and frontend production scans reported no known vulnerabilities for recorded versions |
+| Remote acceptance | Pending new source push and exact-commit CI/Docker/security outcomes; 0.2 results below are historical |
+
+The first final test attempt encountered inherited Windows temporary-directory
+permissions (132 tests passed, 38 setup errors). An isolated owned temporary
+directory resolved the environment issue; all 170 then passed. No test was removed.
+
+Full Python hosting remains blocked on an authenticated host and explicit approval
+of any paid persistent service. deployment/render.yaml passes the official schema;
+it has not created a service or incurred a charge. The owner-private Sites viewer
+is separate from the Python training/storage service. Conditional multiclass/GPU/
+distributed infrastructure and scientific guarantees outside the original technical
+demonstration are documented boundaries, not implemented capabilities.
+
+## Historical 0.2.0 acceptance
+
 Development snapshot **0.2.0**, acceptance record updated December 13, 2026.
 The SDK, API, dashboard, public source and remote validation are verified below.
 Versioned assets and release-run evidence are on the [0.2.0 release page](https://github.com/ahmedabubaker137-a11y/modelwitness/releases/tag/v0.2.0).

@@ -9,6 +9,7 @@ import hashlib
 import json
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field, replace
+from typing import Any
 
 import numpy as np
 from sklearn.base import clone
@@ -211,7 +212,9 @@ class IndependentModelSampler:
             raise ValueError('Predeclare strictly increasing accepted sample sizes within 1..1000')
         confidence = self.auditor.config.confidence_level
         stage_config = replace(self.auditor.config, confidence_level=1-(1-confidence)/len(targets))
-        accepted, records, history = [], [], []
+        accepted: list[Any] = []
+        records: list[dict[str, Any]] = []
+        history = []
         final = None
         for target in targets:
             needed = target-len(accepted)
@@ -230,6 +233,7 @@ class IndependentModelSampler:
                             'per_stage_confidence': stage_config.confidence_level})
             if final['verified_reasons'] or not sample.complete:
                 break
+        assert final is not None  # The validated stage grid is nonempty.
         final['sequential_design'] = {'predeclared_stages': list(targets),
                                      'global_confidence_level': confidence,
                                      'alpha_per_stage': (1-confidence)/len(targets),

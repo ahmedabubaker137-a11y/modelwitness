@@ -4,6 +4,17 @@ ModelWitness is a CPU-oriented modular monolith. ERE takes arrays, not web or
 model-framework objects. The training layer translates raw-column explanations
 into that contract. There is no distributed service requirement.
 
+
+The 0.3 intervention layer clones/refits variants using only original training
+partitions, retains calibration/validation roles and pairs outcomes on an unchanged
+evaluation cohort. Caller feasibility constraints reach verification and native
+SHAP/LIME perturbations. Native method units are reported separately. SQLAlchemy
+manages registry connection ownership with SQLite; authentication and monitoring
+retain separate SQLite stores. One supervisor owns each state directory. A scoped
+prediction cache is opt-in, bounded and cleared at context exit; it supplies no
+additional statistical evidence. The frontend uses Tailwind and Recharts with
+accessible table fallbacks. Native worker quotas fail explicitly when unenforceable.
+
 ```mermaid
 flowchart LR
     CSV[CSV / Parquet] --> Validation[Schema and resource validation]

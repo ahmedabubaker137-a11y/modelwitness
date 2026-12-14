@@ -1,0 +1,5 @@
+{
+  "input": "benchmarks/completion_results.json",
+  "input_sha256": "a3044ab287437d9f1ce002e0fa65396b4531d4c4775e7f13ad9de48aa9b15678",
+  "scope": "Group intervals require independent cases; cache workload is explicitly repeated; proxy reversal is a known synthetic challenge."
+}

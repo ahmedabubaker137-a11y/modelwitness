@@ -96,7 +96,8 @@ def dataset_quality(frame, target=None):
     if target is not None:
         counts = frame[target].value_counts()
         result['class_counts'] = {str(k): int(v) for k, v in counts.items()}
-        result['minority_fraction'] = float(counts.min() / counts.sum()) if len(counts) else None
-        if result['minority_fraction'] is not None and result['minority_fraction'] < .1:
+        minority_fraction = float(counts.min() / counts.sum()) if len(counts) else None
+        result['minority_fraction'] = minority_fraction
+        if minority_fraction is not None and minority_fraction < .1:
             warnings.append('Target minority fraction is below 0.1; inspect class imbalance')
     return result

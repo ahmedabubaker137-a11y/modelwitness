@@ -1,0 +1,58 @@
+{
+  "package_version": "0.3.0",
+  "scope": "Observed local acceptance; remote CI and hosted Python not implied",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "checks": {
+    "v030-pytest.log": {
+      "sha256": "1c59089116bb37b14b7db0daff24608eebb3b6474fe3663c58fe9d98ae10422c",
+      "bytes": 1170
+    },
+    "v030-ruff.log": {
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "bytes": 20
+    },
+    "v030-mypy.log": {
+      "sha256": "4b7124064f2b69451557a66ff55fae2ac1a4087544b8d6d3eb81f78ae7e11f04",
+      "bytes": 45
+    },
+    "e2e-browser.log": {
+      "sha256": "a502f09aaceb475aef281471c5ff3be6b94aa96ab421d6a479b0791cf2d84146",
+      "bytes": 889
+    },
+    "v030-restart-smoke.log": {
+      "sha256": "6ab42ef57e19a3fc65bb7997baf6b3f5be1fdccb43fc0cf1e918afe2c935986e",
+      "bytes": 168
+    },
+    "v030-wheel-cli.log": {
+      "sha256": "c57171ab48aa7fa9d12f4e68f1e1aded8e2986ddb096b58f9984f95bfffba368",
+      "bytes": 31
+    },
+    "v030-wheel-api.log": {
+      "sha256": "222df878d68dbc06a25e29d8a94c347a0d29b3e109458040a704ff8138f0fc26",
+      "bytes": 357
+    },
+    "v030-pip-check.log": {
+      "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "bytes": 31
+    },
+    "gap-frontend-build-final.log": {
+      "sha256": "3da9738a3a375c03dc0ed89bbfa849f5874fe42af52ddaf94ea46f761e20e561",
+      "bytes": 848
+    },
+    "gap-dependency-audit.log": {
+      "sha256": "4e4757ff226a44b5c448b1c4624619419c22d5272463dc19510b4754871a72f9",
+      "bytes": 32
+    },
+    "gap-frontend-audit.json": {
+      "sha256": "fc4f3d61cf3313bcf66512b61eb8fd2cee5207ca0f95730b436a801dcffe234d",
+      "bytes": 277
+    }
+  },
+  "python_tests": 170,
+  "browser_scenarios": 6,
+  "mypy_modules": 30,
+  "report_pages_reviewed": 32,
+  "restart_persistence": "passed",
+  "clean_installed_wheel": "passed",
+  "full_python_hosting": "blocked: authenticated host and paid spending approval required"
+}

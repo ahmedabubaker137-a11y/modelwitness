@@ -256,6 +256,27 @@ test("live upload, configuration, isolated audit, group evidence and exports", a
   await expect(
     page.getByRole("table", { name: "Measured stress outcomes" }),
   ).toBeVisible();
+  for (const kind of [
+    "retraining",
+    "hyperparameters",
+    "reference",
+    "method",
+    "temporal",
+  ])
+    await page.getByLabel(kind, { exact: true }).check();
+  await page.getByLabel("Intervention repeats", { exact: true }).fill("1");
+  await page.getByLabel("Paired evaluation cases", { exact: true }).fill("2");
+  await page
+    .getByRole("button", { name: "Run stress tests", exact: true })
+    .click();
+  await expect(
+    page.getByRole("table", {
+      name: "Paired model and reference interventions",
+    }),
+  ).toBeVisible({ timeout: 210_000 });
+  await expect(
+    page.getByRole("table", { name: "Explanation method interventions" }),
+  ).toContainText("completed");
   await page
     .getByRole("navigation")
     .getByRole("button", { name: "Reports", exact: true })

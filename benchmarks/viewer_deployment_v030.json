@@ -1,0 +1,11 @@
+{
+  "project_id": "appgprj_6b04f92c088c819191f78c9d98527e83",
+  "source_commit": "24c0408353312c386158f981b00bc587b51bb753",
+  "deployment_id": "appgdep_6b20054b956481918f4c3f75e1fa15fe",
+  "status": "succeeded",
+  "url": "https://modelwitness-audit-viewer.ahmedabubaker137.chatgpt.site",
+  "version_id": "appgprj_6b04f92c088c819191f78c9d98527e83~appgver_71234e5775048191b9297be4b78b7516",
+  "updated_at": "2026-12-14T15:03:55.765287+00:00",
+  "audience": "owner only; unchanged",
+  "scope": "Static recorded-demo/import viewer; Python service not hosted"
+}

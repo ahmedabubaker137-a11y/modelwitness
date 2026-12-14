@@ -1,8 +1,8 @@
 """Owner-scoped SQLite metadata and opaque on-disk artifact paths."""
 
 import json
-import os
 import sqlite3
+import sys
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
@@ -14,18 +14,26 @@ def now():
 
 class Registry:
     def __init__(self, state):
+        from sqlalchemy import URL, create_engine
+        from sqlalchemy.pool import NullPool
         self.state = Path(state).resolve()
         self.path = self.state / 'registry.sqlite'
+        self.engine = create_engine(URL.create('sqlite+pysqlite', database=str(self.path)),
+            poolclass=NullPool, connect_args={'timeout':30, 'check_same_thread':True})
 
     @contextmanager
     def db(self):
-        connection = sqlite3.connect(self.path, timeout=30)
+        proxy = self.engine.raw_connection()
+        connection = proxy.driver_connection
+        if not isinstance(connection, sqlite3.Connection):
+            proxy.close()
+            raise TypeError('Registry requires the configured SQLite DBAPI driver')
         connection.row_factory = sqlite3.Row
         try:
             with connection:
                 yield connection
         finally:
-            connection.close()
+            proxy.close()
 
     def initialize(self):
         self.state.mkdir(parents=True, exist_ok=True)
@@ -72,7 +80,7 @@ class Registry:
         locked = False
         try:
             try:
-                if os.name == 'nt':
+                if sys.platform == 'win32':
                     import msvcrt
                     msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
                 else:
@@ -85,7 +93,7 @@ class Registry:
         finally:
             if locked:
                 handle.seek(0)
-                if os.name == 'nt':
+                if sys.platform == 'win32':
                     import msvcrt
                     msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
                 else:

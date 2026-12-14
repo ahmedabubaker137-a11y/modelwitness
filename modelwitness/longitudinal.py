@@ -174,8 +174,8 @@ def collect_crossed_experiment(auditor, X, temporal_data, *, families=('logistic
         decompositions = [crossed_decomposition(values[..., j], factor_names) for values in tensors]
         components = {}
         for component in decompositions[0]['components']:
-            values = [d['components'][component] for d in decompositions]
-            components[component] = cluster_bootstrap_mean(values, repeats=bootstrap_repeats,
+            component_values = [d['components'][component] for d in decompositions]
+            components[component] = cluster_bootstrap_mean(component_values, repeats=bootstrap_repeats,
                 seed=seed+j, confidence_level=auditor.config.confidence_level)
         feature_results.append({'feature': feature, 'repeat_decompositions': decompositions,
                                 'component_uncertainty': components})

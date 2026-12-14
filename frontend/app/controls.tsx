@@ -10,6 +10,10 @@ export type AuditSettings = {
   independent_draws: number;
   optimize: boolean;
   severity: number;
+  stress_interventions: string[];
+  intervention_repeats: number;
+  intervention_cases: number;
+  cohort_audit_cases: number;
   immutable: string[];
   bounds: Record<string, number[]>;
   actions: Record<string, string>;
@@ -33,6 +37,10 @@ export const defaultSettings: AuditSettings = {
   independent_draws: 0,
   optimize: false,
   severity: 0.1,
+  stress_interventions: ["input"],
+  intervention_repeats: 2,
+  intervention_cases: 8,
+  cohort_audit_cases: 20,
   immutable: [],
   bounds: {},
   actions: {},
@@ -69,6 +77,18 @@ export function AuditControls({
     <fieldset className="audit-controls" disabled={disabled}>
       <legend>Training and verification controls</legend>
       <div className="form-grid control-grid">
+        <label>
+          Cohort audit cases
+          <input
+            type="number"
+            min={1}
+            max={100}
+            value={settings.cohort_audit_cases}
+            onChange={(event) =>
+              set("cohort_audit_cases", Number(event.target.value))
+            }
+          />
+        </label>
         <label>
           Top reasons
           <input

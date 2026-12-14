@@ -1,5 +1,41 @@
 # Recorded experiments
 
+
+## Completion study 0.3.0
+
+`benchmarks/completion_study.py` records raw results in `completion_results.json`.
+Seed 30571 supplies 1,000 synthetic training cases and 400 independent evaluation
+cases from a known logistic law, with 100 subgroup audits (intersection counts
+25/30/25/20). All six intervention kinds use the same selected evaluation cohort.
+The separate 12-case report audits six cases and is a report-rendering demonstration.
+`completion-audit.json`, HTML and the visually reviewed 32-page PDF retain that scope.
+
+The finite consensus reference implementation follows the unanimity/partial-order
+idea of Laberge et al., [JMLR 24(364), 2023](https://www.jmlr.org/papers/v24/23-0149.html).
+It is not their full optimization method or a full Rashomon-set reconstruction.
+All 160 recorded public attribution matrices are analyzed; only 57 have exactly
+matching ERE model masks and qualify for the flagged direct comparison. Reference
+identifiers fingerprint actual reference selections. No superiority claim is made.
+
+Three counterbalanced paired cache measurements repeat five identical attribution
+queries on 12 rows, check exact output hashes and record time/memory. The observed
+cached times were about 0.256–0.267 seconds versus 0.406–0.413 uncached. This measures
+reuse within a bounded frozen-model context, not independent statistical samples
+or a service latency guarantee. Native process memory peaks are cumulative; Python
+allocation peaks are measured per cell. Hardware, versions and assumptions are saved.
+
+A separate seed 46773 introduces a 95%-correlated label proxy and reverses it on
+independent evaluation data. Both fitted models score 0.925 on the original holdout
+and 0.04 after reversal; the association-reversal probe flags the proxy. This is an
+executed controlled shortcut diagnostic, not universal causal discovery.
+
+`plot_completion.py` derives PNG/SVG plots and input hashes from these raw records.
+Earlier experiments below remain genuine historical runs; they were not relabeled
+as 0.3 reruns. Reproduce with `python benchmarks/completion_study.py` followed by
+`python benchmarks/plot_completion.py` after installing benchmark/explain/report extras.
+
+![Recorded completion evidence](benchmarks/completion-results.png)
+
 The expanded CPU profile executed on November 26, 2026 (Asia/Karachi), using Python
 3.12.14, scikit-learn 1.9.1,
 NumPy 2.5.5, SciPy 1.18.1,

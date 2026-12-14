@@ -1,5 +1,25 @@
 # Fixed HTTPS inference endpoints
 
+
+## Authenticated dashboard and API aliases
+
+An operator can set `MODELWITNESS_ENDPOINTS` to a JSON object mapping an alias to
+`url`, `allowed_hosts`, `features`, optional `timeout` and `headers_from_env`.
+For example, `headers_from_env` can map `Authorization` to
+`MODELWITNESS_ENDPOINT_AUTHORIZATION`; that environment variable holds the complete
+header value. Configuration is capped at 16 aliases and 64 KiB. Never put actual
+credentials in source, a Blueprint, browser fields or reports.
+
+Auditor-role users can list alias names and feature schemas at `GET /api/endpoints`.
+`POST /api/endpoints/{alias}/predict` accepts `rows` and requires
+`consent_to_transfer: true`. The Models dashboard exposes the same contract with
+an explicit consent checkbox. Users cannot submit URLs, allowlists or credentials.
+Configuration and transport failures are sanitized. Audit workers discard endpoint
+credentials before execution. Controlled transport tests verify this integration;
+no successful request to an external operator service is claimed by the example.
+
+## SDK adapter
+
 `HTTPSPredictor` is an optional, dependency-free SDK adapter for a service already
 authorized to receive the selected feature data. An operator configures one exact
 HTTPS URL and an explicit hostname allowlist. The web API does not accept arbitrary

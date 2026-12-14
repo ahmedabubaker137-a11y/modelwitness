@@ -1,5 +1,14 @@
 # Security
 
+
+Version 0.3 adds operator-reviewed endpoint aliases with explicit transfer consent
+and credential-free browser schemas; see docs/remote-inference.md. Training workers
+remove endpoint/API/admin credentials from their environment and enforce native
+memory limits on Windows and Linux. The opt-in prediction cache lives only inside
+its bounded context. Dataset deletion, backup responsibilities and retained
+statistical ledgers are documented in docs/data-lifecycle.md. The prepared paid
+hosting Blueprint has generated secret placeholders; committing it creates no service.
+
 ModelWitness is a development audit tool. Shared deployment requires TLS, protected
 storage, reviewed users and an organization-approved operating environment. Tested
 controls below do not establish production security or consequential-use suitability.

@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-12-13T17:50:07.428498+00:00",
+  "configuration": "deployment/render.yaml",
+  "configuration_sha256": "7e7aefa02164d58cb80a9e46c923d024dd84ff267c8506034e6a0d90e68c9216",
+  "official_schema_url": "https://render.com/schema/render.yaml.json",
+  "schema_sha256": "cd87c5fb74d74772a590c0c540acf9d5d80f541c676d945b876bed61e92a25dc",
+  "validator_version": "4.17.3",
+  "structural_schema_validation": "passed",
+  "runtime_deployment": "not performed; account connection and spending approval required",
+  "original_configuration_sha256": "7e7aefa02164d58cb80a9e46c923d024dd84ff267c8506034e6a0d90e68c9216",
+  "normalization": "LF line endings; identical parsed JSON object to validated configuration"
+}

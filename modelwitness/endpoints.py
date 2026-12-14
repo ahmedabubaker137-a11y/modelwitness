@@ -15,6 +15,7 @@ import socket
 import ssl
 import threading
 import time
+from collections.abc import Sequence
 from urllib.parse import urlsplit
 
 
@@ -78,7 +79,7 @@ def _remaining(deadline):
 def _resolve(host, deadline):
     if not _DNS_SLOTS.acquire(blocking=False):
         raise EndpointError("DNS lookup capacity is exhausted")
-    result = queue.Queue(maxsize=1)
+    result: queue.Queue[tuple[bool, Sequence[tuple[int, int, int, str, tuple]] | None]] = queue.Queue(maxsize=1)
 
     def lookup():
         try:
@@ -113,10 +114,12 @@ def _resolve(host, deadline):
 class _PinnedHTTPSConnection(http.client.HTTPSConnection):
     def __init__(self, host, address, deadline):
         context = ssl.create_default_context()
-        context.keylog_filename = None
+        # SSLContext accepts None here; some standard-library stubs only declare str.
+        setattr(context, "keylog_filename", None)  # noqa: B010
         context.minimum_version = ssl.TLSVersion.TLSv1_2
         context.set_alpn_protocols(["http/1.1"])
         super().__init__(host, 443, timeout=_remaining(deadline), context=context)
+        self._tls_context = context
         self._address, self._deadline = address, deadline
         self._transport = None
         self.set_debuglevel(0)
@@ -129,7 +132,7 @@ class _PinnedHTTPSConnection(http.client.HTTPSConnection):
         self._transport = transport
         try:
             transport.settimeout(_remaining(self._deadline))
-            self.sock = self._context.wrap_socket(transport, server_hostname=self.host)
+            self.sock = self._tls_context.wrap_socket(transport, server_hostname=self.host)
             self._transport = self.sock
             self.sock.settimeout(_remaining(self._deadline))
         except Exception:

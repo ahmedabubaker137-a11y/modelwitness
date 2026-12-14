@@ -391,21 +391,21 @@ def counterfactual_search(
     comparison = [_probabilities(p, candidates) for p in comparison_predictors]
     for p in comparison:
         success &= (p >= 0.5) == desired
-    coordinates = []
+    coordinate_columns = []
     for col in candidates:
         if pd.api.types.is_numeric_dtype(pool[col]) and col not in (categorical or {}):
             scale = float(pool[col].quantile(0.75) - pool[col].quantile(0.25))
             scale = scale if scale > 0 else max(float(pool[col].max() - pool[col].min()), 1.0)
-            coordinates.append(
+            coordinate_columns.append(
                 (candidates[col].to_numpy(float) - float(original.iloc[0][col])) / scale
             )
         else:
             # Category coordinates are compared by mismatch below, not ordinal codes.
-            coordinates.append((candidates[col] != original.iloc[0][col]).to_numpy().astype(float))
-    coordinates = np.column_stack(coordinates)
+            coordinate_columns.append((candidates[col] != original.iloc[0][col]).to_numpy().astype(float))
+    coordinates = np.column_stack(coordinate_columns)
     distances = np.abs(coordinates).sum(axis=1)
     valid = np.flatnonzero(success)
-    selected = []
+    selected: list[int] = []
     ordered = valid[np.argsort(distances[valid], kind="stable")]
 
     def separation(i, j):
@@ -444,7 +444,7 @@ def counterfactual_search(
 
 
 def stress_scenarios(
-    X, severity=0.1, seed=42, immutable=(), bounds=None, categorical=None, dependencies=None
+    X, severity=0.1, seed=42, immutable=(), bounds=None, categorical=None, dependencies=None, actions=None
 ):
     """Deliberately extreme diagnostics, not a realistic perturbation distribution."""
     frame = _frame(X)
@@ -493,7 +493,9 @@ def stress_scenarios(
             if col not in frame or not np.isfinite([lo, hi]).all() or lo > hi:
                 raise ValueError("Invalid stress bounds")
             scenario[col] = scenario[col].clip(lo, hi)
-        valid = np.array([feasible(row) for _, row in scenario.iterrows()])
+        from .constraints import feasibility_validator
+        valid = np.array([feasible(row) and (not actions or feasibility_validator(frame.iloc[[i]], actions=actions)(row))
+                          for i, (_, row) in enumerate(scenario.iterrows())])
         scenario.loc[~valid] = frame.loc[~valid]
         scenario.attrs.update(
             {

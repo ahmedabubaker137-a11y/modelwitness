@@ -118,7 +118,7 @@ class AccessControl:
         with self.db() as db:
             user = db.execute('SELECT * FROM users WHERE username=? AND active=1', (username,)).fetchone()
         try:
-            verified = PASSWORDS.verify(user['password_hash'] if user else self.dummy_hash, password)
+            verified: bool = PASSWORDS.verify(user['password_hash'] if user else self.dummy_hash, password)
         except (VerificationError, InvalidHashError):
             verified = False
         if not user or not verified:

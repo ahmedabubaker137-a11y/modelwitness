@@ -1,5 +1,7 @@
 """Controlled operational tests. These are not ground-truth causal explanations."""
 
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -24,7 +26,7 @@ def safeguard_ablations(seed=42):
         "independent_perturbations": True,
         "description": "Controlled iid degenerate support distributions",
     }
-    scenarios = {
+    scenarios: dict[str, dict[str, Any]] = {
         "all_requirements_satisfied": {},
         "model_conflict": {"a": conflict},
         "input_sensitivity": {"p": conflict},
@@ -251,7 +253,7 @@ def local_baselines(audit, eligible_mask, *, top_k=3, threshold=0.8):
     }
 
 
-def native_method_diagnostics(auditor, query, *, seed=42, queries=2):
+def native_method_diagnostics(auditor, query, *, seed=42, queries=2, perturbation_factory=None):
     """Matched final query rows, method-native scales and explicit adapter limits."""
     import time
 
@@ -263,11 +265,12 @@ def native_method_diagnostics(auditor, query, *, seed=42, queries=2):
     if auditor.categorical_:
         lime_explain, shap_explain = lime_mixed_explain, shap_mixed_explain
     query = query.head(queries)
-    perturbed = pd.concat(
-        [auditor.perturb(query.iloc[[i]], severity=0.1, n=1) for i in range(len(query))],
-        ignore_index=True,
-    )
-    output = {}
+    proposed = [(perturbation_factory(query.iloc[[i]]) if perturbation_factory is not None else
+        auditor.perturb(query.iloc[[i]], severity=0.1, n=1)) for i in range(len(query))]
+    if any(len(row) != 1 for row in proposed):
+        raise ValueError('Method intervention needs one genuinely feasible paired perturbation per query')
+    perturbed = pd.concat(proposed, ignore_index=True)
+    output: dict[str, dict[str, Any]] = {}
     for name, adapter, key in [
         (
             "shap_permutation",

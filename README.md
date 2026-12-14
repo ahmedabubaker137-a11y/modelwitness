@@ -11,6 +11,19 @@ Engine (ERE). It combines signed top-k agreement, constrained perturbation suppo
 feature-deletion diagnostics, simultaneous statistical bounds, and abstention.
 The algorithm runs independently of the dashboard.
 
+
+Version 0.3 adds a paired [intervention laboratory](docs/intervention-laboratory.md)
+for input, retraining, hyperparameter, reference, explanation-method and temporal
+changes. The SDK, CLI and authenticated dashboard execute the same bounded jobs.
+Reports include subgroup explanation coverage and uncertainty; the dashboard uses
+Tailwind and accessible Recharts with exact-value tables. The registry uses
+SQLAlchemy with SQLite, and workers enforce native Windows/Linux memory limits.
+
+See [recorded completion experiments](BENCHMARKS.md#completion-study-030),
+[the requirement crosswalk](REQUIREMENTS.md) and [current acceptance status](PROJECT_STATUS.md).
+The full Python hosting configuration is prepared in [deployment](deployment/README.md);
+creating a paid persistent service still requires a connected account and spending approval.
+
 The default SDK trains a finite comparison collection. Its output is **empirical
 support**, not a population certificate. Formal ERE bounds require a separately
 declared independent model-generation design. The SDK includes an independent
@@ -66,6 +79,8 @@ modelwitness explain --row 2 --output explanation.json
 modelwitness verify --row 2 --output verification.json
 modelwitness audit --csv examples/demo.csv --target target --output audit.json
 modelwitness benchmark --output benchmarks/results.json
+
+modelwitness stress --interventions input,retraining,hyperparameters,reference,method,temporal --intervention-repeats 1 --intervention-cases 2 --output interventions.json
 modelwitness report --input audit.json --output audit.html
 modelwitness report --input audit.json --output audit.pdf
 modelwitness serve

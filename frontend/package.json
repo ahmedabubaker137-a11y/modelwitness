@@ -1,6 +1,6 @@
 {
   "name": "modelwitness-dashboard",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -10,14 +10,18 @@
   "dependencies": {
     "next": "^16.0.7",
     "react": "^19.2.1",
-    "react-dom": "^19.2.1"
+    "react-dom": "^19.2.1",
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "postcss": "^8.5.23",
     "prettier": "^3.10.1",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }
 }

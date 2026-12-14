@@ -1,5 +1,46 @@
 # Development log
 
+## 2026-12-14: final 0.3 local acceptance and publication preparation
+
+- Preserved caller feasibility constraints in verification, stress and native
+  SHAP/LIME paired perturbations; impossible action constraints fail explicitly.
+- Final suite: 170 passed (74.38 seconds), Ruff clean and MyPy passed all 30 modules.
+  Six browser scenarios passed (34.5 seconds). An initial unrelated Windows temp
+  ACL failure is retained in the work log; isolated temp directories resolved it.
+- Real six-kind intervention API job and all report formats passed. Restarted the
+  service and verified the original dataset digest, completed job and PDF survived.
+- Built/installed the 0.3 wheel with actual extras in a separate environment;
+  all intervention kinds ran through its CLI outside checkout; health 200/pip check.
+- Recorded the synthetic subgroup/shortcut/cache experiments with actual 0.3
+  package metadata, added SQLAlchemy/Tailwind/Recharts and reviewed all 32 PDF pages.
+- Remote CI and release outcomes are appended only after observation. Paid hosting
+  remains pending genuine connection and spending authorization.
+
+## 2026-12-13: remaining-specification follow-up (0.3.0)
+
+- Expanded MyPy from two files to all 30 package modules and fixed the 46 baseline
+  typing defects. Preserved TLS keylog disabling despite an inaccurate stdlib stub.
+- Added paired retraining/hyperparameter/reference/method/ordered-window intervention
+  jobs using original training, calibration and validation partitions and the same
+  untouched evaluation rows. Original model state is unchanged. Six real browser
+  scenarios passed, including a job with all intervention types and report export.
+- Enforced real Windows Job Object memory quotas; a fresh child failed its oversized
+  allocation as expected. Kept the existing POSIX quota and redacted worker failures.
+- Added subgroup coverage counts, simultaneous intervals and bounded feature-support
+  summaries with explicit independent-case assumptions and small-sample flags.
+- Added reviewed operator-only HTTPS aliases, API/UI consent and route/transport tests.
+  Added scoped bounded prediction caching with input/model isolation and no persistent
+  cross-user state. Three paired repeated-query measurements are recorded, without
+  inferring general scalability.
+- Implemented an attributed finite-collection consensus reference baseline from
+  Laberge et al. (JMLR 2023). Recorded all 160 existing public-audit matrices; only
+  57 have identical eligibility/agreement scope for direct ERE comparison. This is
+  not reproduction of the paper's complete-model-class optimizer.
+- Full Python hosting needs an authenticated hosting account and persistent storage.
+  Render's official docs state that free services lose local state; no paid resource
+  has been created or authorized. Other original conditional/scientific boundaries
+  are being reviewed against the exact request rather than silently called complete.
+
 ## 2026-12-13: publication and release acceptance
 
 - Rechecked the public repository at ahmedabubaker137-a11y/modelwitness. Published

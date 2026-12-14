@@ -35,6 +35,34 @@ def validate_dependencies(row, dependencies=None):
     return True
 
 
+def feasibility_validator(original, *, bounds=None, categorical=None, dependencies=None, actions=None):
+    """Bind row-relative action constraints to one actual query, without padding."""
+    frame = pd.DataFrame(original)
+    if len(frame) != 1:
+        raise ValueError('Feasibility validation requires one original row')
+    base = frame.iloc[0]
+    if not (set(bounds or {}) | set(categorical or {}) | set(actions or {})).issubset(frame):
+        raise ValueError('Unknown constrained feature')
+    if any(direction not in {'increase', 'decrease', 'any'} for direction in (actions or {}).values()):
+        raise ValueError('Invalid action direction')
+    def valid(row):
+        if not validate_dependencies(row, dependencies):
+            return False
+        if any(pd.isna(row[name]) or not low <= row[name] <= high for name, (low, high) in (bounds or {}).items()):
+            return False
+        if any(row[name] not in values for name, values in (categorical or {}).items()):
+            return False
+        for name, direction in (actions or {}).items():
+            if direction != 'any' and (pd.isna(row[name]) or pd.isna(base[name])):
+                return False
+            if direction == 'increase' and row[name] < base[name]:
+                return False
+            if direction == 'decrease' and row[name] > base[name]:
+                return False
+        return True
+    return valid
+
+
 def constrained_perturbations(
     x,
     donors,

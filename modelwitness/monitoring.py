@@ -9,6 +9,7 @@ import threading
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -166,7 +167,7 @@ class MonitoringHistory:
                 joint_permutations=joint_permutations,
                 seed=seed,
             )
-            diagnostics = []
+            diagnostics: list[dict[str, Any]] = []
 
             def vector(values, n, name, binary=False):
                 a = _binary(values, name) if binary else np.asarray(values, float)

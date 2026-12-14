@@ -23,6 +23,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from starlette.background import BackgroundTask
 
+from .interventions import Intervention
 from .jobs import JobManager, predict_worker
 from .security import AccessControl, Identity, RedactFilter
 from .storage import Registry, now
@@ -30,6 +31,10 @@ from .storage import Registry, now
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
+
+
+def default_stress_interventions() -> list[Intervention]:
+    return ['input']
 
 
 class AuditRequest(StrictModel):
@@ -50,6 +55,10 @@ class AuditRequest(StrictModel):
     hyperparameters: dict[str, dict[str, int | float | str | bool | None]] = Field(default_factory=dict)
     preprocessing: dict | None = None
     severity: float = Field(default=.1, gt=0, le=1)
+    stress_interventions: list[Intervention] = Field(default_factory=default_stress_interventions, min_length=1, max_length=6)
+    intervention_repeats: int = Field(default=2, ge=1, le=3)
+    intervention_cases: int = Field(default=8, ge=1, le=40)
+    cohort_audit_cases: int = Field(default=20, ge=1, le=100)
     immutable: list[str] = Field(default_factory=list, max_length=30)
     bounds: dict[str, tuple[float, float]] | None = None
     actions: dict[str, Literal['increase', 'decrease', 'any']] | None = None
@@ -61,12 +70,14 @@ class AuditRequest(StrictModel):
     def valid_rules(self):
         from .ingestion import preprocessing_config
         self.preprocessing = preprocessing_config(self.preprocessing)
+        if len(set(self.stress_interventions)) != len(self.stress_interventions):
+            raise ValueError('Choose unique stress intervention kinds')
         if self.model_families and len(set(self.model_families)) != len(self.model_families):
             raise ValueError('Duplicate model families')
         for low, high in (self.bounds or {}).values():
             if low > high:
                 raise ValueError('Bounds must be ordered')
-        limits = {'logistic': {'C': (.001, 1000., False)}, 'svm': {'C': (.001, 1000., False)},
+        limits: dict[str, dict[str, tuple[float, float, bool]]] = {'logistic': {'C': (.001, 1000., False)}, 'svm': {'C': (.001, 1000., False)},
             'random_forest': {'n_estimators': (10, 300, True), 'max_depth': (1, 20, True), 'min_samples_leaf': (1, 50, True)},
             'extra_trees': {'n_estimators': (10, 300, True), 'max_depth': (1, 20, True), 'min_samples_leaf': (1, 50, True)},
             'hist_gradient': {'max_iter': (10, 200, True), 'max_leaf_nodes': (2, 31, True)},
@@ -118,6 +129,10 @@ class PredictRequest(StrictModel):
     rows: list[dict[str, str | float | bool | None]] = Field(min_length=1, max_length=1000)
 
 
+class EndpointPredictRequest(PredictRequest):
+    consent_to_transfer: Literal[True]
+
+
 class MonitorRequest(StrictModel):
     reference_id: str = Field(pattern=r'^[a-f0-9]{32}$')
     current_id: str = Field(pattern=r'^[a-f0-9]{32}$')
@@ -167,6 +182,9 @@ def parse_dataset(body, suffix):
 
 
 def create_app(state_dir=None, api_key=None, worker_timeout=600):
+    from .endpoint_registry import configured_endpoints
+    from .endpoints import EndpointError
+    endpoints = configured_endpoints()
     registry = Registry(state_dir or os.getenv('MODELWITNESS_STATE', '.modelwitness'))
     secret = api_key or os.getenv('MODELWITNESS_API_KEY')
     access = AccessControl(registry.path, api_key=secret)
@@ -195,7 +213,7 @@ def create_app(state_dir=None, api_key=None, worker_timeout=600):
             finally:
                 jobs.close()
 
-    app = FastAPI(title='ModelWitness', version='0.2.0', lifespan=lifespan)
+    app = FastAPI(title='ModelWitness', version='0.3.0', lifespan=lifespan)
     app.state.access, app.state.registry, app.state.jobs = access, registry, jobs
 
     def auth(request: Request):
@@ -235,6 +253,28 @@ def create_app(state_dir=None, api_key=None, worker_timeout=600):
     @app.get('/health')
     def health():
         return {'status': 'ok', 'algorithm': 'ERE-0.1'}
+
+    @app.get('/api/endpoints')
+    def list_endpoints(identity: Identity = authentication):
+        identity.require('auditor')
+        return [{'alias':entry.alias, 'features':list(entry.features), 'requires_transfer_consent':True}
+                for entry in endpoints.values()]
+
+    @app.post('/api/endpoints/{alias}/predict')
+    def endpoint_predict(alias: str, payload: EndpointPredictRequest, identity: Identity = authentication):
+        identity.require('auditor')
+        entry = endpoints.get(alias)
+        if entry is None:
+            raise HTTPException(404, 'Reviewed endpoint not found')
+        try:
+            probabilities = entry.predictor.predict_proba(payload.rows)
+        except ValueError:
+            raise HTTPException(422, 'Rows differ from the reviewed endpoint schema') from None
+        except EndpointError:
+            raise HTTPException(502, 'Reviewed endpoint inference failed or exceeded its deadline') from None
+        return {'endpoint_alias':alias, 'probabilities':probabilities,
+                'predictions':[int(pair[1] >= .5) for pair in probabilities],
+                'scope':'External endpoint probability contract; provenance/performance are operator responsibilities'}
 
     @app.post('/api/auth/login')
     def login(payload: LoginRequest, request: Request, response: Response):
@@ -468,7 +508,10 @@ def create_app(state_dir=None, api_key=None, worker_timeout=600):
             name = part.get_param('name', header='content-disposition')
             if name in fields or name not in {'file', 'trusted_sha256', 'feature_names'} or part.is_multipart():
                 raise HTTPException(422, 'Invalid multipart fields')
-            fields[name] = (part.get_payload(decode=True) or b'', part.get_filename())
+            part_body = part.get_payload(decode=True)
+            if not isinstance(part_body, bytes):
+                raise HTTPException(422, 'Multipart fields must decode to bytes')
+            fields[name] = (part_body, part.get_filename())
         if 'file' not in fields or 'trusted_sha256' not in fields:
             raise HTTPException(422, 'File and independently reviewed trusted_sha256 are required')
         payload, filename = fields['file']
