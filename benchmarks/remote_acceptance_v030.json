@@ -1,0 +1,380 @@
+{
+  "source_commit": "f0cdebb6275d14d635015977ceaf8313818c4391",
+  "local_equivalent_commit": "4f7011dcab1d5a620d343f10b35998eb1c17d12f",
+  "source_tree": "c43b16fe0823dca50eca93559a9efe241b71e029",
+  "runs": [
+    {
+      "id": 49319884134,
+      "name": "dependency-audit",
+      "head_sha": "f0cdebb6275d14d635015977ceaf8313818c4391",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/ahmedabubaker137-a11y/modelwitness/actions/runs/49319884134",
+      "created_at": "2026-12-14T15:18:17Z",
+      "updated_at": "2026-12-14T15:19:23Z"
+    },
+    {
+      "id": 49319884109,
+      "name": "validation",
+      "head_sha": "f0cdebb6275d14d635015977ceaf8313818c4391",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/ahmedabubaker137-a11y/modelwitness/actions/runs/49319884109",
+      "created_at": "2026-12-14T15:18:17Z",
+      "updated_at": "2026-12-14T15:20:43Z"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 151759875678,
+      "name": "docker",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker build -t modelwitness:test .",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker run -d --name mw --read-only --mount type=volume,destination=/data --tmpfs /tmp:rw,size=134217728 --memory=2g --cpus=2 --pids-limit=128 --security-opt=no-new-privileges --cap-drop=ALL -p 127.0.0.1:8000:8000 -e MODELWITNESS_API_KEY=ci-test-key-with-at-least-24-characters modelwitness:test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real container audit and exports",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Dataset and job persistence after container restart",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "All CPU model factories in Linux image",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Container logs",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 151759875958,
+      "name": "python (3.13)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install '.[web,reports,parquet,dev,explain,interchange]'",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruff check .",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m mypy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pytest -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run modelwitness verify --output /tmp/verification.json",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 151759876140,
+      "name": "python (3.12)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install '.[web,reports,parquet,dev,explain,interchange]'",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruff check .",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m mypy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pytest -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run modelwitness verify --output /tmp/verification.json",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 151759876177,
+      "name": "frontend",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install '.[web,reports,parquet,interchange,explain]'",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm exec playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Browser integration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 151759876365,
+      "name": "python (3.11)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install '.[web,reports,parquet,dev,explain,interchange]'",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruff check .",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m mypy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pytest -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run modelwitness verify --output /tmp/verification.json",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact 0.3 implementation acceptance; subsequent documentation/release-request commits are separately gated. Hosted Python service not included."
+}

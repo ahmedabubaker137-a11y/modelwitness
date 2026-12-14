@@ -20,7 +20,7 @@ MyPy checks across all 30 modules. See docs/remaining-work.md and REQUIREMENTS.m
 | Experiments | Independent 100-case subgroup audit, six intervention kinds, 160 recorded public-audit baseline analyses (57 matching model masks), three paired cache measurements, controlled shortcut reversal |
 | Reports | All 32 PDF pages rendered and visually reviewed; plot and real dashboard screenshot reviewed/captured |
 | Dependency audits | Installed Python and frontend production scans reported no known vulnerabilities for recorded versions |
-| Remote acceptance | Pending new source push and exact-commit CI/Docker/security outcomes; 0.2 results below are historical |
+| Remote acceptance | [Validation 49319884109](https://github.com/ahmedabubaker137-a11y/modelwitness/actions/runs/49319884109) and [security 49319884134](https://github.com/ahmedabubaker137-a11y/modelwitness/actions/runs/49319884134) succeeded for implementation f0cdebb: Python 3.11/3.12/3.13, production frontend/browser, real Docker six-kind audit/exports/restart persistence and ten CPU factories |
 
 The first final test attempt encountered inherited Windows temporary-directory
 permissions (132 tests passed, 38 setup errors). An isolated owned temporary
@@ -32,6 +32,8 @@ it has not created a service or incurred a charge. The owner-private Sites viewe
 is separate from the Python training/storage service. Conditional multiclass/GPU/
 distributed infrastructure and scientific guarantees outside the original technical
 demonstration are documented boundaries, not implemented capabilities.
+
+The updated owner-only viewer deployed successfully from Sites source 24c0408353312c386158f981b00bc587b51bb753 (deployment appgdep_6b20054b956481918f4c3f75e1fa15fe). See benchmarks/viewer_deployment_v030.json and benchmarks/remote_acceptance_v030.json for exact evidence. The guarded 0.3 release selects only a source with successful validation/security.
 
 ## Historical 0.2.0 acceptance
 

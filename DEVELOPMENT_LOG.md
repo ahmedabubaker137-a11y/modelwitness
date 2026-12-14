@@ -13,8 +13,11 @@
   all intervention kinds ran through its CLI outside checkout; health 200/pip check.
 - Recorded the synthetic subgroup/shortcut/cache experiments with actual 0.3
   package metadata, added SQLAlchemy/Tailwind/Recharts and reviewed all 32 PDF pages.
-- Remote CI and release outcomes are appended only after observation. Paid hosting
-  remains pending genuine connection and spending authorization.
+- Implementation f0cdebb passed validation 49319884109 and dependency-audit
+  49319884134: Python 3.11/3.12/3.13, six browsers, real container interventions,
+  exports/restart persistence and ten CPU factories. Site viewer revision deployed
+  successfully with owner-only audience. Release outcomes follow actual execution.
+  Paid Python hosting remains pending connection and spending authorization.
 
 ## 2026-12-13: remaining-specification follow-up (0.3.0)
 
