@@ -16,7 +16,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install '.[web,reports,parquet,dev,explain,interchange,advanced,public-data]'
       - run: pip-audit --progress-spinner off
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11.25.0
       - run: pnpm install --frozen-lockfile && pnpm audit --prod
